@@ -1,0 +1,17 @@
+name = "AutoResearch"
+version = "0.1.0"
+defaultTargets = ["AutoResearch"]
+
+[leanOptions]
+pp.unicode.fun = true
+# 禁止自动绑定隐式变量：拼错的名字会直接报错，而不是悄悄变成一个新的全称量词
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "AutoResearch"

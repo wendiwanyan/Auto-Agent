@@ -1,0 +1,52 @@
+% 论文模板。换成目标会议的样式文件后使用。主线：动机 → 方法 → 理论 → 实验。
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\input{macros}
+
+\title{Title}
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% 一段话讲完主线：问题、现有方法为什么不行、核心洞察、方法、理论保证、最有说服力的实验结果
+\end{abstract}
+
+\section{Introduction}
+% 问题和失败案例（动机实验的图）→ 核心洞察 → 方法 → 贡献列表。每条贡献都要对应正文的定理或实验
+
+\section{Related work}
+% 来自 lit-scan：最接近的工作、本质区别
+
+\section{Method}
+% 方法描述；每个组件对应哪个推导或定理（简报第 3.4 节）
+
+\section{Theory}
+% 每条假设单独列出，说明实践中是否成立。已通过 Lean 关卡的定理，在 theorem 环境里加 \leanverified{定理全名}
+
+\section{Experiments}
+% 每个小节回答一个审稿人问题。数字只取自 experiments/<协议编号>/audit.md，写明种子数和置信区间
+
+\section{Limitations}
+% 假设被违反时方法会怎样（边界实验）、没覆盖的设定、和预期不符的结果
+
+\section{Conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Formal statements}
+% Lean 陈述原文，以及证明在 lean/AutoResearch/Proofs/ 下的位置
+
+\section{Experimental protocol}
+% 协议摘要：数据集、指标、基线、调参预算、种子
+
+\end{document}

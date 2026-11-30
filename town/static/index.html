@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <!-- 对话亭的令牌：town/server.py 返回这个页面时把占位符换成启动时随机生成的令牌；直接打开静态文件时没有令牌，对话亭会提示 -->
+  <meta name="town-token" content="__TOWN_TOKEN__">
+  <title>Auto-Agent 天空之城</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <!-- 认 SVG 图标的浏览器用下面这张新的（浮岛、石塔、水晶）；不认的还用上面那张旧的 PNG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4a73'/%3E%3Cpath d='M5 19h22l-4.5 5.5h-3L17 28l-2.5-3.5h-5z' fill='%23d9d3c3'/%3E%3Cpath d='M5 19h22l-1.2 1.5H6.2z' fill='%237fae6a'/%3E%3Cpath d='M12 19v-7h8v7z' fill='%23efeadc'/%3E%3Cpath d='M10.5 12.5L16 7l5.5 5.5z' fill='%232f8f83'/%3E%3Cpath d='M16 2.2l1.7 2.3L16 6.8l-1.7-2.3z' fill='%237fe3f2'/%3E%3Crect x='15' y='14.5' width='2' height='4.5' rx='1' fill='%232b4a73'/%3E%3C/svg%3E">
+
+  <!-- 最先装好报错收集：window.onerror 和 unhandledrejection 写进隐藏的 #debug-errors，方便无头浏览器检查 -->
+  <script>
+    (function () {
+      var pending = [];
+      var seen = {};
+      var lines = 0;
+      function target() { return document.getElementById('debug-errors'); }
+      function write(text) {
+        var key = String(text).slice(0, 300);
+        if (seen[key]) { seen[key]++; return; }
+        seen[key] = 1;
+        var pre = target();
+        if (!pre) { pending.push(text); return; }
+        if (lines >= 60) return;
+        lines++;
+        pre.textContent += (pre.textContent ? '\n' : '') + text;
+      }
+      function describe(err) {
+        if (!err) return String(err);
+        if (err.stack) return String(err.stack).split('\n').slice(0, 4).join('\n');
+        return err.message ? err.name + ': ' + err.message : String(err);
+      }
+      window.__townDebug = function (label, err) { write('[' + label + '] ' + describe(err)); };
+      window.__townDebugFlush = function () { var q = pending; pending = []; for (var i = 0; i < q.length; i++) write(q[i]); };
+      window.onerror = function (message, source, line, col, error) {
+        write('[error] ' + (error ? describe(error) : message) + (source ? ' @ ' + source + ':' + line + ':' + col : ''));
+      };
+      window.addEventListener('unhandledrejection', function (event) {
+        write('[unhandledrejection] ' + describe(event.reason));
+      });
+      document.addEventListener('DOMContentLoaded', window.__townDebugFlush);
+      // 先按本地时刻粗定面板色调，app.js 拿到太阳高度后再细调
+      var h = new Date().getHours();
+      document.documentElement.setAttribute('data-tone', h >= 7 && h < 17 ? 'day' : 'night');
+    })();
+  </script>
+
+  <!-- town/server.py 把页面放在 "/"、文件放在 "/static/"；直接用静态服务器打开 static 目录时，文件就在页面旁边 -->
+  <link rel="stylesheet" href="static/style.css" onerror="this.onerror=null;this.href='style.css'">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 天空之城 -->
+  <div id="town" class="town" aria-label="Auto-Agent 天空之城三维场景"></div>
+  <!-- 建筑头顶的状态小牌，由 app.js 按 town.buildings() 的屏幕坐标摆放 -->
+  <div id="chips" class="chips" aria-hidden="true"></div>
+
+  <div id="hud" class="hud">
+    <!-- 顶部中间：灵动岛（常驻）、截止条、断线横幅、顶部动态 -->
+    <div class="top-stack">
+      <!-- 灵动岛（hud/tracks.js 填内容）：水晶灯是引擎灯，上面一行两条轨道各几条进行中，下面一行轮播正在发生的事；
+           鼠标移上去展开成轨道大盘（#tracks），点一下固定；有红线问题等你时自己展开，问题和选项摆在 #pulse-ask 里 -->
+      <div id="pulse" class="glass pulse" role="group" aria-label="灵动岛：驾驶引擎和两条轨道" data-engine="unknown">
+        <button class="pulse-main" id="pulse-main" type="button" aria-expanded="false" aria-controls="tracks" title="移上来看全自动、半自动两栏大盘；点一下固定">
+          <span class="pulse-gem" aria-hidden="true"><span class="pulse-lamp" id="pulse-lamp" data-state="unknown"></span></span>
+          <span class="pulse-text">
+            <span class="pulse-top"><span class="pulse-engine" id="pulse-engine">引擎连接中…</span><span class="pulse-segs" id="pulse-segs"></span></span>
+            <span class="pulse-now" id="pulse-now"></span>
+          </span>
+        </button>
+        <button class="pulse-you" id="pulse-you" type="button" hidden></button>
+        <div class="pulse-ask" id="pulse-ask" role="region" aria-label="等你回答的红线问题" aria-live="polite" hidden></div>
+      </div>
+
+      <!-- 北京时间和截止条 -->
+      <section id="deadlines" class="glass island is-strip deadlines" aria-label="截止日期和北京时间">
+        <div class="bj-clock" id="bj-clock"></div>
+        <div class="dl-track" id="dl-track" hidden></div>
+      </section>
+
+      <div id="banner" class="banner" role="status" hidden></div>
+      <div id="feed" class="feed" aria-live="polite"></div>
+    </div>
+
+    <!-- 左列：时间天气、轨道、项目、流水线（默认都收成胶囊） -->
+    <div class="left-stack">
+      <section id="card-time" class="glass island card card-time" aria-label="时间和天气">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Auto-Agent 天空之城</span>
+          <span class="tag" id="time-tag">实时</span>
+        </header>
+        <div class="clock-row">
+          <span class="clock" id="clock">--:--</span>
+          <span class="clock-side">
+            <span class="date" id="date">—</span>
+            <span class="machine-time" id="machine-time" hidden></span>
+          </span>
+        </div>
+        <button class="weather-row" id="weather-row" type="button" data-pop="weather" aria-label="天气设置">
+          <span class="wx-icon" id="wx-icon" aria-hidden="true"></span>
+          <span class="temp" id="temp">--°</span>
+          <span class="wx-text">
+            <span class="wx-label" id="wx-label">天气加载中</span>
+            <span class="wx-city" id="wx-city">—</span>
+          </span>
+          <span class="tag" id="wx-tag">实时</span>
+        </button>
+        <div class="sky-row" id="sky-row"></div>
+        <div class="wx-note" id="wx-note" hidden></div>
+      </section>
+
+      <!-- 轨道岛（hud/tracks.js 填内容）：全自动、半自动、没接引擎；每个项目一行，点开是红线问题、关卡、AI 自定的决定、授权书 -->
+      <aside id="tracks" class="glass island panel tracks" aria-label="轨道：全自动和半自动" data-mode="dock">
+        <button class="panel-head" id="tracks-toggle" type="button" aria-expanded="false" aria-controls="tracks-body">
+          <span class="ctl-icon" data-hicon="rails"></span>
+          <span class="panel-title">轨道</span>
+          <span class="panel-counts" id="tracks-counts"></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="panel-body" id="tracks-body"></div>
+      </aside>
+
+      <!-- 项目页签和流水线矩阵（portfolio 数据接入后才出现） -->
+      <aside id="projects" class="glass island panel projects" aria-label="项目" hidden>
+        <button class="panel-head" id="projects-toggle" type="button" aria-expanded="true" aria-controls="projects-body">
+          <span class="ctl-icon" data-hicon="grid"></span>
+          <span class="panel-title">项目</span>
+          <span class="panel-counts" id="projects-counts"></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="panel-body" id="projects-body"></div>
+      </aside>
+
+      <aside id="pipeline" class="glass island panel pipeline" aria-label="流水线">
+        <button class="panel-head" id="pipeline-toggle" type="button" aria-expanded="true" aria-controls="pipeline-body">
+          <span class="ctl-icon" data-hicon="belt"></span>
+          <span class="panel-title">流水线</span>
+          <span class="panel-counts" id="pipeline-counts"></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="panel-body" id="pipeline-body"></div>
+      </aside>
+    </div>
+
+    <!-- 右列：中台状态和花费、检查器、小地图 -->
+    <div class="right-stack">
+      <section id="card-hub" class="glass island card card-hub" aria-label="中台状态">
+        <button class="hub-row" type="button" data-focus="router" aria-label="看分拣中心">
+          <span class="lamp" id="hub-lamp" data-state="unknown"></span>
+          <span class="hub-label" id="hub-label">连接中…</span>
+          <svg class="beat" id="hub-beat" viewBox="0 0 120 28" aria-hidden="true">
+            <path class="beat-base" d="M0 14 H120"/>
+            <path class="beat-line" d="M0 14 H34 L40 14 L45 5 L51 24 L56 9 L60 14 H120"/>
+          </svg>
+        </button>
+        <div class="hub-sub" id="hub-sub">—</div>
+        <div class="res-strip" id="res-strip" hidden></div>
+        <button class="cost" type="button" data-focus="cost-meter" aria-label="看电表">
+          <svg class="gauge" id="cost-gauge" viewBox="0 0 64 38" aria-hidden="true">
+            <path class="gauge-track" d="M6 34 A26 26 0 0 1 58 34"/>
+            <path class="gauge-fill" id="gauge-fill" d="M6 34 A26 26 0 0 1 58 34" pathLength="100"/>
+            <line class="gauge-needle" id="gauge-needle" x1="32" y1="34" x2="32" y2="13"/>
+            <circle class="gauge-hub" cx="32" cy="34" r="2.6"/>
+          </svg>
+          <span class="cost-text">
+            <span class="cost-value" id="cost-value">$0.00</span>
+            <span class="cost-sub" id="cost-sub">24 小时花费</span>
+          </span>
+        </button>
+        <button class="remote-row" id="remote-row" type="button" data-focus="remote-island" aria-label="看 GPU 岛" hidden>
+          <span class="remote-name">GPU</span>
+          <span class="remote-mini" id="remote-mini" aria-hidden="true"></span>
+          <span class="remote-text" id="remote-text">—</span>
+        </button>
+        <div class="hub-meta" id="hub-meta"></div>
+      </section>
+
+      <aside id="inspector" class="glass panel inspector" aria-label="详情" hidden>
+        <header class="insp-head">
+          <span class="insp-kind" id="insp-kind"></span>
+          <h2 class="insp-title" id="insp-title"></h2>
+          <button class="icon-btn" id="insp-focus" type="button" title="镜头飞过去" aria-label="镜头飞过去"></button>
+          <button class="icon-btn" id="insp-close" type="button" title="关闭（Esc）" aria-label="关闭"></button>
+        </header>
+        <div class="insp-body" id="insp-body"></div>
+      </aside>
+
+      <section id="minimap" class="glass island minimap" aria-label="小地图" hidden>
+        <header class="minimap-head"><span class="ctl-icon" data-hicon="map"></span><span>小地图</span><span class="minimap-view" id="minimap-view"></span></header>
+        <div class="minimap-map" id="minimap-map"></div>
+      </section>
+    </div>
+
+    <div class="hud-bottom" id="hud-bottom">
+    <!-- 左下：中台日志滚动字幕 -->
+    <footer id="ticker" class="glass island is-strip ticker" aria-label="中台日志">
+      <span class="ticker-label">中台日志</span>
+      <div class="ticker-track"><div class="ticker-reel" id="ticker-reel"></div></div>
+    </footer>
+
+    <!-- 底部中间：悬浮的控制条。前三个是三座可以收起的浮岛（指挥室、待办、对话亭）的开关，灯和角标一直在 -->
+    <nav id="controls" class="glass controls" aria-label="控制">
+      <button type="button" class="ctl ctl-main ctl-control" id="ctl-control" aria-expanded="false" aria-controls="control" data-tip="指挥室" title="指挥室：每个项目做到哪一步、有没有断、谁在做；每个 Agent 一个对话窗口"><span class="cr-lamp" id="control-lamp" aria-hidden="true"></span><span class="ctl-text">指挥室</span></button>
+      <button type="button" class="ctl ctl-main ctl-todo" id="ctl-todo" aria-expanded="false" aria-controls="todo" data-tip="待办" title="待办：要你拍板的事"><span class="ctl-icon" data-hicon="todo"></span><span class="ctl-text">待办</span><span class="ctl-badge" id="todo-badge" aria-label="要你处理的件数" hidden></span></button>
+      <button type="button" class="ctl ctl-main ctl-chat" id="ctl-chat" aria-pressed="false" data-tip="对话" title="对话亭：在小镇里直接和 Claude 对话"><span class="ctl-icon" data-hicon="chat"></span><span class="ctl-text">对话</span><span class="ctl-badge is-wait" id="chat-badge" aria-label="对话亭在等你确认的个数" hidden></span></button>
+      <span class="ctl-sep" aria-hidden="true"></span>
+      <button type="button" class="ctl" data-pop="layers" id="ctl-layers" data-tip="图层" title="视图、图层、只看一个项目、闲置巡游"><span class="ctl-icon" data-hicon="layers"></span><span class="ctl-text">图层</span></button>
+      <button type="button" class="ctl" id="ctl-inventory" aria-expanded="false" data-tip="清单" title="自动化清单：所有会自己动的东西"><span class="ctl-icon" data-hicon="list"></span><span class="ctl-text">清单</span></button>
+      <span class="ctl-sep" aria-hidden="true"></span>
+      <button type="button" class="ctl" data-pop="weather" id="ctl-weather" data-tip="天气"><span class="ctl-icon" data-icon="cloud"></span><span class="ctl-text">天气</span></button>
+      <button type="button" class="ctl" data-pop="time" id="ctl-time" data-tip="时间"><span class="ctl-icon" data-icon="clock"></span><span class="ctl-text">时间</span></button>
+      <button type="button" class="ctl" data-pop="place" id="ctl-place" data-tip="位置"><span class="ctl-icon" data-icon="pin"></span><span class="ctl-text">位置</span></button>
+      <span class="ctl-sep" aria-hidden="true"></span>
+      <button type="button" class="ctl ctl-switch" id="ctl-demo" aria-pressed="false" data-tip="演示" title="用合成数据让小镇热闹起来（会一直标着“演示数据”）"><span class="switch" aria-hidden="true"></span><span class="ctl-text">演示</span></button>
+      <button type="button" class="ctl" id="ctl-quality" data-tip="画质" title="画质"><span class="ctl-icon" data-icon="gem"></span><span class="ctl-text">画质 高</span></button>
+      <button type="button" class="ctl" id="ctl-labels" aria-pressed="true" data-tip="小牌" title="建筑头顶的状态小牌"><span class="ctl-icon" data-icon="tag"></span><span class="ctl-text">小牌</span></button>
+      <a class="ctl ctl-guide" id="ctl-guide" href="static/guide.html" target="_blank" rel="noopener" data-tip="使用说明" title="使用说明（新标签页打开）"><span class="ctl-icon" data-hicon="book"></span><span class="ctl-text">使用说明</span></a>
+      <button type="button" class="ctl ctl-only-icon" id="ctl-hide" data-tip="隐藏面板" title="隐藏面板（Shift+H）" aria-label="隐藏面板"><span class="ctl-icon" data-icon="eye"></span></button>
+      <button type="button" class="ctl ctl-only-icon" id="ctl-full" data-tip="全屏" title="全屏" aria-label="全屏"><span class="ctl-icon" data-icon="expand"></span></button>
+    </nav>
+    </div>
+
+    <div id="pop-weather" class="glass popover" role="dialog" aria-label="天气" hidden></div>
+    <div id="pop-time" class="glass popover" role="dialog" aria-label="时间" hidden></div>
+    <div id="pop-place" class="glass popover" role="dialog" aria-label="位置" hidden></div>
+    <div id="pop-layers" class="glass popover pop-layers" role="dialog" aria-label="看哪里" hidden></div>
+
+    <!-- 自动化清单抽屉 -->
+    <aside id="inventory" class="glass drawer" aria-label="自动化清单" hidden>
+      <header class="drawer-head">
+        <span class="drawer-title"><span class="ctl-icon" data-hicon="list"></span>自动化清单</span>
+        <span class="drawer-sub" id="inventory-sub"></span>
+        <button class="icon-btn" id="inventory-close" type="button" title="关闭（Esc）" aria-label="关闭"><span class="ctl-icon" data-hicon="close"></span></button>
+      </header>
+      <div class="drawer-body" id="inventory-body"></div>
+    </aside>
+
+    <!-- 指挥室（hud/control.js 填内容）：每个项目的流水线、每个 Agent 的对话窗口 -->
+    <aside id="control" class="glass control-room" aria-label="指挥室" hidden>
+      <header class="cr-head">
+        <span class="drawer-title"><span class="ctl-icon" data-hicon="target"></span>指挥室</span>
+        <nav class="cr-tabs" id="cr-tabs" role="tablist"></nav>
+        <span class="cr-asof" id="cr-asof"></span>
+        <button class="icon-btn" id="cr-close" type="button" title="关闭（Esc）：开着的终端照跑" aria-label="关闭"><span class="ctl-icon" data-hicon="close"></span></button>
+      </header>
+      <div class="cr-main">
+        <div class="cr-left" id="cr-left"></div>
+        <div class="cr-right" id="cr-right">
+          <div class="cr-right-head" id="cr-right-head"></div>
+          <div class="cr-right-body" id="cr-right-body"></div>
+          <div class="chat-term cr-term" id="cr-term" hidden></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 待办抽屉（hud/todo.js、hud/desk.js 填内容）：接入流程、要你回复的、要你批的、最近已记 -->
+    <aside id="todo" class="glass drawer todo-drawer" aria-label="待办" hidden>
+      <header class="drawer-head">
+        <span class="drawer-title"><span class="ctl-icon" data-hicon="todo"></span>待办</span>
+        <span class="drawer-sub" id="todo-sub"></span>
+        <button class="icon-btn" id="todo-refresh" type="button" title="刷新" aria-label="刷新"><span class="ctl-icon" data-hicon="refresh"></span></button>
+        <button class="icon-btn" id="todo-close" type="button" title="关闭（Esc）" aria-label="关闭"><span class="ctl-icon" data-hicon="close"></span></button>
+      </header>
+      <div class="drawer-body" id="todo-body"></div>
+    </aside>
+
+    <!-- 引擎的两张单子（hud/tracks.js 填内容）：今日摘要和最近 30 轮；授权书和签字 -->
+    <aside id="ap-sheet" class="glass drawer ap-sheet" aria-label="驾驶引擎" hidden>
+      <header class="drawer-head">
+        <span class="drawer-title" id="ap-sheet-title"></span>
+        <span class="drawer-sub" id="ap-sheet-sub"></span>
+        <button class="icon-btn" id="ap-sheet-refresh" type="button" title="刷新" aria-label="刷新"><span class="ctl-icon" data-hicon="refresh"></span></button>
+        <button class="icon-btn" id="ap-sheet-close" type="button" title="关闭（Esc）" aria-label="关闭"><span class="ctl-icon" data-hicon="close"></span></button>
+      </header>
+      <div class="drawer-body" id="ap-sheet-body"></div>
+    </aside>
+
+    <div id="tour-chip" class="tour-chip" role="status" hidden></div>
+    <div id="scene-note" class="scene-note" role="status" hidden></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </div>
+
+  <!-- 对话亭（右侧浮岛，hud/chat.js 填内容） -->
+  <aside id="chat" class="glass chat" aria-label="对话亭" hidden></aside>
+
+  <button id="hud-restore" class="hud-restore glass" type="button" hidden>显示面板</button>
+  <div id="demo-badge" class="demo-badge" role="status" hidden>演示数据</div>
+  <pre id="debug-errors" hidden></pre>
+
+  <noscript><p class="noscript">这个页面需要打开 JavaScript。</p></noscript>
+  <script type="module" src="static/app.js" onerror="this.remove();var s=document.createElement('script');s.type='module';s.src='app.js';document.body.appendChild(s);"></script>
+</body>
+</html>

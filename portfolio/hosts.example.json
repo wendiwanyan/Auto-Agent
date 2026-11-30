@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "about": "示例算力机器清单（可选）。复制为 portfolio/hosts.json 并填写你在 ~/.ssh/config 里配好的 SSH 别名与卡槽归属。",
+  "hosts": {
+    "gpu1": {
+      "label": "GPU Server 1",
+      "ssh": "gpu1",
+      "managed": true,
+      "gpu_count": 1,
+      "gpu_model": "NVIDIA GPU",
+      "gpu_mem_mib": 24576,
+      "nominal": {"owner": "demo", "gpus": {"0": "demo"}},
+      "owners": [
+        {"match": "demo-project", "project": "demo"}
+      ],
+      "note": "示例远程 GPU 节点"
+    }
+  }
+}

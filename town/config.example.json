@@ -1,0 +1,21 @@
+{
+  "port": 8765,
+  "remote": {
+    "enabled": false,
+    "host": "gpu1",
+    "interval_s": 60,
+    "timeout_s": 20,
+    "workdir": "/data/your-user/your-project",
+    "ledger": "experiments/demo-gd-rate/runs.jsonl",
+    "own_process_hint": "demo-gd-rate",
+    "neighbor_process_hint": ""
+  },
+  "chat": {
+    "enabled": true,
+    "claude_bin": null,
+    "max_concurrent": 2,
+    "timeout_min": 30,
+    "max_message_chars": 20000,
+    "budget_usd_per_turn": null
+  }
+}

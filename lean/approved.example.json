@@ -1,0 +1,27 @@
+{
+  "statements": [
+    {
+      "id": "demo-gd-contracts",
+      "statement": "AutoResearch/Statements/Demo.lean",
+      "proof_module": "AutoResearch.Proofs.Demo",
+      "obligations": [
+        {
+          "prop": "AutoResearch.Demo.GdContracts",
+          "proof": "AutoResearch.Demo.gdContracts"
+        },
+        {
+          "prop": "AutoResearch.Demo.GdContracts.Satisfiable",
+          "proof": "AutoResearch.Demo.gdContracts_satisfiable"
+        }
+      ],
+      "frozen_files": {
+        "AutoResearch/Statements/Demo.lean": "e1f2642f1297559a594fd436a2b24cd92541702aa39b3896fb6d39b901d23d46"
+      },
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "approved_by": "claude（示例自检，不是用户批准）",
+      "approved_at": "2026-11-02",
+      "note": "示例陈述，只用来自检数学闭环"
+    }
+  ]
+}

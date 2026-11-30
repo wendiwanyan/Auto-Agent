@@ -1,0 +1,23 @@
+{
+  "autoagent-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ../providers/agy_guard.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 -I ../providers/agy_guard.py",
+        "timeout": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "key": "demo",
+  "name": "示例项目",
+  "short": "示例",
+  "mode": "semi",
+  "home": null,
+  "library": null,
+  "briefs": ["research/briefs/2026-01-01-demo.md"],
+  "protocols": [],
+  "goal": {"main": "一句话主目标：做出什么、投到哪里", "side": null},
+  "priority": 1,
+  "deadlines": [{"label": "投稿截止（官方）", "date": "2027-01-15"}],
+  "hosts": [
+    {"alias": "gpu1", "gpus": [0], "gpu_mem_gb": 20, "max_parallel": 2, "workdir": "/data/me/demo",
+     "yield_to": [], "notes": "ssh 别名要先在 ~/.ssh/config 里配好；多人共用的机器把别人的训练进程名写进 yield_to"}
+  ],
+  "budget": {"turns_per_day": 12, "usd_per_day_alert": 60, "gpu_hours_total": null},
+  "stop_loss": ["主实验 5 个种子的均值低于最强基线：停下来问我"],
+  "red_lines_extra": [],
+  "allow_extra": [],
+  "deny_extra": [],
+  "supersedes": [],
+  "notes": "把这份文件复制成 <项目编号>.json 再改。mode 写 semi（你定简报和 Lean 陈述、决定投稿）或 auto（只有红线找你）。字段说明见 autopilot/README.md。"
+}

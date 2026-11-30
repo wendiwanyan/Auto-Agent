@@ -1,0 +1,1 @@
+Per-step contraction rate of gradient descent on a quadratic with spectrum in [mu, L] = [0.1, 1.0]. Line: theoretical rate max(|1 - eta*mu|, |1 - eta*L|). Points: measured rate (||x_T|| / ||x_0||)^(1/T) with T = 400, mean and 95% CI over 5 seeds. Dotted line: optimal step size 2/(mu + L). Shaded region: eta*L >= 2, where the theory predicts no convergence.

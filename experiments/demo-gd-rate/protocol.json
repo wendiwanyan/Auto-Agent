@@ -1,0 +1,26 @@
+{
+  "id": "demo-gd-rate",
+  "title": "示例：二次函数上梯度下降的每步收缩率，理论预测对比实测",
+  "experiments": [
+    {
+      "id": "rate-vs-step",
+      "question": "理论预测的收缩率在实测中成立吗？步长越过 2/L 时，会不会像理论说的那样不再收敛？",
+      "claim": "每步收缩率等于 max(|1-ημ|, |1-ηL|)；η·L ≥ 2 时不再收缩",
+      "expected": "η·L < 2 时，实测收缩率和理论值相差不到 0.02；η·L = 2 时约等于 1；η·L > 2 时大于 1",
+      "primary_metric": "rate_error",
+      "goal": "min",
+      "seeds": [0, 1, 2, 3, 4],
+      "arms": [
+        {"name": "eta_L=0.25", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 0.25}},
+        {"name": "eta_L=0.50", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 0.5}},
+        {"name": "eta_L=0.75", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 0.75}},
+        {"name": "eta_L=1.00", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 1.0}},
+        {"name": "eta_L=1.25", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 1.25}},
+        {"name": "eta_L=1.50", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 1.5}},
+        {"name": "eta_L=1.75", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 1.75}},
+        {"name": "eta_L=2.00", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 2.0}},
+        {"name": "eta_L=2.25", "role": "condition", "tuning_budget": 0, "params": {"eta_L": 2.25}}
+      ]
+    }
+  ]
+}

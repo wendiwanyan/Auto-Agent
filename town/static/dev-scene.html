@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小镇场景调试</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #141a28; overflow: hidden; font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; }
+    #town { position: fixed; inset: 0; }
+    #panel { position: fixed; left: 12px; top: 12px; z-index: 10; width: 248px; padding: 10px 12px; border-radius: 12px; background: rgba(18, 22, 34, 0.82); color: #e8ecf4; font-size: 12px; line-height: 1.5; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); }
+    #panel h1 { margin: 0 0 6px; font-size: 13px; }
+    #panel .tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; background: #ff8a00; color: #1d1300; font-weight: 700; font-size: 11px; }
+    #panel label { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 4px 0; }
+    #panel select, #panel input[type=range] { width: 140px; }
+    #panel .row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    #panel button { padding: 3px 7px; border: 0; border-radius: 6px; background: #2d3650; color: #e8ecf4; font-size: 12px; cursor: pointer; }
+    #panel button:hover { background: #3c4868; }
+    #panel .muted { color: #9aa3b5; }
+    #log { margin-top: 6px; max-height: 90px; overflow: auto; color: #b9c2d6; font-size: 11px; white-space: pre-wrap; }
+    #debug-errors { position: fixed; right: 8px; bottom: 8px; z-index: 20; max-width: 50vw; max-height: 40vh; overflow: auto; margin: 0; padding: 6px 8px; border-radius: 8px; background: rgba(140, 20, 20, 0.92); color: #fff; font-size: 11px; white-space: pre-wrap; }
+    #debug-errors:empty { display: none; }
+  </style>
+</head>
+<body>
+  <div id="town"></div>
+  <div id="panel">
+    <h1>小镇场景调试 <span class="tag">演示数据</span></h1>
+    <div class="muted">用假数据单独驱动 scene.js，不连服务器。</div>
+    <label>数据 <select id="scenario">
+      <option value="real">像真实的一样</option>
+      <option value="busy">很忙</option>
+      <option value="live">会自己变（看动画）</option>
+      <option value="dead">中台停了</option>
+      <option value="empty">空数据</option>
+      <option value="chaos">乱七八糟的字段</option>
+    </select></label>
+    <label>天气 <select id="weather">
+      <option value="clear">晴</option><option value="partly">少云</option><option value="cloudy">多云</option><option value="fog">雾</option>
+      <option value="drizzle">毛毛雨</option><option value="rain">雨</option><option value="heavy_rain">大雨</option>
+      <option value="snow">雪</option><option value="heavy_snow">大雪</option><option value="thunder">雷暴</option>
+    </select></label>
+    <label>强度 <input id="intensity" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+    <label>时刻 <input id="hour" type="range" min="0" max="24" step="0.05" value="12"></label>
+    <label>季节 <select id="season"><option value="auto">按日期</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select></label>
+    <label>风向/风速 <span><input id="wdir" type="range" min="0" max="360" step="5" value="250" style="width:66px"><input id="wspd" type="range" min="0" max="20" step="0.5" value="4" style="width:66px"></span></label>
+    <label>群岛数据 <select id="portfolio">
+      <option value="real">按 §2.6（像真实的）</option>
+      <option value="rich">加登记道具（props 等）</option>
+      <option value="live">primary 已接入（演示争用）</option>
+      <option value="off">enabled:false（只有老城）</option>
+      <option value="none">没有 portfolio 字段</option>
+      <option value="empty">enabled 但没有项目</option>
+      <option value="chaos">乱七八糟的字段</option>
+    </select></label>
+    <label>视图 <select id="view">
+      <option value="">（不动）</option><option value="overview">全景</option><option value="oldtown">老城</option>
+      <option value="alpha">Alpha</option><option value="beta">Beta</option><option value="gamma">Gamma</option><option value="delta">竞赛</option>
+      <option value="plants">电厂</option><option value="avenue">截止大道</option>
+    </select></label>
+    <label>只看 <select id="filter"><option value="">全部</option><option value="alpha">Alpha</option><option value="beta">Beta</option><option value="gamma">Gamma</option><option value="delta">竞赛</option></select></label>
+    <div class="row" id="layers"></div>
+    <div class="row">
+      <button data-emit="event">事件包</button><button data-emit="hub-tick">心跳</button><button data-emit="remote-poll">远程轮询</button>
+      <button data-emit="notification">通知</button><button data-emit="decision-opened">新卡片</button><button data-emit="decision-answered">回复卡片</button>
+      <button data-emit="lightning">闪电</button><button id="advance">推进一个任务</button><button id="quality">画质：高</button>
+      <button data-focus="router">看分拣中心</button><button data-focus="remote-island">看 GPU 岛</button><button data-focus="home">全景</button>
+    </div>
+    <div id="log"></div>
+  </div>
+  <pre id="debug-errors"></pre>
+  <pre id="dev-stats" hidden></pre>
+  <pre id="dev-world" hidden></pre>
+  <pre id="dev-perf" hidden></pre>
+  <script>
+    (function () {
+      const box = document.getElementById('debug-errors');
+      const add = (msg) => { box.textContent += msg + '\n'; };
+      window.addEventListener('error', (e) => add('错误：' + (e.message || e.error) + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')));
+      window.addEventListener('unhandledrejection', (e) => add('未处理的 Promise：' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)));
+      const origErr = console.error;
+      console.error = function (...a) { add('console.error：' + a.map((x) => (x && x.stack) || String(x)).join(' ')); origErr.apply(console, a); };
+    })();
+  </script>
+  <script type="module">
+    import { createTown } from './scene.js';
+
+    const P = new URLSearchParams(location.search);
+    const $ = (id) => document.getElementById(id);
+    const log = (t) => { const el = $('log'); el.textContent = (new Date().toTimeString().slice(0, 8) + ' ' + t + '\n' + el.textContent).slice(0, 2000); };
+    if (P.get('ui') === '0') $('panel').style.display = 'none';
+
+    // ---------- 简化的太阳/月亮位置（只用于调试页；正式页面由 sky.js 计算） ----------
+    const RAD = Math.PI / 180;
+    function sunPos(date, lat, lon, raShift = 0, decScale = 1) {
+      const d = date.getTime() / 86400000 - 10957.5;
+      const g = (357.529 + 0.98560028 * d) * RAD;
+      const q = 280.459 + 0.98564736 * d;
+      const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD;
+      const e = (23.439 - 0.00000036 * d) * RAD;
+      let ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) + raShift;
+      const dec = Math.asin(Math.sin(e) * Math.sin(L)) * decScale;
+      const gmst = (18.697374558 + 24.06570982441908 * d) % 24;
+      const H = (gmst * 15 + lon) * RAD - ra;
+      const phi = lat * RAD;
+      const el = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H));
+      const az = Math.atan2(-Math.sin(H), Math.tan(dec) * Math.cos(phi) - Math.sin(phi) * Math.cos(H));
+      return { elevation: el, azimuth: (az + 2 * Math.PI) % (2 * Math.PI) };
+    }
+    function moonPhase(date) {
+      const synodic = 29.530588853;
+      const ref = Date.UTC(2000, 0, 6, 18, 14);
+      return (((date.getTime() - ref) / 86400000 / synodic) % 1 + 1) % 1;
+    }
+    const LAT = Number(P.get('lat') || 34.05), LON = Number(P.get('lon') || -118.24);
+
+    // ---------- 预设（截图用） ----------
+    const PRESETS = {
+      day: { time: '2026-11-03T12:30', weather: 'clear', intensity: 0.4 },
+      dusk: { time: '2026-11-03T16:48', weather: 'cloudy', intensity: 0.55 },
+      night: { time: '2026-11-03T21:30', weather: 'heavy_snow', intensity: 0.9, snowcover: 0.85 },
+      storm: { time: '2026-11-03T15:10', weather: 'thunder', intensity: 1, script: 'e:lightning;a:0.42' },
+      rain: { time: '2026-11-03T10:00', weather: 'rain', intensity: 0.7 },
+      fog: { time: '2026-11-03T08:10', weather: 'fog', intensity: 0.8 },
+    };
+    const preset = PRESETS[P.get('preset')] || {};
+    const opt = (k, d) => (P.get(k) != null ? P.get(k) : preset[k] != null ? preset[k] : d);
+
+    let weather = opt('weather', 'clear');
+    let intensity = Number(opt('intensity', 0.6));
+    let season = opt('season', 'auto');
+    let windDir = Number(opt('wdir', 250)), windSpeed = Number(opt('wspd', 4));
+    const speed = Number(opt('speed', 1));
+    const t0 = opt('time', null);
+    const startReal = Date.now();
+    let baseMs = t0 ? new Date(t0).getTime() : Date.now();
+    let hourOverride = null;
+    const snowcover = opt('snowcover', null);
+    $('weather').value = weather;
+    $('intensity').value = intensity;
+    $('season').value = season;
+    $('wdir').value = windDir;
+    $('wspd').value = windSpeed;
+
+    function nowWorld() {
+      return new Date(baseMs + (Date.now() - startReal) * speed);
+    }
+    function seasonOf(d) {
+      const m = d.getMonth();
+      return m <= 1 || m === 11 ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn';
+    }
+    let firstEnv = true;
+    function environment() {
+      const date = nowWorld();
+      const sun = sunPos(date, LAT, LON);
+      const phase = moonPhase(date);
+      const moon = sunPos(date, LAT, LON, phase * 2 * Math.PI, 0.9);
+      const el = sun.elevation / RAD;
+      const daylight = Math.min(1, Math.max(0, (el + 6) / 14));
+      const env = {
+        date, sun, moon: { ...moon, phase }, daylight, weather, intensity,
+        wind: { speed: windSpeed, dir: windDir }, temperature: weather.includes('snow') ? -2 : 13,
+        season: season === 'auto' ? seasonOf(date) : season,
+      };
+      if (firstEnv && snowcover != null) env.snowCover = Number(snowcover);
+      firstEnv = false;
+      return env;
+    }
+
+    // ---------- 假数据 ----------
+    const iso = (ms) => { const d = new Date(ms); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+    const RULES = [
+      { name: '每晚关卡和审计', kind: 'checks', skill: null, trigger: { source: 'schedule', types: ['nightly.checks'] }, approval: 'auto', notify: 'on_failure', timeout_min: 60, building: 'inspection' },
+      { name: '每天扫 arXiv', kind: 'claude', skill: 'lit-scan', trigger: { source: 'schedule', types: ['daily.arxiv'] }, approval: 'auto', notify: 'needed', timeout_min: 40, building: 'observatory' },
+      { name: '陈述批准后开始证明', kind: 'claude', skill: 'lean-prove', trigger: { source: 'lean', types: ['statement.approved'] }, approval: 'ask', notify: 'always', timeout_min: 180, building: 'forge' },
+      { name: '协议批准后跑实验', kind: 'claude', skill: 'run-experiment', trigger: { source: 'experiment', types: ['protocol.approved'] }, approval: 'ask', notify: 'always', timeout_min: 600, building: 'lab' },
+      { name: '每周复盘 skill', kind: 'claude', skill: 'skill-retro', trigger: { source: 'schedule', types: ['weekly.retro'] }, approval: 'auto', notify: 'always', timeout_min: 60, building: 'workshop' },
+    ];
+    function schedules(now) {
+      const mk = (name, at, weekday, type) => {
+        const [h, m] = at.split(':').map(Number);
+        const d = new Date(now); d.setHours(h, m, 0, 0);
+        if (weekday) { const wd = ((d.getDay() + 6) % 7) + 1; d.setDate(d.getDate() + (weekday - wd)); }
+        let last = d.getTime();
+        const per = weekday ? 7 * 86400000 : 86400000;
+        while (last > now) last -= per;
+        while (last + per <= now) last += per;
+        const next = last + per;
+        return { name, at, weekday, event_type: type, rule: name, last_slot: iso(last), next_run: iso(next), seconds_to_next: Math.round((next - now) / 1000) };
+      };
+      return [mk('每天扫 arXiv', '07:30', null, 'daily.arxiv'), mk('每晚关卡和审计', '02:00', null, 'nightly.checks'), mk('每周复盘 skill', '09:00', 1, 'weekly.retro')];
+    }
+    let liveTasks = null;
+    let liveSeq = 100;
+    function baseState(now) {
+      return {
+        generated_at: iso(now), stale: false, demo: true,
+        hub: { alive: true, pid: 18281, tick_seconds: 30, log_tail: [{ time: iso(now - 420000), text: '开始任务 #3（协议批准后跑实验）' }] },
+        rules: RULES.map((r) => ({ ...r, stats: { total: 0, done: 0, failed: 0, skipped: 0, running: 0, pending_approval: 0, queued: 0, rejected: 0, cost_usd: 0, last_task_id: null } })),
+        schedules: schedules(now),
+        watches: [
+          { file: 'lean/approved.json', list_key: 'statements', source: 'lean', type: 'statement.approved', rule: '陈述批准后开始证明', entries: ['demo-gd-contracts'] },
+          { file: 'experiments/approved_protocols.json', list_key: 'protocols', source: 'experiment', type: 'protocol.approved', rule: '协议批准后跑实验', entries: ['demo-gd-rate', 'demo-gd-rate'] },
+        ],
+        events: [
+          { id: 1, source: 'schedule', type: 'daily.arxiv', subject: 'arxiv', status: 'routed', rule: '每天扫 arXiv', created_at: iso(now - 15 * 3600e3) },
+          { id: 2, source: 'schedule', type: 'weekly.retro', subject: 'skills', status: 'routed', rule: '每周复盘 skill', created_at: iso(now - 13 * 3600e3) },
+          { id: 3, source: 'experiment', type: 'protocol.approved', subject: 'demo-gd-rate', status: 'routed', rule: '协议批准后跑实验', created_at: iso(now - 9 * 60e3) },
+        ],
+        tasks: [
+          { id: 1, event_id: 1, rule: '每天扫 arXiv', status: 'skipped', created_at: iso(now - 15 * 3600e3), summary: '还没有 research/briefs/*.md，跳过', elapsed_s: null, timeout_min: 40 },
+          { id: 2, event_id: 2, rule: '每周复盘 skill', status: 'skipped', created_at: iso(now - 13 * 3600e3), summary: '还没有 research/briefs/*.md，跳过', elapsed_s: null, timeout_min: 60 },
+          { id: 3, event_id: 3, rule: '协议批准后跑实验', status: 'running', created_at: iso(now - 9 * 60e3), started_at: iso(now - 7 * 60e3), elapsed_s: 420 + Math.round((Date.now() - startReal) / 1000), timeout_min: 600 },
+        ],
+        decisions: { open: [], recent: [{ id: 1, task_id: 3, title: '批准跑实验：demo-gd-rate', answer: '同意', answered_at: iso(now - 8 * 60e3) }] },
+        costs: { day: { usd: 0, tasks: 0 }, week: { usd: 0, tasks: 0 }, month: { usd: 0, tasks: 0 }, alerts: { per_task_usd: 20, daily_usd: 50, weekly_usd: 200 }, running_tasks: 1 },
+        inbox: [
+          { file: '20261102-223116-9fa81f.md', title: '待你拍板 #1：批准跑实验', time: iso(now - 9 * 60e3) },
+          { file: '20261102-183840-d7dbaa.md', title: '中台启动', time: iso(now - 4 * 3600e3) },
+          { file: '20261102-062923-d7dbaa.md', title: '中台启动', time: iso(now - 16 * 3600e3) },
+        ],
+        research: { briefs: [{ file: '2026-11-02-demo.md', title: 'Opus 读 DemoModel', status: '已批准', created: '2026-11-02' }] },
+        experiments: [
+          { id: 'demo-gd-rate', title: '示例', approved: true, approved_at: '2026-11-02', expected_final_runs: 45, ledger: { final: { success: 45, failed: 0, interrupted: 0 } }, audit: { exists: true, passed: true } },
+          { id: 'demo-gd-rate', title: 'DemoModel 指令复现', approved: true, approved_at: '2026-11-02', expected_final_runs: 55, ledger: { final: { success: 0, failed: 0, interrupted: 0 }, explore: { success: 9, failed: 1, interrupted: 0 } }, audit: { exists: false, passed: null } },
+        ],
+        lean: { approved_statements: ['demo-gd-contracts'] },
+        skills: { skills: ['research-intake'], agents: ['statement-reviewer'], changelog_entries: 9 },
+        remote: {
+          enabled: true, host: 'gpu1', ok: true, checked_at: iso(now - 20e3), error: null,
+          gpu: { name: 'NVIDIA GPU (Demo)', used_mib: 34956, total_mib: 49140, util: 96 },
+          processes: [{ pid: 563664, used_mib: 8036, owner: 'neighbor', label: 'shared_eval_server.py' }, { pid: 563702, used_mib: 26134, owner: 'neighbor', label: 'neighbor_train.py' }],
+          jobs: [{ name: 's10-a', mtime: iso(now - 600e3) }], ledger_final_lines: 0,
+        },
+      };
+    }
+    function busyState(now) {
+      const s = baseState(now);
+      s.rules.push({ name: '每天整理收件箱', kind: 'claude', skill: 'inbox-tidy', approval: 'auto', timeout_min: 30, building: 'mystery-type' });
+      s.rules.push({ name: '论文初稿检查', kind: 'claude', skill: 'paper-draft', approval: 'ask', timeout_min: 120 });
+      const st = ['done', 'done', 'failed', 'done', 'skipped', 'rejected', 'done', 'done', 'failed', 'done', 'done', 'done', 'skipped', 'done'];
+      s.tasks = [];
+      let id = 1;
+      for (const x of st) s.tasks.push({ id: id++, event_id: null, rule: RULES[id % 5].name, status: x, created_at: iso(now - (40 - id) * 3600e3), elapsed_s: 600, timeout_min: 60 });
+      s.tasks.push({ id: id++, rule: '协议批准后跑实验', status: 'running', elapsed_s: 25200, timeout_min: 600 });
+      s.tasks.push({ id: id++, rule: '每晚关卡和审计', status: 'running', elapsed_s: 3300, timeout_min: 60 });
+      s.tasks.push({ id: id++, rule: '每天扫 arXiv', status: 'running', elapsed_s: 300, timeout_min: 40 });
+      s.tasks.push({ id: id++, rule: '陈述批准后开始证明', status: 'pending_approval' });
+      s.tasks.push({ id: id++, rule: '论文初稿检查', status: 'pending_approval' });
+      s.tasks.push({ id: id++, rule: '协议批准后跑实验', status: 'pending_approval' });
+      s.tasks.push({ id: id++, rule: '每周复盘 skill', status: 'queued' });
+      s.tasks.push({ id: id++, rule: '每周复盘 skill', status: 'queued' });
+      s.tasks.push({ id: id++, rule: '每天整理收件箱', status: 'failed', elapsed_s: 30, timeout_min: 30 });
+      s.tasks.push({ id: id++, rule: '没有这个规则', status: 'running', elapsed_s: 10 });
+      s.rules[0].stats = { ...s.rules[0].stats, done: 30, failed: 4, last_task_id: id - 9 };
+      s.decisions.open = [{ id: 2, task_id: 18, title: '批准开始证明', options: ['同意', '拒绝'] }, { id: 3, task_id: 19, title: '批准论文检查', options: ['同意', '拒绝'] }];
+      s.costs.day.usd = 38.5;
+      s.research.briefs.push({ title: '草稿 A', status: '草稿' }, { title: '草稿 B', status: '草稿' }, { title: '搁置的', status: '搁置' });
+      s.remote.processes.push({ pid: 1, used_mib: 9000, owner: 'town', label: 'demo-project/run.py' }, { pid: 2, used_mib: 2000, owner: 'other', label: 'python' });
+      s.remote.gpu.used_mib = 45000;
+      s.experiments[1].ledger.final.success = 21;
+      return s;
+    }
+    function chaosState(now) {
+      return {
+        hub: { alive: 'yes', tick_seconds: 'thirty' }, rules: [null, 5, { name: null, building: 'castle' }, { name: '只有名字' }, { name: '只有名字' }],
+        schedules: [{ at: 'xx' }, null, { name: '没有时间' }, { name: '坏', at: '25:99', weekday: 9 }], watches: 'nope',
+        tasks: [{ id: 1, status: 'weird' }, { status: 'running' }, { id: 2, rule: null, status: 'running', elapsed_s: -5, timeout_min: 0 }, { id: 2, status: 'done' }, { id: 'x', rule: '只有名字', status: 'pending_approval' }],
+        decisions: { open: 'many' }, costs: { day: { usd: 'free' }, alerts: null }, inbox: [null, { title: 3 }], research: { briefs: [{}, null] },
+        experiments: [{ ledger: null }, { id: 'e', expected_final_runs: -1, ledger: { final: { success: 'a' } } }],
+        remote: { enabled: true, ok: true, gpu: { used_mib: 99999, total_mib: 0, util: 400 }, processes: [{ used_mib: 1e9, owner: 'neighbor' }, null] },
+      };
+    }
+    // ---------- 群岛的合成演示数据（只在这个调试页用） ----------
+    function samplePortfolio(now, variant) {
+      if (variant === 'none') return undefined;
+      if (variant === 'off') return { enabled: false, ok: false, error: 'portfolio/ 不存在' };
+      if (variant === 'chaos') return { enabled: true, projects: [null, 5, { key: '../evil', name: '<b>x</b>' }, { key: 'alpha', plate: 'zz', color: 'red', lines: [{ id: 'x', stations: 'nope', jobs: [null], blockers: 'x', driver: 7 }, { stations: { brief: 'weird' } }], decisions: { items: 'x' }, papers: [{ pages_main: 'a' }] }], deadlines: [{ id: 'd', at_local: 'garbage' }, { id: 'e', at_local: '2026-12-01T00:00:00', alt: ['x'] }], hosts: [{ alias: 'primary', gpus: [{ index: 'a', util: 900 }] }, { alias: 'gpu1', gpus: null }], links: [{ id: 'l', from: 'nowhere', to: 'alpha' }], automations: [{ id: 'a' }], local: null, totals: 'x', hq: { decisions: [{ id: 'HQ-1', since: 'never' }] } };
+      const day0 = new Date(now); day0.setHours(0, 0, 0, 0);
+      const D = (s) => new Date(s + 'T00:00:00').getTime();
+      const days = (s) => Math.round((D(s) - day0.getTime()) / 86400000);
+      const dl = (id, project, label, date, certainty, o = {}) => ({ id, project, label, date, at_local: `${date}T${o.time || '23:59'}:00`, tz: o.tz || 'UTC', days_left: days(date), certainty, alt: o.alt || [], kind: o.kind || 'milestone', source: o.source || '' });
+      const deadlines = [
+        dl('alpha-gate', 'alpha', '中期门控评审', '2026-11-15', 'internal', { kind: 'gate', source: 'PLAN' }),
+        dl('delta-prelim', 'delta', '竞赛初赛截止', '2026-12-03', 'official', { kind: 'competition', time: '18:00', source: '官网' }),
+        dl('alpha-freeze', 'alpha', 'Alpha 实验冻结', '2026-12-15', 'internal', { kind: 'freeze', source: '内部日程' }),
+        dl('gamma-freeze', 'gamma', 'Gamma 论文冻结', '2026-12-18', 'estimated', { kind: 'freeze' }),
+        dl('alpha-conf', 'alpha', '会议 A 截稿', '2027-01-04', 'estimated', { kind: 'submit', tz: 'AoE', source: '预计日期' }),
+        dl('delta-final', 'delta', '竞赛决赛提交', '2027-01-07', 'official', { kind: 'competition' }),
+        dl('beta-conf', 'beta', '会议 B 截稿', '2027-03-01', 'estimated', { kind: 'submit', source: '预计日期' }),
+        dl('gamma-conf', 'gamma', '会议 B 截稿（Gamma）', '2027-03-01', 'estimated', { kind: 'submit' }),
+      ];
+      const hrs = (h) => iso(now - h * 3600e3);
+      const job = (host, gpu, label, state, count) => ({ host, gpu, label, state, ...(count ? { count } : {}) });
+      const line = (id, name, track, stations, state, drv, lv, o = {}) => ({
+        id, name, track, evidence: o.ev || { 'E-A': 0, 'E-R': 0, 'E-X': 0, 'E-U': 0 }, evidence_track: 'legacy', stations, state, driver: drv[0], driver_ref: drv[1], level_now: lv[0], level_target: lv[1],
+        blockers: o.blockers || [], jobs: o.jobs || [], numbers: o.numbers || [], nodes: o.nodes || {}, gate: o.gate || null, headline: o.headline || null, source: '登记', ...(o.paused ? { paused: o.paused } : {}),
+      });
+      const N = (label, value, cls, provisional = false) => ({ label, value, class: cls, provisional, recomputed: false, source: 'status.json' });
+      const E = (a, r, x, u) => ({ 'E-A': a, 'E-R': r, 'E-X': x, 'E-U': u });
+      const gammaLast = now - 72 * 3600e3;
+      const live = variant === 'live';
+      const alpha = {
+        key: 'alpha', short: 'Alpha', name: '示例项目 Alpha', color: '#2aa198', plate: 'nw', kind: 'paper',
+        health: 'waiting_result', health_icons: ['waiting_user'], headline: '主对比实验运行中，等待最后 2 个种子', last_activity_at: hrs(7), stale_hours: 7,
+        next_deadline: { id: 'alpha-conf', label: '会议 A 截稿', days_left: days('2027-01-04'), certainty: 'estimated' },
+        decisions: { pending: 2, source: 'overview.html#alpha', items: [
+          { id: 'A1', title: '是否追加更大规模对照实验', answer_in: 'Alpha 会话', wait_days: 1 },
+          { id: 'A2', title: '确定最终投稿版本模板', answer_in: 'Alpha 会话', wait_days: 2 }] },
+        takeover: { hub_lines: 1, lines: 3 },
+        lines: [
+          line('alpha.main', '主线 1 · 主实验对比', 'research', ['done', 'done', 'done', 'done', 'active', 'planned', 'planned', 'planned', 'planned'], 'waiting_result', ['session', 'Alpha 主管'], ['L1', 'L2'],
+            { ev: E(1, 1, 2, 0), gate: 'G-1', numbers: [N('主指标均值差', '+1.8% (95% CI)', 'E-A')],
+              blockers: [{ kind: 'result', text: 'seed 43/44 运行中' }], jobs: [job('primary', 2, 'train_s43', 'running'), job('primary', 4, 'train_s44', 'running')] }),
+          line('alpha.ablation', '主线 2 · 消融实验', 'research', ['done', 'done', 'none', 'done', 'active', 'planned', 'planned', 'planned', 'planned'], 'running', ['session', 'Alpha 主管'], ['L1', 'L2'],
+            { ev: E(0, 0, 2, 0), jobs: [job('primary', 5, 'ablation_run', 'running'), job('primary', null, 'eval_queue', 'queued', 12)] }),
+          line('alpha.theory', '主线 3 · 理论与 Lean', 'theory', ['done', 'done', 'done', 'done', 'active', 'planned', 'none', 'planned', 'none'], 'idle', ['session', '理论会话'], ['L1', 'L3'], { ev: E(0, 0, 1, 0) }),
+        ],
+        papers: [{ id: 'alpha-main', title: 'Alpha 主稿', pages_total: 9, pages_main: 8, page_limit: 8, pending_lines: 4, bib_total: 32, bib_verify: 1, built_at: hrs(5), sources_newer_than_build: false, source: '实测' }],
+        lean: { gate_passed: 1, sorry: 0 },
+        negatives: [{ text: '基线变体 B 在高噪声下退化', line: 'alpha.ablation' }],
+        artifacts: [{ title: 'Alpha 进度看板', state: 'live', updated: hrs(10), local: '~/projects/alpha/progress/index.html' }],
+      };
+      const beta = {
+        key: 'beta', short: 'Beta', name: '示例项目 Beta', color: '#8e6bd9', plate: 'ne', kind: 'paper',
+        health: 'waiting_user', health_icons: ['waiting_gpu'], headline: '实验协议待确认；当前等待空闲卡', last_activity_at: hrs(20), stale_hours: 20,
+        next_deadline: { id: 'beta-conf', label: '会议 B 截稿', days_left: days('2027-03-01'), certainty: 'estimated' },
+        decisions: { pending: 2, source: 'overview.html#beta', items: [
+          { id: 'B1', title: '确认主基准评测集配置', answer_in: 'Beta 会话', wait_days: 2 },
+          { id: 'B2', title: '分配 primary 空闲卡配额', answer_in: '你本人', wait_days: 3 }] },
+        takeover: { hub_lines: 0, lines: 2 },
+        lines: [
+          line('beta.main', '主线 1 · 核心方法验证', 'research', ['done', 'done', 'done', 'planned', 'blocked', 'planned', 'planned', 'planned', 'planned'], 'waiting_user', ['session', 'Beta 主管'], ['L0', 'L1'],
+            { ev: E(0, 0, 2, 0), blockers: [{ kind: 'decision', ref: 'B1', text: '基准配置待定' }, { kind: 'gpu', text: '等待 GPU 资源' }] }),
+          line('beta.theory', '主线 2 · 数学收敛界', 'theory', ['done', 'done', 'done', 'done', 'done', 'verified', 'none', 'planned', 'none'], 'done', ['session', 'Beta 理论'], ['L1', 'L2'], { ev: E(1, 0, 0, 0) }),
+        ],
+        papers: [], lean: { gate_passed: 1, sorry: 0 },
+        negatives: [{ text: '无正则化项版本在大步长下发散', line: 'beta.main' }],
+        artifacts: [{ title: 'Beta 实验日志', state: 'live', updated: hrs(24), local: '~/projects/beta/report/index.html' }],
+      };
+      const gamma = {
+        key: 'gamma', short: 'Gamma', name: '示例项目 Gamma', color: '#f08a3c', plate: 'sw', kind: 'paper',
+        health: 'stale', health_icons: ['waiting_user'], headline: '超过 48 小时无新实验产出', last_activity_at: iso(gammaLast), stale_hours: 72,
+        next_deadline: { id: 'gamma-conf', label: '会议 B 截稿', days_left: days('2027-03-01'), certainty: 'estimated' },
+        decisions: { pending: 1, source: 'overview.html#gamma', items: [
+          { id: 'G1', title: '选择第二阶段评测指标权重', answer_in: 'Gamma 会话', wait_days: 4 }] },
+        takeover: { hub_lines: 0, lines: 2 },
+        lines: [
+          line('gamma.s1', '主线 1 · 阶段一数据采集', 'research', ['done', 'done', 'done', 'done', 'blocked', 'none', 'none', 'planned', 'planned'], 'waiting_user', ['session', 'Gamma 主管'], ['L0', 'L1'],
+            { ev: E(0, 0, 2, 0), blockers: [{ kind: 'decision', ref: 'G1', text: '指标权重待确认' }] }),
+          line('gamma.s2', '主线 2 · 阶段二对比实验', 'research', ['done', 'done', 'none', 'planned', 'planned', 'none', 'none', 'planned', 'none'], 'planned', ['session', 'Gamma 主管'], ['L0', 'L1'], { ev: E(0, 0, 1, 0) }),
+        ],
+        papers: [], lean: { gate_passed: 0, sorry: 0 },
+        negatives: [{ text: '随机基线在长程步骤下成功率低于阈值', line: 'gamma.s2' }],
+        artifacts: [{ title: 'Gamma 路线图', state: 'live', updated: iso(gammaLast), local: '~/projects/gamma/roadmap.html', stale: true }],
+      };
+      const delta = {
+        key: 'delta', short: '竞赛', name: '示例项目 Delta（竞赛）', color: '#d9468f', plate: 'se', kind: 'mixed',
+        health: 'waiting_user', health_icons: ['paused', 'running'], headline: '主线 A 暂停等待审核；主线 B 正常运行', last_activity_at: hrs(3), stale_hours: 3,
+        next_deadline: { id: 'delta-prelim', label: '竞赛初赛截止', days_left: days('2026-12-03'), certainty: 'official' },
+        decisions: { pending: 1, source: '登记', items: [{ id: 'D1', title: '是否提交本日最佳候选模型', answer_in: '你本人', wait_days: 1 }] },
+        takeover: { hub_lines: 0, lines: 2 },
+        lines: [
+          line('delta.A', '主线 A · 赛题优化', 'competition', ['done', 'done', 'done', 'none', 'paused', 'done', 'done', 'done', 'active'], 'paused', ['session', '竞赛主管'], ['L0', 'L1'],
+            { ev: E(0, 0, 4, 0), numbers: [N('已提交次数', '2/20', null)],
+              paused: { by: '用户', at: hrs(5), note: '等待确认提交版本' }, blockers: [{ kind: 'decision', ref: 'D1', text: '是否发起正式提交' }],
+              jobs: [job('gpu1', 0, 'eval_pool', 'paused')] }),
+          line('delta.B', '主线 B · 辅助评测器', 'research', ['done', 'done', 'none', 'none', 'active', 'none', 'none', 'none', 'none'], 'running', ['session', '竞赛主管'], ['L0', 'L1'],
+            { ev: E(0, 0, 1, 0), jobs: [job('workstation', 0, 'eval_worker', 'running')] }),
+        ],
+        papers: [], lean: { gate_passed: 0, sorry: 0 },
+        negatives: [{ text: '单纯增大探索噪声未提升胜率', line: 'delta.A' }],
+        artifacts: [{ title: '竞赛评测看板', state: 'live', updated: hrs(2), local: '~/projects/delta/dashboard/index.html' }],
+      };
+      const projects = [alpha, beta, gamma, delta];
+      alpha.gates = [{ id: 'G-1', line: 'alpha.main', decision: 'A1', set_on: '2026-11-02', set_before_results: true, criteria: [{ name: '主指标提升', pass_if: '>= +1.0%' }] }];
+      delta.competitions = [{ id: 'demo-comp', name: '示例策略评测赛', quota: { total: 20, used: 2, per_day: 1 }, upload_window: { from: '10:00', to: '18:00', tz: 'UTC' }, uploader: '你本人', ranking: '按当日评测排名' }];
+      if (live) {
+        const st2 = gamma.lines[1];
+        st2.evidence_track = 'protocol';
+        st2.evidence = E(2, 0, 1, 0);
+        st2.stations = st2.stations.slice(); st2.stations[5] = 'verified';
+        alpha.lines[1].stations = alpha.lines[1].stations.slice(); alpha.lines[1].stations[5] = 'failed';
+      }
+      if (variant === 'rich') {
+        delta.artifacts[0].version = 'v12';
+        alpha.props = [{ kind: 'balance', id: 'g1', label: 'G-1 门控对比', provisional: true, items: [{ label: 'seed 42', value: 0.81 }, { label: 'seed 43', value: 0.83 }], threshold: 0.80 }];
+        beta.props = [{ kind: 'bricks', id: 'thm', label: '定理砖', count: 12, verified: 3 }];
+        gamma.props = [{ kind: 'seeds', id: 'seeds', label: '种子仓', done: 45, total: 100 }];
+      }
+      const primaryGpus = [];
+      for (let i = 0; i < 8; i++) {
+        const g = { index: i, assigned: [2, 4, 5].includes(i) ? 'alpha' : null, actual: null, util: null, used_mib: null, total_mib: 81920 };
+        if (live) {
+          if ([2, 4, 5].includes(i)) Object.assign(g, { actual: 'alpha', util: 100, used_mib: 43520, users: [{ project: 'alpha', used_mib: 43520 }] });
+          else if (i === 0 || i === 6) Object.assign(g, { actual: 'neighbor', util: 87, used_mib: 61000, users: [{ project: 'neighbor', used_mib: 61000 }] });
+          else if (i === 3) Object.assign(g, { actual: 'beta', util: 64, used_mib: 30000, contended: true, users: [{ project: 'beta', used_mib: 22000 }, { project: 'alpha', used_mib: 8000 }] });
+          else Object.assign(g, { util: 0, used_mib: 500 });
+        }
+        primaryGpus.push(g);
+      }
+      const p = {
+        enabled: true, ok: true, error: null, registry_as_of: hrs(1), snapshot_at: iso(now - 600e3), stale: false,
+        projects: variant === 'empty' ? [] : projects,
+        deadlines: variant === 'empty' ? [] : deadlines,
+        congestion: [{ from: '2026-12-01', to: '2026-12-15', count: 3 }],
+        hosts: [
+          { alias: 'primary', label: 'primary · 8×GPU 集群', polled: live, ok: live ? true : null, checked_at: live ? iso(now - 90e3) : null, gpus: primaryGpus, host_mem: null, disk: live ? { free_gb: 2100, total_gb: 7000 } : null, watchdog: { installed: true, missing: ['alpha'] } },
+          { alias: 'gpu1', label: 'gpu1 · 单卡远程节点', polled: true, ok: true, checked_at: iso(now - 20e3), gpus: [{ index: 0, assigned: 'gamma', actual: 'neighbor', util: 96, used_mib: 34956, total_mib: 49140, users: [{ project: 'neighbor', used_mib: 33400 }, { project: 'auto_agent', used_mib: 800 }], contended: true }], watchdog: { installed: true, missing: [] } },
+          { alias: 'workstation', label: 'workstation · 本地工作站', polled: false, ok: null, offline_is_normal: true, offline_label: '可能休眠', gpus: [{ index: 0, assigned: 'delta', actual: null }], watchdog: null },
+          { alias: 'remote1', label: 'remote1 · 备用集群', managed: false, status: '未分配', note: '按需申请', gpus: [] },
+          { alias: 'remote2', label: 'remote2 · 采集节点', managed: false, status: '未纳入管理', note: '仅只读观察', gpus: [] },
+        ],
+        links: [
+          { id: 'shared-bench', kind: 'pipe', from: 'plant:primary', to: ['beta', 'gamma'], label: '共享评测环境' },
+          { id: 'demo-pipe', kind: 'pipe', from: 'oldtown:lab', to: ['gamma'], line: 'gamma.s2', label: '预注册实验管道' },
+          { id: 'method-rel', kind: 'relation', from: 'alpha', to: ['beta'], label: '共享训练技巧' },
+          { id: 'primary-share', kind: 'contention', from: 'plant:primary', to: ['alpha', 'beta'], label: '共用 primary 节点' },
+          { id: 'gpu1-share', kind: 'contention', from: 'plant:gpu1', to: ['gamma', 'delta', 'auto_agent', 'neighbor'], label: 'gpu1 多方共用' },
+        ],
+        automations: [
+          { id: 'hub-nightly', name: '每晚关卡和审计', owner: 'hub', where: 'clock-tower', cron: '0 2 * * *', status: 'active', enabled: true, next_run: '2026-11-04T02:00:00', alive: null },
+          { id: 'desk-delta-dashboard', name: '竞赛看板刷新', owner: 'desktop', where: 'p:delta:board:1', cron: '0 17 * * *', enabled: true, last_run: hrs(4), next_run: hrs(-20), alive: true },
+          { id: 'primary-watchdog', name: 'primary 看门狗', owner: 'server', where: 'lighthouse:primary', enabled: true, alive: null },
+          { id: 'gpu1-watchdog', name: 'gpu1 看门狗', owner: 'server', where: 'lighthouse:gpu1', enabled: true, alive: true },
+          { id: 'town-poll', name: '远程 GPU 只读轮询', owner: 'local', where: 'remote-island', enabled: true, alive: true },
+        ],
+        chat_rooms: [
+          { key: 'alpha', name: '示例项目 Alpha', running: live }, { key: 'beta', name: '示例项目 Beta', running: false }, { key: 'gamma', name: '示例项目 Gamma', running: false },
+          { key: 'delta', name: '示例项目 Delta（竞赛）', running: false }, { key: 'hq', name: '总体管理', running: false }, { key: 'auto_agent', name: 'Auto-Agent 小镇', running: false },
+        ],
+        alerts: variant === 'live' ? [{ id: 'a-demo', level: 'red', text: '演示：中台任务已结束，gpu1 上仍有本协议的进程（无人看管）' }] : [],
+        local: { disk_free_gb: 135, claude_limit_hit_at: hrs(6) },
+        totals: { decisions_pending: 6, stale_projects: 1, gpus_in_use: live ? 4 : null, gpus_total: live ? 10 : null },
+        hq: {
+          priority: null,
+          decisions: { pending: 1, items: [{ id: 'HQ-1', title: '确认多项目当月算力优先级', answer_in: '你本人', wait_days: 0 }] },
+          actions: [{ id: 'ACT-1', title: '核对远程机器 SSH 免密配置', who: '你本人', where: '终端', urgent: false }],
+        },
+      };
+      return p;
+    }
+    let portfolioVariant = P.get('portfolio') || 'real';
+    // 真实快照（server.py 的 Town.snapshot() 存下来的）：?fixture=<名字>，只有 scene 角色的开发服务器提供 /fixtures/；
+    // 读不到就用上面的假数据。whole=1 连老城也用快照里的；poll=1 假装 gpu1 和 primary 都接入了实时轮询
+    let FIX = null;
+    const fixName = P.get('fixture');
+    if (fixName && /^[\w.-]{1,40}$/.test(fixName)) {
+      try {
+        const r = await fetch(`/fixtures/${fixName}.json`, { cache: 'no-store' });
+        if (r.ok) FIX = await r.json();
+      } catch (e) { /* 没有这个目录 */ }
+    }
+    const clone = (x) => JSON.parse(JSON.stringify(x));
+    function patchPolling(pf) {
+      if (!pf || !Array.isArray(pf.hosts)) return pf;
+      for (const h of pf.hosts) {
+        if (h.alias === 'gpu1') Object.assign(h, { polled: true, ok: true, checked_at: iso(Date.now() - 30e3), gpus: (h.gpus || []).map((g) => ({ ...g, actual: 'neighbor', util: 99, used_mib: 26600, users: [{ project: 'neighbor', used_mib: 26600 }], in_use: true, live: true })) });
+        if (h.alias === 'primary') {
+          Object.assign(h, { polled: true, ok: true, checked_at: iso(Date.now() - 300e3), disk: { free_gb: 2100, total_gb: 7000 } });
+          h.gpus = (h.gpus || []).map((g) => {
+            const i = g.index;
+            if ([2, 4, 5].includes(i)) return { ...g, actual: 'alpha', util: 100, used_mib: 43520, users: [{ project: 'alpha', used_mib: 43520 }], in_use: true, live: true };
+            if (i === 0 || i === 6) return { ...g, actual: 'neighbor', util: 87, used_mib: 61000, users: [{ project: 'neighbor', used_mib: 61000 }], in_use: true, live: true };
+            if (i === 3) return { ...g, actual: 'beta', util: 64, used_mib: 30000, users: [{ project: 'beta', used_mib: 22000 }, { project: 'alpha', used_mib: 8000 }], contended: true, in_use: true, live: true };
+            return { ...g, actual: null, util: 0, used_mib: 500, users: [], in_use: false, live: true };
+          });
+        }
+      }
+      return pf;
+    }
+    function fixturePortfolio() {
+      if (!FIX || !FIX.portfolio) return null;
+      const pf = clone(FIX.portfolio);
+      return P.get('poll') === '1' ? patchPolling(pf) : pf;
+    }
+    let lastPf = null;
+    function stateFor(name, now) {
+      if (FIX && P.get('whole') === '1' && portfolioVariant === 'real') {
+        const s1 = clone(FIX);
+        s1.demo = true;
+        if (P.get('poll') === '1') patchPolling(s1.portfolio);
+        lastPf = s1.portfolio;
+        return s1;
+      }
+      const s0 = stateForBase(name, now);
+      if (s0 && typeof s0 === 'object' && name !== 'chaos') {
+        const fx = portfolioVariant === 'real' ? fixturePortfolio() : null;
+        const pf = fx || samplePortfolio(now, portfolioVariant);
+        if (pf !== undefined) s0.portfolio = pf;
+        lastPf = pf;
+      } else lastPf = null;
+      return s0;
+    }
+    function stateForBase(name, now) {
+      if (name === 'empty') return {};
+      if (name === 'chaos') return chaosState(now);
+      if (name === 'busy') return busyState(now);
+      const s = baseState(now);
+      if (name === 'dead') { s.hub.alive = false; s.stale = true; s.remote.ok = false; s.remote.error = 'ssh: connect to host gpu1 port 22: Operation timed out'; }
+      if (name === 'live' && liveTasks) s.tasks = liveTasks;
+      return s;
+    }
+
+    // ---------- 起场景 ----------
+    const quality = P.get('quality') === 'low' ? 'low' : 'high';
+    const town = createTown($('town'), {
+      intro: P.get('intro') === '1', // 调试页默认不放开场镜头（截图的构图要确定），?intro=1 才放
+      quality,
+      demoBadge: true,
+      onPick: (info) => log('点选：' + JSON.stringify(info)),
+      onHover: (info) => { if (info) log('悬停：' + JSON.stringify(info)); },
+    });
+    window.town = town;
+    let scenario = P.get('scenario') || 'real';
+    $('scenario').value = scenario;
+    let prevState = null;
+    function push() {
+      const s = stateFor(scenario, nowWorld().getTime());
+      town.setData(s);
+      prevState = s;
+    }
+    town.setEnvironment(environment());
+    if (P.get('insets')) {
+      const [l, r, t, b] = P.get('insets').split(',').map(Number);
+      town.setViewInsets({ left: l || 0, right: r || 0, top: t || 0, bottom: b || 0, avoid: P.get('avoid') ? (() => { const [al, ab, af] = P.get('avoid').split(',').map(Number); return { left: al, bottom: ab, floor: af }; })() : null });
+    }
+    push();
+    setInterval(push, 5000);
+    // 群岛：视图、只看一个项目、图层（URL 参数 view= / filter= / layers=）
+    $('portfolio').value = portfolioVariant;
+    if (P.get('view')) { $('view').value = P.get('view'); town.setView(P.get('view'), { instant: true, zoom: P.get('zoom') ? Number(P.get('zoom')) : undefined }); }
+    if (P.get('filter')) { $('filter').value = P.get('filter'); town.setFilter(P.get('filter')); }
+    const LAYERS = [['power', '电力'], ['pipes', '管道'], ['relations', '关系'], ['evidence', '证据等级'], ['avenue', '大道'], ['clocks', '外部钟'], ['stones', '碑林']];
+    let layerOn = Object.fromEntries(LAYERS.map(([k]) => [k, true]));
+    if (P.get('layers') != null) { const want = P.get('layers').split(',').filter(Boolean); layerOn = Object.fromEntries(LAYERS.map(([k]) => [k, want.includes(k)])); town.setLayers(layerOn); }
+    for (const [k, name] of LAYERS) {
+      const b = document.createElement('button');
+      const paint = () => { b.textContent = (layerOn[k] ? '☑ ' : '☐ ') + name; };
+      paint();
+      b.addEventListener('click', () => { layerOn[k] = !layerOn[k]; paint(); town.setLayers({ ...layerOn }); });
+      $('layers').appendChild(b);
+    }
+    $('portfolio').addEventListener('change', (e) => { portfolioVariant = e.primary.value; push(); log('群岛数据：' + portfolioVariant); });
+    $('view').addEventListener('change', (e) => { if (e.primary.value) log('视图 ' + e.primary.value + '：' + town.setView(e.primary.value)); });
+    $('filter').addEventListener('change', (e) => { town.setFilter(e.primary.value || null); });
+    window.addEventListener('keydown', (e) => {
+      if (e.primary && /INPUT|SELECT|TEXTAREA/.test(e.primary.tagName)) return;
+      const k = e.key;
+      if (k === '0') town.setView('overview'); else if (/^[1-5]$/.test(k)) town.setView(k); else if (k === 'h' || k === 'H') town.setView('oldtown');
+    });
+    // 自动对账：登记里每条主线、每件决定、每个截止、每条负结果，都要能在 town.buildings() 里找到（§2.8）
+    function reconcile() {
+      const pf = lastPf;
+      const bl = town.buildings();
+      const ids = new Set(bl.map((b) => (b.type ? b.type + '|' : 'building|') + b.id));
+      const names = new Set(bl.filter((b) => b.type === 'negative').map((b) => b.name));
+      const miss = [];
+      let n = 0;
+      const objs = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && !Array.isArray(x)) : []);
+      if (pf && pf.enabled && P.get('portfolio') !== 'chaos') {
+        for (const p of objs(pf.projects)) {
+          for (const l of objs(p.lines)) { n++; if (!ids.has(`building|p:${p.key}:line:${l.id}`)) miss.push('line ' + l.id); }
+          for (const d of objs((p.decisions || {}).items)) { n++; if (!ids.has(`decision|${p.key}:${d.id}`)) miss.push('decision ' + p.key + ':' + d.id); }
+          for (const g of objs(p.negatives)) { n++; if (!names.has(g.text)) miss.push('negative ' + g.text); }
+          n++; if (!ids.has(`building|chat:${p.key}`)) miss.push('chat ' + p.key);
+        }
+        for (const d of objs(pf.deadlines)) { n++; if (!ids.has(`deadline|${d.id}`)) miss.push('deadline ' + d.id); }
+        const hqd = Array.isArray((pf.hq || {}).decisions) ? pf.hq.decisions : (((pf.hq || {}).decisions || {}).items || []);
+        for (const d of objs(hqd)) { n++; if (!ids.has(`decision|hq:${d.id}`)) miss.push('decision hq:' + d.id); }
+        for (const k of ['hq', 'auto_agent']) { n++; if (!ids.has(`building|chat:${k}`)) miss.push('chat ' + k); }
+        for (const a of objs(pf.automations)) { n++; if (!ids.has(`automation|inventory:${a.id}`)) miss.push('automation ' + a.id); }
+      }
+      const st = town.stats();
+      $('dev-world').textContent = JSON.stringify({ checked: n, missing: miss, labels: st.labels, labelMode: st.labelMode, calls: st.calls, triangles: st.triangles, zoom: st.zoom, world: st.world, buildings: bl.length });
+    }
+    setInterval(() => { try { reconcile(); } catch (e) { $('dev-world').textContent = 'reconcile error: ' + e.message; } }, 700);
+    setInterval(() => {
+      const e = environment();
+      if (hourOverride != null) {
+        const d = new Date(e.date); d.setHours(Math.floor(hourOverride), Math.round((hourOverride % 1) * 60), 0, 0);
+        baseMs = d.getTime() - (Date.now() - startReal) * speed; hourOverride = null;
+        return;
+      }
+      town.setEnvironment(e);
+    }, speed > 1 ? 50 : 250);
+    if (P.get('focus')) town.focus(P.get('focus'), { instant: true, zoom: P.get('zoom') ? Number(P.get('zoom')) : undefined });
+    // orbit=方位角,俯仰角[,缩放[,目标x,目标z]]（弧度）：截图时换个角度看（等群岛加载好再转）
+    if (P.get('orbit')) { const o = P.get('orbit').split(',').map(Number); for (const ms of [1500, 4000, 6500]) setTimeout(() => town._orbit(o[0], o[1], o[2], o[3], o[4]), ms); }
+    const strikeAt = Number(opt('strike', 0));
+    if (strikeAt > 0) setTimeout(() => town.emit('lightning', { strength: 1 }), strikeAt * 1000);
+    if (P.get('emit')) {
+      for (const k of P.get('emit').split(',')) setTimeout(() => fire(k), 1500);
+    }
+
+    // ---------- 自己会变的场景：一个任务从事件 → 等批准 → 运行 → 完成 ----------
+    function liveStep() {
+      if (!liveTasks) liveTasks = stateFor('real', nowWorld().getTime()).tasks;
+      const open = liveTasks.find((t) => t.status === 'pending_approval' || t.status === 'running' && t.id > 3 || t.status === 'queued');
+      if (!open) {
+        const rule = RULES[liveSeq % 5];
+        const src = rule.trigger.source;
+        town.emit('event', { source: src, type: rule.trigger.types[0], ruleName: rule.name });
+        liveTasks = [...liveTasks, { id: liveSeq++, rule: rule.name, status: rule.approval === 'ask' ? 'pending_approval' : 'running', elapsed_s: 0, timeout_min: rule.timeout_min }];
+        log('新事件：' + rule.name);
+      } else {
+        const from = open.status;
+        open.status = from === 'pending_approval' ? 'running' : from === 'queued' ? 'running' : Math.random() < 0.75 ? 'done' : 'failed';
+        if (open.status === 'running') open.elapsed_s = 0;
+        town.emit('task-status', { taskId: open.id, rule: open.rule, from, to: open.status });
+        if (from === 'pending_approval') town.emit('decision-answered', { id: open.id, answer: '同意' });
+        if (open.status === 'done' || open.status === 'failed') town.emit('notification', { title: '任务结束' });
+        log(`任务 #${open.id}：${from} → ${open.status}`);
+      }
+      liveTasks = liveTasks.map((t) => ({ ...t }));
+      push();
+    }
+    setInterval(() => { if (scenario === 'live' && !P.get('script')) liveStep(); }, 7000);
+
+    // ---------- 面板 ----------
+    function fire(kind, ruleIdx) {
+      const R = RULES[ruleIdx != null && RULES[ruleIdx] ? ruleIdx : Math.floor(Math.random() * 5)];
+      const payloads = {
+        event: { source: R.trigger.source, type: R.trigger.types[0], ruleName: R.name },
+        'hub-tick': { alive: true, tickSeconds: 30 },
+        'remote-poll': { ok: true, util: 96 },
+        notification: { title: '测试通知' },
+        'decision-opened': { id: 9, taskId: 3, title: '测试卡片' },
+        'decision-answered': { id: 9, taskId: 3, answer: '同意' },
+        lightning: { strength: 1 },
+        // 群岛的一次性特效（§2.5）
+        'project-update': { project: 'alpha' }, 'result-arrived': { project: 'alpha', line: 'alpha.main' }, 'gpu-owner-change': { host: 'primary', gpu: 2, from: null, to: 'alpha' },
+        'deadline-day': { id: 'alpha-gate' }, 'decision-raised': { project: 'beta', count: 18 }, 'decision-lowered': { project: 'alpha', count: 4 }, chat: { room: 'alpha', active: true, ms: 600000 },
+      };
+      town.emit(kind, payloads[kind] || {});
+      log('特效：' + kind);
+    }
+    document.querySelectorAll('[data-emit]').forEach((b) => b.addEventListener('click', () => fire(b.dataset.emit)));
+    document.querySelectorAll('[data-focus]').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.focus === 'home') location.reload(); else town.focus(b.dataset.focus);
+    }));
+    $('advance').addEventListener('click', () => { scenario = 'live'; $('scenario').value = 'live'; liveStep(); });
+    let q = quality;
+    $('quality').textContent = '画质：' + (q === 'high' ? '高' : '低');
+    $('quality').addEventListener('click', () => { q = q === 'high' ? 'low' : 'high'; town.setQuality(q); $('quality').textContent = '画质：' + (q === 'high' ? '高' : '低'); });
+    $('scenario').addEventListener('change', (e) => { scenario = e.primary.value; push(); log('数据：' + scenario); });
+    $('weather').addEventListener('change', (e) => { weather = e.primary.value; });
+    $('intensity').addEventListener('input', (e) => { intensity = Number(e.primary.value); });
+    $('season').addEventListener('change', (e) => { season = e.primary.value; });
+    $('wdir').addEventListener('input', (e) => { windDir = Number(e.primary.value); });
+    $('wspd').addEventListener('input', (e) => { windSpeed = Number(e.primary.value); });
+    $('hour').value = nowWorld().getHours() + nowWorld().getMinutes() / 60;
+    $('hour').addEventListener('input', (e) => { hourOverride = Number(e.primary.value); });
+    setInterval(() => { try { $('dev-stats').textContent = JSON.stringify(town.stats()); } catch (e) { /* ignore */ } }, 500);
+    // ---------- 脚本：按顺序发特效、改任务、推进时间（截图看动画中途） ----------
+    // 例：script=e:event:3;a:2.5   n:2:pending_approval   t:3:done   e:notification   a:4
+    function ensureLive() {
+      if (!liveTasks) liveTasks = stateFor('real', nowWorld().getTime()).tasks.map((t) => ({ ...t }));
+      scenario = 'live';
+      $('scenario').value = 'live';
+    }
+    function runScript(src) {
+      for (const stepStr of src.split(';').map((x) => x.trim()).filter(Boolean)) {
+        const [cmd, a1, a2] = stepStr.split(':');
+        try {
+          if (cmd === 'e') fire(a1, a2 != null ? Number(a2) : undefined);
+          else if (cmd === 'a') town._advance(Number(a1));
+          else if (cmd === 'h') {
+            const cv = document.querySelector('#town canvas');
+            cv.dispatchEvent(new PointerEvent('pointermove', { clientX: Number(a1), clientY: Number(a2), bubbles: true, pointerType: 'mouse' }));
+          } else if (cmd === 'l') {
+            const el = [...document.querySelectorAll('.tw-label')].find((x) => x.dataset.id === stepStr.slice(2));
+            if (el) el.click(); else log('找不到标签 ' + stepStr.slice(2));
+          } else if (cmd === 'x') {
+            // 接口乱用测试：什么都不该抛错
+            const bad = [null, undefined, 42, 'str', [], {}, { rules: 'x', tasks: {}, hub: [] }, { remote: { gpu: null, processes: 'x' } }];
+            for (const b of bad) town.setData(b);
+            for (const e of [null, {}, { weather: 'tornado', intensity: 5, date: 'garbage', sun: 7, moon: 'x', wind: null, season: 'monsoon' }, { date: new Date(NaN) }]) town.setEnvironment(e);
+            for (const k of ['unknown', 'event', 'task-status', 'decision-opened', 'decision-answered', 'notification', 'hub-tick', 'remote-poll', 'lightning', 'project-update', 'result-arrived', 'gpu-owner-change', 'deadline-day', 'decision-raised', 'decision-lowered', 'chat']) { town.emit(k); town.emit(k, null); town.emit(k, { taskId: 999, source: 'nope', ruleName: 42, strength: 'x', project: '../x', line: 7, host: null, gpu: 'a', id: {}, room: [] }); }
+            for (const f of ['nope', null, undefined, 'rule:不存在', 42, 'plate:nope', 'p:alpha:line:x:9', 'chat:alpha', 'arch:alpha-gc', 'primary:2']) town.focus(f);
+            for (const v of ['overview', 'oldtown', 'alpha', 'beta', 'gamma', 'delta', 'plants', 'avenue', 'wall', '0', '3', '9', 'H', '', null, 42, 'plate:delta', 'chat:hq']) town.setView(v, { instant: true });
+            for (const l of [null, 'power,stones', [], ['avenue'], { power: false }, 42, 'nope']) town.setLayers(l);
+            town.setLayers(null);
+            for (const f of ['alpha', 'nope', null, 42, '']) town.setFilter(f);
+            town.setFilter(null);
+            const bl = town.buildings();
+            for (const q of ['ultra', 'low', 'high', null]) town.setQuality(q);
+            town._advance(1.5);
+            push();
+            town.setEnvironment(environment());
+            town._advance(0.5);
+            log('接口乱用测试完成，buildings=' + bl.length);
+          } else if (cmd === 'q') {
+            // 射线点选测试：q:<种类>|<编号>，在它的点选盒子顶上往下一点点一下
+            const key = stepStr.slice(2);
+            const i = key.indexOf('|');
+            const ty = key.slice(0, i), idq = key.slice(i + 1);
+            const e = town.buildings().find((b) => (b.type || 'building') === ty && b.id === idq);
+            const cv = document.querySelector('#town canvas');
+            const rc = cv.getBoundingClientRect();
+            log('pick ' + key + ' → ' + (e ? JSON.stringify(town._pick(rc.left + e.screen.x, rc.top + e.screen.y + 6).result) : '找不到'));
+          } else if (cmd === 'L') {
+            log('label: ' + JSON.stringify(stepStr.slice(2).split(',').map((id) => [id, town._label(id)])));
+          } else if (cmd === 'p') {
+            log('pick: ' + JSON.stringify(town._pick(Number(a1), Number(a2))));
+          } else if (cmd === 'b') {
+            log('buildings: ' + JSON.stringify(town.buildings().filter((x) => x.id === stepStr.slice(2) || stepStr.length <= 2).map((x) => [x.id, Math.round(x.screen.x), Math.round(x.screen.y), x.visible])));
+          }
+          else if (cmd === 't') {
+            ensureLive();
+            const t = liveTasks.find((x) => String(x.id) === a1);
+            if (t) { const from = t.status; t.status = a2; if (a2 === 'running') t.elapsed_s = 0; push(); town.emit('task-status', { taskId: t.id, rule: t.rule, from, to: a2 }); }
+          } else if (cmd === 'n') {
+            ensureLive();
+            const r = RULES[Number(a1)] || RULES[0];
+            liveTasks.push({ id: liveSeq++, event_id: null, rule: r.name, status: a2 || 'running', elapsed_s: 0, timeout_min: r.timeout_min });
+            push();
+          }
+          log('脚本：' + stepStr);
+        } catch (err) { console.error('脚本出错', stepStr, err); }
+      }
+    }
+    if (P.get('script') || preset.script) runScript(P.get('script') || preset.script);
+    // later=<脚本>：等群岛建好、再推进几帧以后才跑（看标签排布、点选这类要等场景就绪的）
+    if (P.get('later')) {
+      const tl = setInterval(() => {
+        const st = town.stats();
+        if (!(st.world && st.world.enabled && st.world.owners > 3)) return;
+        clearInterval(tl);
+        town._advance(0.2, 30);
+        runScript(P.get('later'));
+      }, 300);
+    }
+    // 性能读数（measure=1）：群岛建好之后再推进几帧，记下这一帧的绘制调用、三角形、实例、可见标签
+    if (P.get('measure') === '1') {
+      const want = P.get('portfolio') === 'off' || P.get('portfolio') === 'none';
+      const tm = setInterval(() => {
+        const st = town.stats();
+        if (!want && !(st.world && st.world.enabled && st.world.owners > 3)) return;
+        clearInterval(tm);
+        town._advance(0.1, 30);
+        const s2 = town.stats();
+        $('dev-perf').textContent = JSON.stringify({ calls: s2.calls, triangles: s2.triangles, labels: s2.labels, labelMode: s2.labelMode, zoom: s2.zoom, instances: s2.world ? s2.world.instances : 0, worldMeshes: s2.world ? s2.world.meshes : 0, owners: s2.world ? s2.world.owners : 0, quality: s2.quality, boxes: s2.boxes, dots: s2.dots });
+      }, 300);
+    }
+    window.runScript = runScript;
+    window.__ready = true;
+  </script>
+</body>
+</html>

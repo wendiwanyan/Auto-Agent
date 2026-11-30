@@ -1,0 +1,42 @@
+% 示例论文：只用来自检论文检查和模板，不是研究结果。
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\input{macros}
+
+\title{Demo: Step Size and the Contraction of Gradient Descent on Quadratics}
+\author{Auto-Agent self-test}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This one-page demo exercises the paper checks of the Auto-Research framework. It is not a research result.
+\end{abstract}
+
+\section{Theory}
+Gradient descent on $f(x) = \tfrac{a}{2}x^2$ maps $x$ to $x - \eta a x$ \citep{nesterov2004introductory}.
+
+\begin{theorem}[Contraction]\leanverified{AutoResearch.Demo.gdContracts}
+If $0 < \eta a < 2$ and $x \neq 0$, then $|x - \eta a x| < |x|$.
+\end{theorem}
+
+\section{Experiments}
+Figure~\ref{fig:rate} compares the predicted per-step contraction rate $\max(|1-\eta\mu|, |1-\eta L|)$ with measurements on a 10-dimensional quadratic.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{../../experiments/demo-gd-rate/figures/rate_vs_step.pdf}
+  \caption{Predicted and measured per-step contraction rate (mean and 95\% CI over 5 seeds).}
+  \label{fig:rate}
+\end{figure}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

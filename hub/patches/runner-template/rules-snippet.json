@@ -1,0 +1,40 @@
+{
+  "_说明": "每个交给中台跑的协议各写一份：把 <协议编号> 换成真实编号，再写成 hub/patches/<协议编号>-rules.patch 由你应用。前提是 h1（subjects 分流）、h2（收回旧权限）、h3（起完就退出）、h4（每晚拉账本）、h7（冻结 runner）都已应用。'起作业'规则要排在 rules 列表里通用的'协议批准后跑实验'前面：第一条匹配的规则生效。access 默认不给改 code/ 的权限：按交接清单，代码在交给中台之前已经写好、干跑过；确实要让中台改代码，再加 \"Edit(experiments/<协议编号>/code/**)\"，这会让它能在服务器上跑自己写的代码，加之前想清楚。",
+  "rules": [
+    {
+      "name": "<协议编号>：起作业",
+      "when": {"source": "experiment", "types": ["protocol.approved"], "subjects": ["<协议编号>"]},
+      "kind": "claude",
+      "model": "opus",
+      "effort": "max",
+      "ultracode": true,
+      "skill": "run-experiment",
+      "task": "按协议 {subject}，只用 experiments/{subject}/runner/remote.sh 的固定动作起作业：先 sync、preflight，都通过后反复 start <作业名> <凭据>（作业名写 t<本任务号>-<序号>，序号每次加一，凭据写 task-<本任务号>；一张卡一个 worker，直到 start 报准入检查的显卡或并行数不通过才停，至少要起来一个），再用 status 确认一次，然后写报告退出：不在会话里等作业跑完，不 sleep、不反复轮询。只用协议 host 段写明的卡和显存上限；有让路名单里的进程（例如 yield_to 里指定的训练脚本）时不起新作业。preflight 不通过就照实写进报告，不想办法绕过。",
+      "access": "exp-<协议编号>",
+      "approval": "ask",
+      "notify": "always",
+      "budget_usd": null,
+      "timeout_min": 90
+    },
+    {
+      "name": "<协议编号>：收尾",
+      "when": {"source": "portfolio", "types": ["runs.done"], "subjects": ["<协议编号>"]},
+      "kind": "checks",
+      "commands": [["bash", "experiments/<协议编号>/runner/remote.sh", "fetch"],
+                   ["python3", "-I", "tools/audit_runs.py", "<协议编号>"]],
+      "approval": "auto",
+      "notify": "always",
+      "timeout_min": 30
+    }
+  ],
+  "access": {
+    "exp-<协议编号>": {
+      "allow": ["Read", "Grep", "Glob", "Skill", "Edit(hub/reports/**)",
+                "Bash(bash experiments/<协议编号>/runner/remote.sh sync)",
+                "Bash(bash experiments/<协议编号>/runner/remote.sh preflight)",
+                "Bash(bash experiments/<协议编号>/runner/remote.sh start *)",
+                "Bash(bash experiments/<协议编号>/runner/remote.sh status)",
+                "Bash(python3 tools/audit_runs.py <协议编号>)"]
+    }
+  }
+}

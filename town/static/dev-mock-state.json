@@ -1,0 +1,801 @@
+{
+  "generated_at": "2026-11-02T22:43:17",
+  "stale": false,
+  "demo": false,
+  "hub": {
+    "alive": true,
+    "pid": 18281,
+    "tick_seconds": 30,
+    "log_tail": [
+      {
+        "time": "2026-11-02T06:29:08",
+        "text": "中台启动，规则文件 /path/to/Auto-Agent/hub/rules.json"
+      },
+      {
+        "time": "2026-11-02T07:30:25",
+        "text": "事件 #1：schedule:daily.arxiv:arxiv@2026-11-02"
+      },
+      {
+        "time": "2026-11-02T07:30:25",
+        "text": "任务 #1（每天扫 arXiv）：skipped，还没有 research/briefs/*.md，跳过"
+      },
+      {
+        "time": "2026-11-02T09:00:15",
+        "text": "事件 #2：schedule:weekly.retro:skills@2026-11-02"
+      },
+      {
+        "time": "2026-11-02T09:00:15",
+        "text": "任务 #2（每周复盘 skill）：skipped，还没有 research/briefs/*.md，跳过"
+      },
+      {
+        "time": "2026-11-02T19:00:32",
+        "text": "中台启动，规则文件 /path/to/Auto-Agent/hub/rules.json"
+      },
+      {
+        "time": "2026-11-02T22:31:16",
+        "text": "事件 #3：experiment:protocol.approved:demo-gd-rate"
+      },
+      {
+        "time": "2026-11-02T22:31:16",
+        "text": "任务 #3（协议批准后跑实验）：pending_approval"
+      },
+      {
+        "time": "2026-11-02T22:33:17",
+        "text": "开始任务 #3（协议批准后跑实验）"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "name": "每晚关卡和审计",
+      "kind": "checks",
+      "skill": null,
+      "trigger": {
+        "source": "schedule",
+        "types": [
+          "nightly.checks"
+        ]
+      },
+      "approval": "auto",
+      "notify": "on_failure",
+      "model": null,
+      "effort": null,
+      "ultracode": false,
+      "timeout_min": 60,
+      "budget_usd": null,
+      "access": null,
+      "requires": null,
+      "building": "inspection",
+      "schedule": {
+        "name": "每晚关卡和审计",
+        "at": "02:00",
+        "weekday": null,
+        "last_slot": "2026-11-02T02:00:00",
+        "next_run": "2026-11-03T02:00:00",
+        "seconds_to_next": 11803
+      },
+      "watch": null,
+      "stats": {
+        "total": 0,
+        "done": 0,
+        "failed": 0,
+        "skipped": 0,
+        "running": 0,
+        "pending_approval": 0,
+        "queued": 0,
+        "rejected": 0,
+        "cost_usd": 0.0,
+        "last_task_id": null
+      }
+    },
+    {
+      "name": "每天扫 arXiv",
+      "kind": "claude",
+      "skill": "lit-scan",
+      "trigger": {
+        "source": "schedule",
+        "types": [
+          "daily.arxiv"
+        ]
+      },
+      "approval": "auto",
+      "notify": "needed",
+      "model": "opus",
+      "effort": "max",
+      "ultracode": true,
+      "timeout_min": 40,
+      "budget_usd": null,
+      "access": "report",
+      "requires": "research/briefs/*.md",
+      "building": "observatory",
+      "schedule": {
+        "name": "每天扫 arXiv",
+        "at": "07:30",
+        "weekday": null,
+        "last_slot": "2026-11-02T07:30:00",
+        "next_run": "2026-11-03T07:30:00",
+        "seconds_to_next": 31603
+      },
+      "watch": null,
+      "stats": {
+        "total": 1,
+        "done": 0,
+        "failed": 0,
+        "skipped": 1,
+        "running": 0,
+        "pending_approval": 0,
+        "queued": 0,
+        "rejected": 0,
+        "cost_usd": 0.0,
+        "last_task_id": 1
+      }
+    },
+    {
+      "name": "陈述批准后开始证明",
+      "kind": "claude",
+      "skill": "lean-prove",
+      "trigger": {
+        "source": "lean",
+        "types": [
+          "statement.approved"
+        ]
+      },
+      "approval": "ask",
+      "notify": "always",
+      "model": "opus",
+      "effort": "max",
+      "ultracode": true,
+      "timeout_min": 180,
+      "budget_usd": null,
+      "access": "prove",
+      "requires": null,
+      "building": "forge",
+      "schedule": null,
+      "watch": {
+        "file": "lean/approved.json",
+        "list_key": "statements",
+        "source": "lean",
+        "type": "statement.approved",
+        "rule": "陈述批准后开始证明",
+        "entries": [
+          "demo-gd-contracts"
+        ]
+      },
+      "stats": {
+        "total": 0,
+        "done": 0,
+        "failed": 0,
+        "skipped": 0,
+        "running": 0,
+        "pending_approval": 0,
+        "queued": 0,
+        "rejected": 0,
+        "cost_usd": 0.0,
+        "last_task_id": null
+      }
+    },
+    {
+      "name": "协议批准后跑实验",
+      "kind": "claude",
+      "skill": "run-experiment",
+      "trigger": {
+        "source": "experiment",
+        "types": [
+          "protocol.approved"
+        ]
+      },
+      "approval": "ask",
+      "notify": "always",
+      "model": "opus",
+      "effort": "max",
+      "ultracode": true,
+      "timeout_min": 600,
+      "budget_usd": null,
+      "access": "experiment",
+      "requires": null,
+      "building": "lab",
+      "schedule": null,
+      "watch": {
+        "file": "experiments/approved_protocols.json",
+        "list_key": "protocols",
+        "source": "experiment",
+        "type": "protocol.approved",
+        "rule": "协议批准后跑实验",
+        "entries": [
+          "demo-gd-rate",
+          "demo-gd-rate"
+        ]
+      },
+      "stats": {
+        "total": 1,
+        "done": 0,
+        "failed": 0,
+        "skipped": 0,
+        "running": 1,
+        "pending_approval": 0,
+        "queued": 0,
+        "rejected": 0,
+        "cost_usd": 0.0,
+        "last_task_id": 3
+      }
+    },
+    {
+      "name": "每周复盘 skill",
+      "kind": "claude",
+      "skill": "skill-retro",
+      "trigger": {
+        "source": "schedule",
+        "types": [
+          "weekly.retro"
+        ]
+      },
+      "approval": "auto",
+      "notify": "always",
+      "model": "opus",
+      "effort": "max",
+      "ultracode": true,
+      "timeout_min": 60,
+      "budget_usd": null,
+      "access": "skills",
+      "requires": "research/briefs/*.md",
+      "building": "workshop",
+      "schedule": {
+        "name": "每周复盘 skill",
+        "at": "09:00",
+        "weekday": 1,
+        "last_slot": "2026-11-02T09:00:00",
+        "next_run": "2026-11-09T09:00:00",
+        "seconds_to_next": 555403
+      },
+      "watch": null,
+      "stats": {
+        "total": 1,
+        "done": 0,
+        "failed": 0,
+        "skipped": 1,
+        "running": 0,
+        "pending_approval": 0,
+        "queued": 0,
+        "rejected": 0,
+        "cost_usd": 0.0,
+        "last_task_id": 2
+      }
+    }
+  ],
+  "schedules": [
+    {
+      "name": "每天扫 arXiv",
+      "at": "07:30",
+      "weekday": null,
+      "event_type": "daily.arxiv",
+      "rule": "每天扫 arXiv",
+      "last_slot": "2026-11-02T07:30:00",
+      "next_run": "2026-11-03T07:30:00",
+      "seconds_to_next": 31603
+    },
+    {
+      "name": "每晚关卡和审计",
+      "at": "02:00",
+      "weekday": null,
+      "event_type": "nightly.checks",
+      "rule": "每晚关卡和审计",
+      "last_slot": "2026-11-02T02:00:00",
+      "next_run": "2026-11-03T02:00:00",
+      "seconds_to_next": 11803
+    },
+    {
+      "name": "每周复盘 skill",
+      "at": "09:00",
+      "weekday": 1,
+      "event_type": "weekly.retro",
+      "rule": "每周复盘 skill",
+      "last_slot": "2026-11-02T09:00:00",
+      "next_run": "2026-11-09T09:00:00",
+      "seconds_to_next": 555403
+    }
+  ],
+  "watches": [
+    {
+      "file": "lean/approved.json",
+      "list_key": "statements",
+      "source": "lean",
+      "type": "statement.approved",
+      "rule": "陈述批准后开始证明",
+      "entries": [
+        "demo-gd-contracts"
+      ]
+    },
+    {
+      "file": "experiments/approved_protocols.json",
+      "list_key": "protocols",
+      "source": "experiment",
+      "type": "protocol.approved",
+      "rule": "协议批准后跑实验",
+      "entries": [
+        "demo-gd-rate",
+        "demo-gd-rate"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "source": "schedule",
+      "type": "daily.arxiv",
+      "subject": "arxiv@2026-11-02",
+      "summary": "定时任务：每天扫 arXiv",
+      "status": "routed",
+      "rule": "每天扫 arXiv",
+      "created_at": "2026-11-02T07:30:25"
+    },
+    {
+      "id": 2,
+      "source": "schedule",
+      "type": "weekly.retro",
+      "subject": "skills@2026-11-02",
+      "summary": "定时任务：每周复盘 skill",
+      "status": "routed",
+      "rule": "每周复盘 skill",
+      "created_at": "2026-11-02T09:00:15"
+    },
+    {
+      "id": 3,
+      "source": "experiment",
+      "type": "protocol.approved",
+      "subject": "demo-gd-rate",
+      "summary": "experiments/approved_protocols.json 里的 demo-gd-rate 刚被批准",
+      "status": "routed",
+      "rule": "协议批准后跑实验",
+      "created_at": "2026-11-02T22:31:16"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "event_id": 1,
+      "rule": "每天扫 arXiv",
+      "status": "skipped",
+      "created_at": "2026-11-02T07:30:25",
+      "started_at": null,
+      "ended_at": null,
+      "cost_usd": null,
+      "summary": "还没有 research/briefs/*.md，跳过",
+      "elapsed_s": null,
+      "timeout_min": 40
+    },
+    {
+      "id": 2,
+      "event_id": 2,
+      "rule": "每周复盘 skill",
+      "status": "skipped",
+      "created_at": "2026-11-02T09:00:15",
+      "started_at": null,
+      "ended_at": null,
+      "cost_usd": null,
+      "summary": "还没有 research/briefs/*.md，跳过",
+      "elapsed_s": null,
+      "timeout_min": 60
+    },
+    {
+      "id": 3,
+      "event_id": 3,
+      "rule": "协议批准后跑实验",
+      "status": "running",
+      "created_at": "2026-11-02T22:31:16",
+      "started_at": "2026-11-02T22:33:17",
+      "ended_at": null,
+      "cost_usd": null,
+      "summary": null,
+      "elapsed_s": 600,
+      "timeout_min": 600
+    }
+  ],
+  "decisions": {
+    "open": [],
+    "recent": [
+      {
+        "id": 1,
+        "task_id": 3,
+        "title": "要执行「协议批准后跑实验」吗？",
+        "answer": "同意",
+        "answered_at": "2026-11-02T22:32:47"
+      }
+    ]
+  },
+  "costs": {
+    "day": {
+      "usd": 0.0,
+      "tasks": 0
+    },
+    "week": {
+      "usd": 0.0,
+      "tasks": 0
+    },
+    "month": {
+      "usd": 0.0,
+      "tasks": 0
+    },
+    "alerts": {
+      "per_task_usd": 20,
+      "daily_usd": 50,
+      "weekly_usd": 200
+    },
+    "running_tasks": 1
+  },
+  "inbox": [
+    {
+      "file": "20261102-223116-9fa81f.md",
+      "title": "待你拍板 #1：要执行「协议批准后跑实验」吗？",
+      "time": "2026-11-02T22:31:16"
+    },
+    {
+      "file": "20261102-183840-d7dbaa.md",
+      "title": "中台测试",
+      "time": "2026-11-02T18:38:40"
+    },
+    {
+      "file": "20261102-062923-d7dbaa.md",
+      "title": "中台测试",
+      "time": "2026-11-02T06:29:23"
+    }
+  ],
+  "research": {
+    "briefs": [
+      {
+        "file": "2026-11-02-demo-experiment.md",
+        "title": "示例研究简报：一维与高维二次函数上梯度下降的步长收缩率",
+        "status": "已批准",
+        "created": "2026-11-02"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "id": "demo-gd-rate",
+      "title": "示例：二次函数上梯度下降的每步收缩率，理论预测对比实测",
+      "approved": true,
+      "approved_at": "2026-11-02",
+      "expected_final_runs": 45,
+      "ledger": {
+        "final": {
+          "success": 45,
+          "failed": 0,
+          "interrupted": 0
+        },
+        "explore": {
+          "success": 0,
+          "failed": 0,
+          "interrupted": 0
+        },
+        "tune": {
+          "success": 0,
+          "failed": 0,
+          "interrupted": 0
+        }
+      },
+      "audit": {
+        "exists": true,
+        "passed": true
+      }
+    },
+    {
+      "id": "demo-gd-rate",
+      "title": "示例预注册实验：验证梯度下降理论收缩率与多维度实测的一致性",
+      "approved": true,
+      "approved_at": "2026-11-02",
+      "expected_final_runs": 55,
+      "ledger": {
+        "final": {
+          "success": 0,
+          "failed": 0,
+          "interrupted": 0
+        },
+        "explore": {
+          "success": 9,
+          "failed": 1,
+          "interrupted": 0
+        },
+        "tune": {
+          "success": 0,
+          "failed": 0,
+          "interrupted": 0
+        }
+      },
+      "audit": {
+        "exists": false,
+        "passed": null
+      }
+    }
+  ],
+  "lean": {
+    "approved_statements": [
+      "demo-gd-contracts"
+    ]
+  },
+  "skills": {
+    "skills": [
+      "cogsci-scan",
+      "counterexample-hunt",
+      "experiment-design",
+      "key-figure",
+      "lean-formalize",
+      "lean-prove",
+      "lit-scan",
+      "paper-draft",
+      "research-intake",
+      "run-experiment",
+      "skill-retro"
+    ],
+    "agents": [
+      "mock-reviewer",
+      "results-auditor",
+      "statement-reviewer"
+    ],
+    "changelog_entries": 7
+  },
+  "remote": {
+    "enabled": true,
+    "host": "gpu1",
+    "ok": true,
+    "checked_at": "2026-11-02T22:42:51",
+    "error": null,
+    "gpu": {
+      "name": "NVIDIA GPU (Demo)",
+      "used_mib": 34956,
+      "total_mib": 49140,
+      "util": 96
+    },
+    "processes": [
+      {
+        "pid": 563664,
+        "used_mib": 8036,
+        "owner": "neighbor",
+        "label": "shared_eval_server.py"
+      },
+      {
+        "pid": 563702,
+        "used_mib": 26134,
+        "owner": "neighbor",
+        "label": "neighbor/train.py"
+      }
+    ],
+    "jobs": [
+      {
+        "name": "pf-src-1",
+        "mtime": "2026-11-02T22:42:40"
+      },
+      {
+        "name": "s10-b",
+        "mtime": "2026-11-02T22:21:05"
+      },
+      {
+        "name": "s10-a",
+        "mtime": "2026-11-02T22:16:12"
+      },
+      {
+        "name": "gpu-smoke",
+        "mtime": "2026-11-02T22:15:02"
+      },
+      {
+        "name": "feas-b",
+        "mtime": "2026-11-02T21:58:30"
+      },
+      {
+        "name": "feas-a",
+        "mtime": "2026-11-02T21:52:10"
+      }
+    ],
+    "ledger_final_lines": 0
+  },
+  "autopilot": {
+    "enabled": true,
+    "version": 2,
+    "stale": false,
+    "generated_at": "2026-11-02T22:43:00",
+    "engine": {
+      "alive": true,
+      "heartbeat_at": "2026-11-02T22:43:00",
+      "heartbeat_age_s": 17,
+      "pid": 4321,
+      "paused": false,
+      "hold_until": "2026-11-03T01:30:00",
+      "hold_reason": "会话额度用完",
+      "running": 1,
+      "max_parallel": 2,
+      "turns_today": 11,
+      "turns_cap": 30,
+      "cost_today_usd": 18.4,
+      "model": "mock-model",
+      "effort": "xhigh",
+      "migrated": true
+    },
+    "pause": {
+      "all": false,
+      "keys": [
+        "gamma"
+      ]
+    },
+    "projects": [
+      {
+        "key": "alpha",
+        "name": "示例项目 Alpha",
+        "short": "Alpha",
+        "mode": "auto",
+        "priority": 1,
+        "signed": true,
+        "charter_problem": null,
+        "state": "running",
+        "tone": "live",
+        "headline": "在跑主实验，62/117",
+        "waiting_on": null,
+        "station": "run",
+        "turn": {
+          "id": 31,
+          "kind": "director",
+          "reason": "runs.trouble:demo-gd-rate",
+          "started_at": "2026-11-02T22:36:00",
+          "elapsed_s": 420,
+          "timeout_min": 120
+        },
+        "last": {
+          "id": 30,
+          "status": "progress",
+          "summary": "3 个运行 OOM：环境原因，续租补跑。",
+          "ended_at": "2026-11-02T21:10:00",
+          "cost_usd": 2.1
+        },
+        "next_wake": null,
+        "asks": [],
+        "gates": [
+          {
+            "id": 5,
+            "kind": "statement",
+            "subject": "demo-bound",
+            "policy": "delegate",
+            "status": "reviewing",
+            "round": 1
+          }
+        ],
+        "decisions": [
+          {
+            "id": 88,
+            "at": "2026-11-02T21:09:00",
+            "text": "补跑 3 个 OOM 的运行",
+            "why": "环境原因，代码没变",
+            "undo": "halt 后不计入",
+            "vetoed": false
+          }
+        ],
+        "today": {
+          "turns": 3,
+          "cost_usd": 4.2,
+          "decisions": 4
+        }
+      },
+      {
+        "key": "delta",
+        "name": "示例项目 Delta（竞赛）",
+        "short": "竞赛",
+        "mode": "auto",
+        "priority": 2,
+        "signed": true,
+        "charter_problem": null,
+        "state": "waiting_user",
+        "tone": "wait",
+        "headline": "对战场胜率 71%，要不要正式提交等你定",
+        "waiting_on": "你的回答",
+        "station": "submit",
+        "turn": null,
+        "last": {
+          "id": 28,
+          "status": "waiting",
+          "summary": "到了要不要正式提交的地方：这是红线，问你。",
+          "ended_at": "2026-11-02T20:02:00",
+          "cost_usd": 1.8
+        },
+        "next_wake": null,
+        "asks": [
+          {
+            "id": 12,
+            "red_line": "submit",
+            "question": "现在用今天的模型做一次正式提交，还是再训一晚？",
+            "options": [
+              "现在提交",
+              "再训一晚再交"
+            ],
+            "recommend": "再训一晚再交",
+            "why": "正式提交每天只有一次。",
+            "created_at": "2026-11-02T20:02:00",
+            "blocking": true
+          }
+        ],
+        "gates": [],
+        "decisions": [],
+        "today": {
+          "turns": 2,
+          "cost_usd": 3.0,
+          "decisions": 0
+        }
+      },
+      {
+        "key": "beta",
+        "name": "示例项目 Beta",
+        "short": "Beta",
+        "mode": "semi",
+        "priority": 3,
+        "signed": true,
+        "charter_problem": null,
+        "state": "held",
+        "tone": "idle",
+        "headline": "额度用完，挂起；到点续上同一段会话",
+        "waiting_on": "会话额度恢复",
+        "station": "math",
+        "turn": null,
+        "last": {
+          "id": 27,
+          "status": "interrupted",
+          "summary": "撞到会话额度，被打断。",
+          "ended_at": "2026-11-02T22:20:00",
+          "cost_usd": 0.6
+        },
+        "next_wake": {
+          "at": "2026-11-03T01:30:00",
+          "reason": "额度恢复后续上"
+        },
+        "asks": [],
+        "gates": [
+          {
+            "id": 9,
+            "kind": "statement",
+            "subject": "demo-convergence-bound",
+            "policy": "human",
+            "status": "waiting_user",
+            "round": null
+          }
+        ],
+        "decisions": [],
+        "today": {
+          "turns": 4,
+          "cost_usd": 7.9,
+          "decisions": 1
+        }
+      },
+      {
+        "key": "gamma",
+        "name": "示例项目 Gamma",
+        "short": "Gamma",
+        "mode": "semi",
+        "priority": 4,
+        "signed": true,
+        "charter_problem": null,
+        "state": "paused",
+        "tone": "idle",
+        "headline": "你暂停了这条线",
+        "waiting_on": null,
+        "station": "protocol",
+        "turn": null,
+        "last": {
+          "id": 20,
+          "status": "timeout",
+          "summary": "连不上服务器，超时停了。",
+          "ended_at": "2026-11-02T15:00:00",
+          "cost_usd": 0.4
+        },
+        "next_wake": null,
+        "asks": [],
+        "gates": [],
+        "decisions": [],
+        "today": {
+          "turns": 2,
+          "cost_usd": 2.7,
+          "decisions": 0
+        }
+      }
+    ],
+    "asks_open": 1,
+    "digest": {
+      "date": "2026-11-02",
+      "file": "autopilot/state/digest/2026-11-02.md"
+    }
+  }
+}

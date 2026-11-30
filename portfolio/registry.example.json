@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "about": "示例多项目登记表（可选）。复制为 portfolio/registry.json 并填入你的项目目录与元数据；没有此文件时，天空之城只显示老城与悬浮岛。",
+  "chat_rooms": [
+    {"key": "demo", "name": "示例项目", "cwd": "/path/to/your/projects/demo"},
+    {"key": "auto_agent", "name": "Auto-Agent 框架", "cwd": "/path/to/Auto-Agent"}
+  ],
+  "projects": [
+    {
+      "key": "demo",
+      "name": "示例研究项目",
+      "short": "示例",
+      "plate": "nw",
+      "color": "#3d8bfd",
+      "goal": "一句话描述研究目标与预期产出",
+      "lines": [
+        {
+          "id": "demo.main",
+          "title": "主实验线",
+          "kind": "research",
+          "driver": {"kind": "agent", "label": "项目主管"},
+          "stations": {
+            "brief": "done",
+            "lit": "done",
+            "math": "active",
+            "protocol": "planned",
+            "run": "planned",
+            "audit": "planned",
+            "figure": "planned",
+            "paper": "planned",
+            "submit": "planned"
+          }
+        }
+      ],
+      "deadlines": [
+        {"id": "demo-conf", "label": "目标会议截稿", "date": "2027-01-15", "certainty": "estimated"}
+      ]
+    }
+  ]
+}

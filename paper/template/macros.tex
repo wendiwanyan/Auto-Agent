@@ -1,0 +1,10 @@
+% 证据标记。\leanverified 只能用在已通过 tools/lean_gate.py 的定理上，tools/check_paper.py 会核对定理名。
+\newcommand{\leanverified}[1]{\footnote{Formally verified in Lean~4 with Mathlib: \texttt{\detokenize{#1}}.}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}

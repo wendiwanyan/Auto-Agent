@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "about": "驾驶引擎的政策：模型默认值、限额、两条轨道的关卡、红线、权限档。迁移之后冻结，改动要你本人应用。字段说明见 autopilot/README.md 和 docs/ARCHITECTURE.md。",
+  "defaults": {
+    "provider": "antigravity",
+    "model": "gemini-4-carbon-high",
+    "effort": "high",
+    "ultracode": false,
+    "fallback": null
+  },
+  "limits": {
+    "primary_retry_hours": 6,
+    "max_parallel_turns": 1,
+    "turns_per_day_total": 30,
+    "turn_timeout_min": 120,
+    "review_timeout_min": 40,
+    "receipt_timeout_min": 10,
+    "idle_wake_hours": 6,
+    "max_retries": 2,
+    "retry_backoff_min": 60,
+    "min_gap_min": 3,
+    "gate_max_rounds": 3,
+    "budget_usd_per_turn": null,
+    "review_budget_usd_per_turn": null,
+    "director_max_turns": 40,
+    "review_max_turns": 30,
+    "receipt_max_turns": 8,
+    "max_turns_cooldown_min": 30,
+    "transient_retry_backoff_min": 5,
+    "usage_pause_threshold": 0.8,
+    "gate_retry_cooldown_min": 30,
+    "subagent_max_parallel": 1,
+    "subagent_max_depth": 1
+  },
+  "cost_alerts": {
+    "per_turn_usd": 20,
+    "daily_usd": 80
+  },
+  "digest_at": "17:00",
+  "modes": {
+    "auto": {
+      "label": "全自动",
+      "gates": {
+        "brief": "charter",
+        "statement": "delegate",
+        "protocol": "delegate",
+        "runner": "auto",
+        "launch": "auto",
+        "cleanup": "auto",
+        "submit": "human"
+      }
+    },
+    "semi": {
+      "label": "半自动",
+      "gates": {
+        "brief": "human",
+        "statement": "human",
+        "protocol": "delegate",
+        "runner": "auto",
+        "launch": "auto",
+        "cleanup": "auto",
+        "submit": "human"
+      }
+    }
+  },
+  "red_lines": {
+    "submit": "对外提交：投稿、比赛正式提交、开源、发帖、把结果发给项目以外的人",
+    "beyond_charter": "超出授权书：没写明的机器或卡、超过花费线或 GPU 时预算、过了期限还要接着做",
+    "pivot": "放弃、换方向，或者改研究简报里冻结的核心洞察、假设、成功标准",
+    "stop_loss": "授权书或简报里写的止损、放弃条件触发了",
+    "destructive": "在服务器上删除或覆盖不是本项目建的东西，或者任何删了找不回来的操作",
+    "charter": "要改授权书本身"
+  },
+  "reviews": {
+    "statement": {
+      "reviewers": [
+        "statement-reviewer",
+        "statement-reviewer"
+      ],
+      "need": 2
+    },
+    "protocol": {
+      "reviewers": [
+        "protocol-reviewer"
+      ],
+      "need": 1
+    }
+  },
+  "profiles": {
+    "director": {
+      "permission_mode": "dontAsk",
+      "web_from_hub_profile": "report",
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Skill",
+        "Agent",
+        "TodoWrite",
+        "WebSearch",
+        "Edit(research/**)",
+        "Edit(experiments/**)",
+        "Edit(paper/**)",
+        "Edit(lean/AutoResearch/**)",
+        "Edit(hub/reports/**)",
+        "Edit(autopilot/state/receipts/**)",
+        "Edit(autopilot/state/scratch/**)",
+        "Edit(//{home}/**)",
+        "Bash(python3 *)",
+        "Bash(.venv/bin/python *)",
+        "Bash(lake *)",
+        "Bash(latexmk *)",
+        "Bash(pdflatex *)",
+        "Bash(xelatex *)",
+        "Bash(bibtex *)",
+        "Bash(bash experiments/*/runner/remote.sh sync)",
+        "Bash(bash experiments/*/runner/remote.sh preflight)",
+        "Bash(bash experiments/*/runner/remote.sh start *)",
+        "Bash(bash experiments/*/runner/remote.sh status)",
+        "Bash(bash experiments/*/runner/remote.sh fetch)",
+        "Bash(bash experiments/*/runner/remote.sh halt)",
+        "Bash(git *)",
+        "Bash(mkdir *)",
+        "Bash(cp *)",
+        "Bash(mv *)",
+        "Bash(ln *)",
+        "Bash(tar *)",
+        "Bash(touch *)",
+        "Bash(chmod *)",
+        "Bash(date *)",
+        "Bash(echo *)",
+        "Bash(cd *)",
+        "Bash(export *)",
+        "Bash(test *)",
+        "Bash(sed *)",
+        "Bash(awk *)",
+        "Bash(sort *)",
+        "Bash(uniq *)",
+        "Bash(cut *)",
+        "Bash(tr *)",
+        "Bash(diff *)",
+        "Bash(wc *)",
+        "Bash(head *)",
+        "Bash(tail *)",
+        "Bash(ls *)",
+        "Bash(cat *)",
+        "Bash(grep *)",
+        "Bash(find *)",
+        "Bash(du *)",
+        "Bash(df *)",
+        "Bash(stat *)",
+        "Bash(file *)",
+        "Bash(which *)",
+        "Bash(shasum *)",
+        "Bash(ssh {host} *)",
+        "Bash(rsync *)",
+        "Bash(scp *)"
+      ],
+      "deny": [
+        "Bash(*approve_statement*)",
+        "Bash(*approve_protocol*)",
+        "Bash(*hub.py*decide*)",
+        "Bash(*hub.py*resolve*)",
+        "Bash(*charter.py*sign*)",
+        "Bash(*charter.py*unsign*)",
+        "Bash(*delegate.py*)",
+        "Bash(*migrate.py*)",
+        "Bash(*engine.py*answer*)",
+        "Bash(*engine.py*veto*)",
+        "Bash(*engine.py*say*)",
+        "Bash(*remote.sh unhalt*)",
+        "Bash(git push*)",
+        "Bash(git * push*)",
+        "Bash(*secrets.local*)",
+        "Bash(git reset --hard*)",
+        "Bash(git * reset --hard*)",
+        "Bash(git clean*)",
+        "Bash(git * clean*)",
+        "Bash(ssh * kill *)",
+        "Bash(ssh * pkill *)",
+        "Bash(ssh * killall *)",
+        "Bash(ssh * rm -rf *)",
+        "Bash(ssh * sudo *)",
+        "Edit(autopilot/state/inbox/**)",
+        "Edit(autopilot/state/verdicts/**)",
+        "Edit(autopilot/charters/**)",
+        "Edit(autopilot/*.py)",
+        "Edit(autopilot/policy.json)",
+        "Edit(autopilot/STOP)",
+        "Edit(autopilot/state/pause/**)",
+        "Bash(mv *autopilot/STOP*)",
+        "Bash(mv *autopilot/state/pause*)",
+        "Bash(cp * autopilot/state/inbox*)",
+        "Bash(mv * autopilot/state/inbox*)",
+        "Edit(providers/**)",
+        "Write(providers/**)",
+        "Edit(.agents/hooks.json)",
+        "Write(.agents/hooks.json)",
+        "Edit(.agents/skills.json)",
+        "Write(.agents/skills.json)",
+        "Edit(~/.gemini/**)",
+        "Write(~/.gemini/**)",
+        "Bash(*apply-user.py*)",
+        "Bash(*apply-user.command*)"
+      ]
+    },
+    "reviewer": {
+      "permission_mode": "dontAsk",
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "deny": []
+    }
+  }
+}

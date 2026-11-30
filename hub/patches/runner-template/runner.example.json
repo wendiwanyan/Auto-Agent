@@ -1,0 +1,16 @@
+{
+  "protocol": "<协议编号，和 experiments/ 下的目录名一致>",
+  "driver": "hub",
+  "active": true,
+  "host": "<ssh 别名，和协议 host 段的 alias 一致，例如 gpu1>",
+  "remote_root": "/<服务器上的工作区>/hub/<协议编号>",
+  "python": "/<服务器上已有环境的 python 绝对路径>",
+  "entry": "run_one.py",
+  "ledger": "runs-<机器名>.jsonl",
+  "outputs": ["episodes"],
+  "lease_hours": 12,
+  "yield_to": ["other_train"],
+  "stop_files": [],
+  "env": {"OMP_NUM_THREADS": "6", "HF_HUB_OFFLINE": "1"},
+  "wrapper": []
+}

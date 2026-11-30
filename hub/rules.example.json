@@ -1,0 +1,299 @@
+{
+  "notify_channels": [
+    "feishu",
+    "macos",
+    "inbox"
+  ],
+  "limits": {
+    "claude_tasks_per_day": 8,
+    "usage_pause_threshold": 0.8
+  },
+  "cost_alerts": {
+    "per_task_usd": 20,
+    "daily_usd": 50,
+    "weekly_usd": 200
+  },
+  "schedules": [
+    {
+      "name": "每周扫 arXiv",
+      "at": "07:30",
+      "weekday": 1,
+      "event": {
+        "source": "schedule",
+        "type": "weekly.arxiv",
+        "subject": "arxiv"
+      }
+    },
+    {
+      "name": "每晚拉账本",
+      "at": "01:30",
+      "event": {
+        "source": "schedule",
+        "type": "nightly.fetch",
+        "subject": "ledgers"
+      }
+    },
+    {
+      "name": "每晚关卡和审计",
+      "at": "02:00",
+      "event": {
+        "source": "schedule",
+        "type": "nightly.checks",
+        "subject": "checks"
+      }
+    },
+    {
+      "name": "引擎体检",
+      "at": "02:30",
+      "event": {
+        "source": "schedule",
+        "type": "nightly.autopilot",
+        "subject": "autopilot"
+      }
+    },
+    {
+      "name": "每周复盘 skill",
+      "at": "09:00",
+      "weekday": 1,
+      "event": {
+        "source": "schedule",
+        "type": "weekly.retro",
+        "subject": "skills"
+      }
+    }
+  ],
+  "watch": [
+    {
+      "file": "lean/approved.json",
+      "list_key": "statements",
+      "source": "lean",
+      "type": "statement.approved"
+    },
+    {
+      "file": "experiments/approved_protocols.json",
+      "list_key": "protocols",
+      "source": "experiment",
+      "type": "protocol.approved"
+    }
+  ],
+  "rules": [
+    {
+      "name": "每晚关卡和审计",
+      "when": {
+        "source": "schedule",
+        "types": [
+          "nightly.checks"
+        ]
+      },
+      "kind": "checks",
+      "approval": "auto",
+      "notify": "on_failure",
+      "timeout_min": 60
+    },
+    {
+      "name": "每晚拉账本",
+      "when": {
+        "source": "schedule",
+        "types": [
+          "nightly.fetch"
+        ]
+      },
+      "kind": "checks",
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "hub/nightly_fetch.py"
+        ]
+      ],
+      "approval": "auto",
+      "notify": "on_failure",
+      "timeout_min": 30
+    },
+    {
+      "name": "引擎体检",
+      "when": {
+        "source": "schedule",
+        "types": [
+          "nightly.autopilot"
+        ]
+      },
+      "kind": "checks",
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "autopilot/engine.py",
+          "doctor",
+          "--quiet"
+        ]
+      ],
+      "approval": "auto",
+      "notify": "on_failure",
+      "timeout_min": 2
+    },
+    {
+      "name": "陈述批准：引擎接手",
+      "when": {
+        "source": "lean",
+        "types": [
+          "statement.approved"
+        ]
+      },
+      "kind": "checks",
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "autopilot/engine.py",
+          "doctor",
+          "--quiet"
+        ]
+      ],
+      "approval": "auto",
+      "notify": "on_failure",
+      "timeout_min": 2
+    },
+    {
+      "name": "协议批准：引擎接手",
+      "when": {
+        "source": "experiment",
+        "types": [
+          "protocol.approved"
+        ]
+      },
+      "kind": "checks",
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "autopilot/engine.py",
+          "doctor",
+          "--quiet"
+        ]
+      ],
+      "approval": "auto",
+      "notify": "on_failure",
+      "timeout_min": 2
+    },
+    {
+      "name": "实验跑完：引擎接手",
+      "when": {
+        "source": "portfolio",
+        "types": [
+          "runs.done"
+        ]
+      },
+      "kind": "checks",
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "autopilot/engine.py",
+          "doctor",
+          "--quiet"
+        ]
+      ],
+      "approval": "auto",
+      "notify": "on_failure",
+      "timeout_min": 2
+    },
+    {
+      "name": "每周扫 arXiv",
+      "when": {
+        "source": "schedule",
+        "types": [
+          "weekly.arxiv"
+        ]
+      },
+      "kind": "claude",
+      "model": "gemini-4-carbon-high",
+      "effort": "high",
+      "max_turns": 40,
+      "ultracode": false,
+      "skill": "lit-scan",
+      "task": "按 research/briefs/ 下每份研究简报的检索词，扫一遍 arXiv 最近 8 天的新论文（比一周多一天，避免漏掉），只关注撞车风险为中或高的论文。这个任务不能运行任何命令，也不改 research/ 下的文件：只写报告，每篇写明 arXiv 编号和抓到它的网址，标「未核实」；要写进简报、相关工作表或论文之前，由项目主管或主会话用 tools/check_refs.py 核实。",
+      "requires": "research/briefs/*.md",
+      "access": "report",
+      "approval": "auto",
+      "notify": "needed",
+      "budget_usd": null,
+      "timeout_min": 40
+    },
+    {
+      "name": "每周复盘 skill",
+      "when": {
+        "source": "schedule",
+        "types": [
+          "weekly.retro"
+        ]
+      },
+      "kind": "claude",
+      "model": "gemini-4-carbon-high",
+      "effort": "high",
+      "max_turns": 40,
+      "ultracode": false,
+      "skill": "skill-retro",
+      "task": "复盘过去一周的使用情况：research/ 下的记录、experiments/*/audit.md、hub/reports/ 里的任务报告、autopilot/state/digest/ 的每日摘要和 autopilot/state/receipts/ 的回执。按 docs/skills-maintenance.md 改进 skill；这个任务改不了 .claude/ 下的文件，每条改动写成“原文 → 改成”放进 hub/reports/task-<本任务号>-edits.md；触及不变规则的改动只写提案。",
+      "requires": "research/briefs/*.md",
+      "access": "skills",
+      "approval": "auto",
+      "notify": "always",
+      "budget_usd": null,
+      "timeout_min": 60
+    }
+  ],
+  "access": {
+    "report": {
+      "allow": [
+        "Read(research/**)",
+        "Skill",
+        "WebSearch",
+        "WebFetch(domain:arxiv.org)",
+        "WebFetch(domain:export.arxiv.org)",
+        "WebFetch(domain:openreview.net)",
+        "WebFetch(domain:aclanthology.org)",
+        "WebFetch(domain:www.semanticscholar.org)",
+        "WebFetch(domain:api.semanticscholar.org)",
+        "WebFetch(domain:doi.org)",
+        "WebFetch(domain:dl.acm.org)",
+        "WebFetch(domain:ieeexplore.ieee.org)",
+        "WebFetch(domain:link.springer.com)",
+        "WebFetch(domain:proceedings.neurips.cc)",
+        "WebFetch(domain:papers.nips.cc)",
+        "WebFetch(domain:proceedings.mlr.press)",
+        "WebFetch(domain:openaccess.thecvf.com)",
+        "WebFetch(domain:www.roboticsproceedings.org)",
+        "WebFetch(domain:pubmed.ncbi.nlm.nih.gov)",
+        "WebFetch(domain:www.ncbi.nlm.nih.gov)",
+        "WebFetch(domain:www.biorxiv.org)",
+        "WebFetch(domain:osf.io)",
+        "WebFetch(domain:www.nature.com)",
+        "WebFetch(domain:github.com)",
+        "WebFetch(domain:raw.githubusercontent.com)",
+        "WebFetch(domain:huggingface.co)",
+        "WebFetch(domain:paperswithcode.com)",
+        "WebFetch(domain:pytorch.org)",
+        "WebFetch(domain:docs.pytorch.org)",
+        "WebFetch(domain:docs.python.org)",
+        "WebFetch(domain:pypi.org)",
+        "WebFetch(domain:numpy.org)",
+        "WebFetch(domain:lean-lang.org)",
+        "WebFetch(domain:leanprover-community.github.io)",
+        "WebFetch(domain:en.wikipedia.org)",
+        "WebFetch(domain:zh.wikipedia.org)",
+        "Edit(hub/reports/**)"
+      ]
+    },
+    "skills": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Skill",
+        "Edit(docs/skills-changelog.md)",
+        "Edit(hub/reports/**)"
+      ]
+    }
+  }
+}

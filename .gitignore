@@ -1,0 +1,97 @@
+# 环境和构建产物
+.venv/
+__pycache__/
+.DS_Store
+.hypothesis/
+lean/.lake/
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.log
+paper/**/*.out
+
+# 运行状态
+hub/state/
+hub/reports/
+portfolio/state/
+town/state/
+autopilot/state/
+autopilot/STOP
+inbox/
+
+# 密钥
+hub/secrets.local.json
+
+# ---- 你自己的研究内容和机器信息：不进仓库（开源仓库只放框架）----
+# 仓库里放的是示例（demo）和 *.example.* 模板；新用户运行 python3 scripts/setup.py 从模板生成自己的一份
+
+# 研究简报、检索记录、审批包：只留 demo
+research/*
+!research/demo/
+!research/briefs/
+research/briefs/*
+!research/briefs/.gitkeep
+
+# 实验协议、代码、账本：只留 demo
+experiments/*
+!experiments/demo-gd-rate/
+!experiments/approved_protocols.example.json
+
+# 论文：只留模板和 demo
+paper/*
+!paper/template/
+!paper/demo/
+
+# Lean：只留示例陈述和证明；批准记录用模板
+lean/approved.json
+lean/AutoResearch/Statements/*
+!lean/AutoResearch/Statements/Demo.lean
+lean/AutoResearch/Proofs/*
+!lean/AutoResearch/Proofs/Demo.lean
+
+# 授权书和签字记录：只留模板
+autopilot/charters/*
+!autopilot/charters/example.json
+
+# 只给单机迁移和预检用的目录（不进版本库）
+autopilot/migration/
+autopilot/preparations/
+autopilot/migrate.py
+autopilot/migrate.command
+
+# 这台机器的更新包（里面有本机的规则和路径）；生成和应用更新包的脚本照常进仓库。推之前先把包应用掉，仓库里才是新版
+autopilot/updates/*
+!autopilot/updates/build.py
+
+# 中台规则（里面有项目名和本机路径）、历史补丁
+hub/rules.json
+hub/patches/*
+!hub/patches/runner-template/
+
+# 项目登记、机器清单、采集范围
+portfolio/registry.json
+portfolio/hosts.json
+portfolio/automations.json
+portfolio/probe.json
+portfolio/projects/
+portfolio/bin/janitor.json
+portfolio/tests/test_data_files.py
+portfolio/STOP_ALL
+
+# 小镇的本机配置和截图
+town/config.json
+town/shots/
+
+# 框架自己的交接文档和带个人内容的设计稿
+docs/NOW.md
+docs/DECISIONS.md
+docs/LOG.md
+docs/archive/
+docs/ref/
+docs/skills-changelog.md
+docs/town-projects-plan.md
+docs/project-docs-design.md
+docs/autoloop-borrowing.md
+AGENTS.md

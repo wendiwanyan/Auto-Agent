@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>天空之城使用说明</title>
+  <meta name="description" content="Auto-Agent 天空之城怎么用：灵动岛和两条轨道、悬浮岛、指挥室、老城和项目街区、对话亭、待办、快捷键、常见问题、安全和隐私。">
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <!-- 认 SVG 图标的浏览器用下面这张新的（浮岛、石塔、水晶）；不认的还用上面那张旧的 PNG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4a73'/%3E%3Cpath d='M5 19h22l-4.5 5.5h-3L17 28l-2.5-3.5h-5z' fill='%23d9d3c3'/%3E%3Cpath d='M5 19h22l-1.2 1.5H6.2z' fill='%237fae6a'/%3E%3Cpath d='M12 19v-7h8v7z' fill='%23efeadc'/%3E%3Cpath d='M10.5 12.5L16 7l5.5 5.5z' fill='%232f8f83'/%3E%3Cpath d='M16 2.2l1.7 2.3L16 6.8l-1.7-2.3z' fill='%237fe3f2'/%3E%3Crect x='15' y='14.5' width='2' height='4.5' rx='1' fill='%232b4a73'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      /* 云上石城主题：象牙白玻璃、黄铜细边、蓝黑的字、铜绿的强调色；夜里深靛蓝加水晶青 */
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", serif;
+      --sky-top: #7fb6e8; --sky-mid: #cfe4f3; --sky-bottom: #eef3f4;
+      --glass: rgba(248, 246, 238, 0.8); --glass-2: rgba(255, 255, 255, 0.6); --glass-solid: #faf8f2;
+      --edge-line: rgba(150, 118, 62, 0.34);
+      --line: rgba(120, 100, 64, 0.18); --line-strong: rgba(126, 100, 54, 0.38);
+      --ink: #1d2731; --ink-2: #4a5866; --ink-3: #6b7885;
+      --accent: #2a8478; --accent-soft: rgba(42, 132, 120, 0.12); --accent-ink: #fff; --brass: #b08a4f;
+      --warn: #8c5208; --warn-soft: rgba(242, 165, 31, 0.16); --bad: #c0362f; --bad-soft: rgba(224, 71, 63, 0.1); --ok: #1d7a3f;
+      --code-bg: rgba(29, 39, 49, 0.06);
+      --shadow: 0 18px 40px -16px rgba(28, 50, 84, 0.3), 0 2px 6px rgba(28, 50, 84, 0.08);
+      --chalk: #f3efe6; --chalk-ink: #6d655a; --blueprint: #3f7fd6; --gold: #d6a21e; --silver: #aab4c3;
+      --h-green: #3fcf6e; --h-amber: #f2a51f; --h-red: #e0473f; --h-blue: #5b8fd9; --h-dust: #a48d6a; --h-white: #fdfbf5;
+      --star: transparent;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --sky-top: #070d1f; --sky-mid: #111b36; --sky-bottom: #1d2a4a;
+        --glass: rgba(13, 21, 40, 0.78); --glass-2: rgba(255, 255, 255, 0.06); --glass-solid: #10192e;
+        --edge-line: rgba(200, 168, 108, 0.26);
+        --line: rgba(214, 200, 170, 0.12); --line-strong: rgba(214, 192, 146, 0.26);
+        --ink: #eef2f6; --ink-2: #bcc7d3; --ink-3: #8d9aa9;
+        --accent: #7fe3f2; --accent-soft: rgba(127, 227, 242, 0.13); --accent-ink: #06202a;
+        --warn: #ffc35a; --warn-soft: rgba(242, 165, 31, 0.15); --bad: #ff8077; --bad-soft: rgba(224, 71, 63, 0.14); --ok: #6fdc93;
+        --code-bg: rgba(255, 255, 255, 0.07);
+        --shadow: 0 18px 42px -16px rgba(2, 8, 22, 0.75), 0 2px 8px rgba(2, 8, 22, 0.35);
+        --chalk: #e6e1d7; --chalk-ink: #4f483f; --blueprint: #7aa8ec; --h-white: #fffaf0;
+        --star: rgba(255, 255, 255, 0.55);
+      }
+    }
+    :root[data-theme="dark"] {
+      --sky-top: #070d1f; --sky-mid: #111b36; --sky-bottom: #1d2a4a;
+      --glass: rgba(13, 21, 40, 0.78); --glass-2: rgba(255, 255, 255, 0.06); --glass-solid: #10192e;
+      --edge-line: rgba(200, 168, 108, 0.26);
+      --line: rgba(214, 200, 170, 0.12); --line-strong: rgba(214, 192, 146, 0.26);
+      --ink: #eef2f6; --ink-2: #bcc7d3; --ink-3: #8d9aa9;
+      --accent: #7fe3f2; --accent-soft: rgba(127, 227, 242, 0.13); --accent-ink: #06202a;
+      --warn: #ffc35a; --warn-soft: rgba(242, 165, 31, 0.15); --bad: #ff8077; --bad-soft: rgba(224, 71, 63, 0.14); --ok: #6fdc93;
+      --code-bg: rgba(255, 255, 255, 0.07);
+      --shadow: 0 18px 42px -16px rgba(2, 8, 22, 0.75), 0 2px 8px rgba(2, 8, 22, 0.35);
+      --chalk: #e6e1d7; --chalk-ink: #4f483f; --blueprint: #7aa8ec; --h-white: #fffaf0;
+      --star: rgba(255, 255, 255, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(1px 1px at 12% 8%, var(--star), transparent 60%), radial-gradient(1px 1px at 72% 4%, var(--star), transparent 60%),
+                  radial-gradient(1.5px 1.5px at 40% 14%, var(--star), transparent 60%), radial-gradient(1px 1px at 88% 18%, var(--star), transparent 60%),
+                  linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 420px, var(--sky-bottom) 1400px, var(--sky-bottom) 100%);
+      background-attachment: fixed;
+      color: var(--ink); font: 15px/1.75 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    code, kbd, pre { font-family: var(--mono); }
+    code { padding: 1px 6px; border-radius: 6px; background: var(--code-bg); font-size: 0.86em; overflow-wrap: anywhere; }
+    kbd {
+      display: inline-block; min-width: 22px; padding: 0 6px; margin: 0 1px;
+      border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px;
+      background: var(--glass-solid); color: var(--ink); font-size: 12.5px; line-height: 1.6; text-align: center;
+    }
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+      border: 1px solid var(--edge-line); border-radius: 20px; box-shadow: var(--shadow);
+    }
+    .ico { width: 1em; height: 1em; flex: none; vertical-align: -0.14em; }
+
+    /* 顶栏 */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+      background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--edge-line);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; white-space: nowrap; }
+    .brand-name, .hero h1, h2 { font-family: var(--serif); letter-spacing: 0.02em; }
+    .brand-sub { padding-left: 9px; border-left: 1px solid var(--line-strong); color: var(--ink-2); font-weight: 700; }
+    .brand-mark { width: 24px; height: 24px; border-radius: 7px; background: #2b4a73 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 19h22l-4.5 5.5h-3L17 28l-2.5-3.5h-5z' fill='%23d9d3c3'/%3E%3Cpath d='M5 19h22l-1.2 1.5H6.2z' fill='%237fae6a'/%3E%3Cpath d='M12 19v-7h8v7z' fill='%23efeadc'/%3E%3Cpath d='M10.5 12.5L16 7l5.5 5.5z' fill='%232f8f83'/%3E%3Cpath d='M16 2.2l1.7 2.3L16 6.8l-1.7-2.3z' fill='%237fe3f2'/%3E%3Crect x='15' y='14.5' width='2' height='4.5' rx='1' fill='%232b4a73'/%3E%3C/svg%3E") center / 100% no-repeat; }
+    .topbar .sp { flex: 1; }
+    .tbtn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+      border: 1px solid var(--line-strong); border-radius: 10px; background: var(--glass-2);
+      color: var(--ink); font: 600 13px var(--font); text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .tbtn:hover { border-color: var(--accent); }
+
+    /* 版面：左边目录，右边正文 */
+    .layout { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 28px; max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+    .toc { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; padding: 14px 10px; }
+    .toc b { display: block; padding: 0 10px 6px; font-size: 12px; color: var(--ink-3); letter-spacing: 0.1em; }
+    .toc a { display: block; padding: 5px 10px; border-radius: 9px; color: var(--ink-2); font-size: 13.5px; text-decoration: none; }
+    .toc a:hover { background: var(--glass-2); color: var(--ink); }
+    .toc a.on { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    main { min-width: 0; }
+
+    .hero { padding: 30px 32px 28px; margin-bottom: 22px; }
+    .hero h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.25; letter-spacing: -0.01em; }
+    .hero p { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 46em; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+    .pill .ico { color: var(--accent); }
+    .quick { counter-reset: q; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; }
+    .quick li { counter-increment: q; position: relative; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 12px 14px 12px 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); font-size: 13.5px; color: var(--ink-2); }
+    .quick li::before { content: counter(q); position: absolute; left: 13px; top: 12px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px; }
+    .quick b { color: var(--ink); font-size: 14.5px; }
+
+    section.card { padding: 26px 30px 24px; margin-bottom: 22px; }
+    h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 22px; line-height: 1.35; }
+    h2 .num { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-size: 15px; }
+    .lead { margin: 0 0 14px; color: var(--ink-2); }
+    h3 { margin: 22px 0 8px; font-size: 16.5px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin: 3px 0; }
+    .muted { color: var(--ink-3); }
+
+    .table-wrap { margin: 8px 0 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--glass-2); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.6; }
+    th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { font-size: 12.5px; color: var(--ink-3); font-weight: 700; white-space: nowrap; background: var(--glass-2); }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { white-space: nowrap; font-weight: 600; }
+
+    .cmd { position: relative; margin: 8px 0 12px; padding: 11px 92px 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--code-bg); }
+    .cmd pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.6; }
+    .copy { position: absolute; top: 8px; right: 8px; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--glass-solid); color: var(--ink); font: 600 12px var(--font); cursor: pointer; }
+    .copy:hover { border-color: var(--accent); }
+
+    .note { display: flex; gap: 10px; margin: 12px 0; padding: 11px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; }
+    .note.warn { background: var(--warn-soft); }
+    .note.bad { background: var(--bad-soft); }
+    .note .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--accent); }
+    .note.warn .ico { color: var(--warn); }
+    .note.bad .ico { color: var(--bad); }
+    .note p { margin: 0; }
+
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+    .tile { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); }
+    .tile b { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .tile p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; flex: none; }
+
+    /* 和小镇里一样的小方块、光柱和证据色 */
+    .st8 { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px dotted var(--line-strong); position: relative; vertical-align: -3px; flex: none; }
+    .st8[data-s="planned"] { border: 1.5px dashed var(--blueprint); background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(91, 143, 217, 0.2) 3px 4px); }
+    .st8[data-s="external"] { border: 1px solid rgba(0, 0, 0, 0.18); background: var(--chalk); }
+    .st8[data-s="external"]::after { content: ""; position: absolute; right: 2px; top: 2px; width: 4px; height: 4px; border-radius: 50%; background: var(--chalk-ink); }
+    .st8[data-s="active"] { border: 1px solid transparent; background: #2aa198; box-shadow: 0 0 8px #2aa198; }
+    .st8[data-s="blocked"] { border: 1px solid #b97a0d; background: var(--h-amber); }
+    .st8[data-s="blocked"]::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: #3a2603; }
+    .st8[data-s="paused"] { border: 1px solid #66778d; background: linear-gradient(90deg, #8496ad 0 30%, #e7ecf3 30% 42%, #8496ad 42% 58%, #e7ecf3 58% 70%, #8496ad 70%); }
+    .st8[data-s="done"] { border: 1px solid transparent; background: #2aa198; opacity: 0.78; }
+    .st8[data-s="verified"] { border: 2.5px solid var(--gold); background: #2aa198; }
+    .st8[data-s="failed"] { border: 1px solid #a3261f; background: var(--h-red); }
+    .st8[data-s="failed"]::after { content: ""; position: absolute; inset: 25%; background: linear-gradient(45deg, transparent 42%, #fff 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #fff 42% 58%, transparent 58%); }
+    .st8[data-s="closed"] { border: 1px solid #6f6b65; background: linear-gradient(180deg, #a3a09a 0 55%, #7c7973 55%); border-radius: 7px 7px 2px 2px; }
+    .beam { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; flex: none; vertical-align: -6px; }
+    .beam .ico { width: 13px; height: 13px; }
+    .ev { display: inline-block; padding: 0 8px; border-radius: 7px; border: 2px solid var(--line-strong); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .ev.gold { border-color: var(--gold); } .ev.silver { border-color: var(--silver); }
+    .ev.chalk { border-color: rgba(0, 0, 0, 0.15); background: var(--chalk); color: var(--chalk-ink); } .ev.dashed { border-style: dashed; color: var(--ink-3); }
+    .proj { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+    .kbd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+    .kbd-grid div { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-2); font-size: 14px; }
+    .kbd-grid kbd { flex: none; }
+
+    details.faq { margin: 8px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--glass-2); }
+    details.faq summary { display: flex; align-items: center; gap: 8px; padding: 11px 14px; cursor: pointer; font-weight: 700; list-style: none; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform 0.2s; }
+    details.faq[open] summary::after { transform: rotate(-135deg); }
+    details.faq > div { padding: 0 16px 12px; font-size: 14px; color: var(--ink-2); }
+
+    footer.end { text-align: center; color: var(--ink-3); font-size: 13px; padding: 10px 0 0; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: minmax(0, 1fr); padding: 14px 16px 60px; gap: 14px; }
+      .toc { position: static; max-height: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px; border-radius: 14px; scrollbar-width: none; }
+      .toc::-webkit-scrollbar { display: none; }
+      .toc b { display: none; }
+      .toc a { flex: none; white-space: nowrap; padding: 4px 10px; font-size: 13px; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 25px; }
+      section.card { padding: 20px 16px 16px; border-radius: 16px; }
+      h2 { font-size: 19px; }
+      .cmd { padding-right: 14px; padding-bottom: 44px; }
+      .copy { top: auto; bottom: 8px; }
+      .brand-name { display: none; }
+      .brand-sub { padding-left: 0; border-left: 0; }
+      body { background-attachment: scroll; }
+      td code { white-space: nowrap; overflow-wrap: normal; }
+      .tbtn span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { .topbar, .toc, .copy { display: none !important; } .layout { display: block; } .glass { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6.2L6.5 19.5V16H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.9" r="0.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19.2 14.8A7.6 7.6 0 0 1 9.2 4.8a7.6 7.6 0 1 0 10 10z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 5.5l10 6.5-10 6.5z"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4h10M7 20h10M8 4c0 5 8 5 8 8s-8 3-8 8M16 4c0 5-8 5-8 8s8 3 8 8"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 12V6.5a1.5 1.5 0 0 1 3 0V11M11.5 10.5V5a1.5 1.5 0 0 1 3 0v6M14.5 11V6.5a1.5 1.5 0 0 1 3 0v7c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4.6 13a1.5 1.5 0 0 1 2.6-1.5L8.5 13.5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 3.5v4M15 3.5v4"/><path d="M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16v4.5"/></symbol>
+    <symbol id="i-dust" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="15" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="17" cy="14.5" r="1.6"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="15" cy="9.5" r="1.3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6.5v11M15 6.5v11"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 8l8 8M16 8l-8 8"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Auto-Agent 天空之城</span><span class="brand-sub">使用说明</span></span>
+    <span class="sp"></span>
+    <button class="tbtn" id="theme" type="button" title="切换深浅色"><svg class="ico"><use href="#i-moon"/></svg><span>深浅色</span></button>
+    <a class="tbtn" href="../"><svg class="ico"><use href="#i-back"/></svg>回到天空之城</a>
+  </header>
+
+  <div class="layout">
+    <nav class="toc glass" aria-label="目录">
+      <b>目录</b>
+      <a href="#tracks">两条轨道和灵动岛</a>
+      <a href="#control">指挥室</a>
+      <a href="#start">启动和停止</a>
+      <a href="#oldtown">老城：中台</a>
+      <a href="#districts">四个项目街区</a>
+      <a href="#plants">电厂、大道、决策墙</a>
+      <a href="#hud">屏幕上的面板</a>
+      <a href="#weather">天气和时间</a>
+      <a href="#demo">演示模式</a>
+      <a href="#chat">对话亭</a>
+      <a href="#todo">待办</a>
+      <a href="#hub">决策卡片和补丁</a>
+      <a href="#keys">快捷键和网址参数</a>
+      <a href="#faq">常见问题</a>
+      <a href="#privacy">安全和隐私</a>
+    </nav>
+
+    <main>
+      <div class="hero glass">
+        <h1>天空之城使用说明</h1>
+        <p>小镇把驾驶引擎、自动化中台、几个项目、几台服务器和截止日期画成一座会动的低多边形小镇：按真实时间昼夜交替，按真实天气下雨下雪。它是背景，上面的面板都是悬浮的岛：顶部一颗大的灵动岛，底部是 dock，其余的都收成小胶囊，一点就开。</p>
+        <div class="pills">
+          <span class="pill"><svg class="ico"><use href="#i-eye"/></svg>要你点的都在页面上：配对过的浏览器里只有你点得了</span>
+          <span class="pill"><svg class="ico"><use href="#i-lock"/></svg>只在这台电脑上能打开</span>
+          <span class="pill"><svg class="ico"><use href="#i-chat"/></svg>对话亭按项目分房间</span>
+        </div>
+        <ol class="quick" aria-label="一分钟上手">
+          <li><b>启动</b><span>双击桌面上的 <b>AI小镇</b> 图标；或者在终端里运行 <code>python3 town/server.py</code>，打开它打印的地址。</span></li>
+          <li><b>看灵动岛</b><span>顶部中间那颗大岛：水晶灯是引擎灯，上面一行是全自动和半自动各几条进行中、几件事等你，下面一行轮播正在发生的事。变成琥珀色并慢慢呼吸，就是有红线问题在等你。</span></li>
+          <li><b>看两条轨道</b><span>鼠标移到灵动岛上，展开成全自动、半自动两栏的大盘（点一下固定）。每个项目一行：九工位传送带、一句话现状、这一轮跑了多久或者下一次什么时候叫醒。点一行展开。</span></li>
+          <li><b>处理等你的事</b><span>有红线问题时灵动岛自己展开，问题和选项就在岛上，选了再点“提交回答”（要配对）。别的点岛上的“待你”直接到那一件：要批的去审批台，授权书看完签字。</span></li>
+          <li><b>其余的一点就到</b><span>时间、项目、流水线、中台、截止、小地图、日志都收成小胶囊，点一下展开；底部 dock 上是指挥室、待办、对话亭。按 <kbd>0</kbd> 看全景。</span></li>
+          <li><b>看细节</b><span>点任何建筑、工位、旗或截止芯片，右边出详情和来源。</span></li>
+        </ol>
+      </div>
+
+      <section class="card glass" id="tracks">
+        <h2><span class="num">★</span>两条轨道：全自动和半自动</h2>
+        <p class="lead">驾驶引擎给每个签过授权书的项目开一条车道：有事就叫醒这个项目的主管 Agent 干一轮，干完排下一次叫醒。你签一次授权书，授权书范围里的事它自己定，出了范围（红线）才来问你。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>关卡</th><th>全自动</th><th>半自动</th></tr></thead>
+          <tbody>
+            <tr><td>定题（研究简报）</td><td>签授权书时一并确认</td><td><b>你确认</b></td></tr>
+            <tr><td>Lean 陈述</td><td>代批：两份独立审查都通过，再加确定性检查</td><td><b>你批准</b></td></tr>
+            <tr><td>实验协议</td><td>代批：独立审查通过，再加确定性检查</td><td>代批</td></tr>
+            <tr><td>起作业、续租、补跑、目录清理</td><td>自动，不出授权书写明的机器和卡</td><td>自动</td></tr>
+            <tr><td>对外提交（投稿、比赛正式提交、开源、发帖）</td><td><b>你决定</b></td><td><b>你决定</b></td></tr>
+          </tbody>
+        </table></div>
+        <p><b>红线</b>（两条轨道都先问你）：对外提交；超出授权书的机器、卡、花费线、期限；放弃、换方向或改核心洞察；止损条件触发；在服务器上删除或覆盖不是本项目建的东西。代批不是你的批准，记录里写的是“代批”，任何地方都不写成你批的。</p>
+        <h3>灵动岛</h3>
+        <p>顶部中间那颗大岛，一直在，开着指挥室和对话亭也看得到。上面有：</p>
+        <ul>
+          <li><b>水晶灯（引擎灯）</b>：绿色呼吸是运转中；琥珀色是额度用完挂起（写着挂起到几点）；蓝色是你全部暂停了；红色是心跳停了；空心的是引擎没装；虚线框写“先做迁移”，是 v2 迁移还没做。</li>
+          <li><b>全自动 a/b 进行中、半自动 a/b 进行中</b>：这条轨道上 b 个项目，a 个引擎推着在走（这一轮在跑、排着下一轮、代批审查中、额度挂起到点自己续）；数字变绿是这一刻有模型在干活。</li>
+          <li><b>正在发生的事</b>：下面一行一句一句轮着来——哪个项目在哪一站、这一轮跑了多久、还有多久叫醒、最近的截止、几件事等你。都是看板和登记里有的；引擎没装、没在跑就照实写。哪个项目刚结束一轮，会插一句这一轮的摘要。</li>
+          <li><b>待你 K</b>：引擎里没答的红线问题，加上待办里要你批的。点一下直接到最要紧的那一件。</li>
+        </ul>
+        <p>鼠标移到岛上（或者用键盘 Tab 到它）展开成<b>轨道大盘</b>：两条轨道左右两栏，带子拉长、每一站写着名字；移开过一会儿自己收回。点一下岛（或者在大盘里点一下）就固定住，再点一下岛、按 <kbd>Esc</kbd> 或者点一下背景收回去。触屏上没有悬停，点一下就是固定。</p>
+        <p>有红线问题等你时，岛的边框变琥珀色并慢慢呼吸，岛自己往下展开，把问题、主管的理由和选项摆出来：选一个，再点“提交回答”。提交要配对过的浏览器，没配对就在岛上就地配对；要补充说明、或者问题没有选项要你自己写，点“补充说明”去大盘里那一行。暂时不想答点“先收起”，问题还在等你。待办、对话亭、指挥室开着时岛不展开，只在那一行里提醒。</p>
+        <h3>轨道岛</h3>
+        <p>平时是左边的一颗胶囊，点开停在左边；灵动岛展开时它飞到中间当大盘（窄屏上只从灵动岛点开）。分三栏：全自动、半自动，和折起来的“没接引擎”（登记里有、但没有授权书的项目）。每个项目一行：</p>
+        <ul>
+          <li>项目色点和名字、轨道徽章、状态灯（在跑、排着、等你、代批审查中、挂起、已暂停、没签、连续没跑成、做完了）。</li>
+          <li><b>九工位迷你传送带</b>：现在这一站亮着，前面的画成走过。带子上有货在走，说明这一轮真的正在跑；别的状态一律不动。每一站到底做没做完，进指挥室看。</li>
+          <li>一句话现状、它在等什么、这一轮已经跑了多久（或者下一次叫醒的倒计时）、今天几轮和花费。</li>
+        </ul>
+        <p>点一行展开：</p>
+        <ul>
+          <li><b>等你回答的红线问题</b>：问题、主管的理由、选项（主管推荐的标“推荐”，定的是你），可以补一句说明，点“提交回答”。写进引擎的收件箱，下一拍叫醒主管，由它记进项目文档并照做。</li>
+          <li><b>关卡</b>：代批的写着审查到第几轮；等你批的有“去审批台”，在待办里看内容、点批准。</li>
+          <li><b>留话</b>给主管；<b>现在叫醒</b>不等定时；<b>暂停这条线</b>只是不再起新的一轮，在跑的那一轮会跑完，服务器上的作业不归它管（急停作业在指挥室）。岛顶上还有<b>全部暂停</b>。</li>
+          <li><b>AI 自定的决定</b>（最近 10 条）：红线以外的事主管自己定，每条写着为什么、怎么撤。不同意就点“否决”，写一句为什么，主管下一轮照着改。</li>
+          <li><b>授权书</b>：签过的写着签字时间，可以“查看”；没签的点“看授权书并签字”。</li>
+        </ul>
+        <h3>授权书和签字</h3>
+        <p>授权书定下这个项目走哪条轨道、能用哪些机器和卡、每天几轮、花费提醒线、止损条件。Agent 只能起草，只有你能签。点开看到的摘要和终端里签字前看到的是同一份，下面是这一版文件的 sha256；输入项目编号确认，再点“签字”。签完再改这份文件，签字就失效，引擎会停下这个项目并通知你。</p>
+        <div class="note warn"><svg class="ico"><use href="#i-warn"/></svg><p>灵动岛和轨道岛写着“先做迁移”时，签字按钮是灰的：先双击 <code>autopilot/migrate.command</code> 做完迁移，再回来签。引擎没装时轨道岛会写怎么装：在终端运行 <code>python3 autopilot/engine.py install</code>。</p></div>
+        <h3>今日摘要</h3>
+        <p>轨道岛顶上的“今日摘要”：引擎每天写一份（做了什么、AI 自定了什么、哪里等你、哪些命令被权限挡住），右边是最近 30 轮的时间线：谁、为什么被叫醒、结果、花费。可以翻前一天。</p>
+        <h3>谁点得了</h3>
+        <p>回答、否决、留话、叫醒、暂停、签字都要<b>配对过的浏览器</b>（系统弹窗里的 6 位数，Claude 拿不到），没配对时就地弹出配对卡，配好接着做刚才那件事。这些也都能在终端里做：<code>python3 autopilot/engine.py answer|veto|say|wake</code>、<code>python3 autopilot/charter.py sign &lt;项目&gt;</code>。</p>
+      </section>
+
+      <section class="card glass" id="control">
+        <h2><span class="num">★</span>指挥室：做到哪一步、有没有断、谁在做</h2>
+        <p>底部 dock 上的<b>指挥室</b>（灯是所有项目里最急的颜色），或者轨道岛里的“进指挥室”、项目面板每一行的<b>进度</b>。它是居中的一座大浮岛，上面让开灵动岛，下面让开 dock。不用配对就能看；开终端和急停要配对。</p>
+        <h3>一个项目一条流水线</h3>
+        <p>最上面一句话：<b>有没有断、谁在做、下一步谁接</b>。下面九个工位连成传送带，第一个没过的就是现在这一站，点一个工位看它的依据。状态都从真东西算：简报的状态行、批准记录、中台的任务和卡片、服务器上 worker 的状态、审计报告。在流程外做的就写“流程外”，不算做完。看不到服务器、进程活着但进度很久没动时写“不确定”，不写“在做”。没接全自动的项目写明是文档里的，不是实时的。</p>
+        <h3>每个 Agent 一个窗口</h3>
+        <p>每个项目有项目主管和十二个 Agent（立项、文献、认知科学、找反例、Lean 陈述、Lean 证明、实验设计、跑实验、结果核对、关键图、写论文、模拟审稿），每个一段长期的对话，是真的 Claude CLI，<b>开着不花额度，说话才花</b>。总览页右边是总管，看所有项目。</p>
+        <ul>
+          <li><b>中台跑的任务</b>用 <code>claude -p</code> 无人值守，不接受输入：跑的时候在窗口里边跑边看，跑完窗口就接着同一段对话。</li>
+          <li><b>开始这一步</b>：把第一句打进输入框，回车你按。</li>
+          <li>窗口用的模型和推理强度跟小镇的默认走（现在是 Gemini 4 Carbon (High)、high，不开 ultracode）；开着不花，说话才花。</li>
+          <li>四个人工节点这里批不了，窗口里的 Claude 也跑不了批准脚本、改不了冻结文件、读不到密钥。批准还在待办的审批台。结果核对和模拟审稿的窗口只读。</li>
+          <li>面板关了、切项目了，终端照跑；再点就接上。退出小镇终端会停，对话还在，再开就接着。</li>
+        </ul>
+        <h3>作为审核人看什么</h3>
+        <ul>
+          <li><b>方向</b>：这个项目现在要证明什么，机器查得出来的那些（协议没被改过、用的卡对不对、审计每一条），你定的放弃条件和成功标准，每个实验的问题、实验前的预期、什么算反对，审计之后旁边就是结果。页面不替你判预期对不对。</li>
+          <li><b>现状、决定、做了什么、文档</b>：NOW、你定过的每一条和原话、中台做过的任务和 Claude 的记录、项目日志；简报、协议、审计报告就在右边读，不用开文件。</li>
+          <li><b>急停这条线</b>：在服务器上放 STOP，worker 跑完手上这个运行就退出，不杀进程。接着跑要新卡片。</li>
+        </ul>
+        <h3>小镇关着的时候</h3>
+        <p>页面上的进度每分钟看一次服务器，小镇开着才看。打上待办里的“中台盯进度”，中台每 5 分钟看一次（只读 ssh，不调用模型，不花额度），小镇关着、中台跑别的任务时都照跑；断了、失败了、可能卡住了、跑完了，推飞书和系统通知，跑完马上拉账本、审计。</p>
+      </section>
+
+      <!-- 1 -->
+      <section class="card glass" id="start">
+        <h2><span class="num">1</span>启动和停止</h2>
+        <p class="lead">小镇是一个只在本机运行的小网页服务器，用 Python 3 自带的库，不用装任何东西。</p>
+        <h3>启动</h3>
+        <p><b>双击桌面上的 AI小镇 图标</b>就行。它会先刷新一次项目数据（跑一遍只读的采集器），在后台启动服务器，等页面能打开了，再用默认浏览器打开小镇。图标会留在程序坞里，表示服务器在跑；点程序坞里的图标，会再打开一次页面。服务器的输出写在 <code>town/state/server.log</code>。</p>
+        <p>如果 macOS 弹窗问“AI小镇”能不能查找本地网络上的设备，点“允许”：那是服务器在按配置用 ssh 只读查询你的远程 GPU 服务器；若未开启远程轮询则不会触发。</p>
+        <p>挪了 Auto-Agent 目录、换了 python3 或模型 CLI 的安装位置之后，重新打包一次图标（会替换桌面上旧的那个）：</p>
+        <div class="cmd"><pre>bash town/launcher/build_app.sh</pre><button class="copy" type="button">复制</button></div>
+        <p>也可以在 Auto-Agent 项目根目录用终端启动：</p>
+        <div class="cmd"><pre>python3 town/server.py</pre><button class="copy" type="button">复制</button></div>
+        <p>终端会打印小镇地址（形如 <code>http://127.0.0.1:8765/</code>）与对话亭状态。用浏览器打开那个地址即可。</p>
+        <p>端口读 <code>town/config.json</code> 里的 <code>port</code>（模板默认 <b>8765</b>）。只是临时换一次端口：</p>
+        <div class="cmd"><pre>python3 town/server.py --port 18765</pre><button class="copy" type="button">复制</button></div>
+        <p>想让它在后台一直跑、关掉终端也不停：</p>
+        <div class="cmd"><pre>nohup python3 town/server.py &gt; /tmp/town.log 2&gt;&amp;1 &amp;</pre><button class="copy" type="button">复制</button></div>
+        <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>对话亭只能在服务器打开的页面里用：服务器每次启动都会生成一个新的令牌，写进它发给你的页面。直接双击打开静态文件的话，小镇能看，但不能对话。</p></div>
+        <h3>停止</h3>
+        <p>从图标启动的：在程序坞里右键 AI小镇，选“退出”（或者切到它按 <kbd>⌘</kbd>+<kbd>Q</kbd>）。服务器意外停了的话，图标会弹窗问你要不要重新启动。</p>
+        <p>从终端启动的：在运行它的终端里按 <kbd>Ctrl</kbd>+<kbd>C</kbd>。在后台跑的，先查到进程号再停（换过端口的，把 8765 换成你的端口）：</p>
+        <div class="cmd"><pre>lsof -nP -iTCP:8765 -sTCP:LISTEN
+kill &lt;进程号&gt;</pre><button class="copy" type="button">复制</button></div>
+        <p>服务器退出时，还在回答的对话会被一起停掉（连同它们起的子进程）。服务器停了以后，页面上方会出现“和小镇服务器断开”，重新启动后页面会自动接上；对话亭要刷新一次页面，拿到新令牌。</p>
+        <h3>远程 GPU 服务器的只读轮询</h3>
+        <p>如果在 <code>town/config.json</code> 里启用了 <code>remote.enabled</code>，服务器每 60 秒用 ssh 只读地查一次远程 GPU 和实验账本，只用查询命令，从不在服务器上写东西。临时关闭轮询：</p>
+        <div class="cmd"><pre>TOWN_REMOTE=0 python3 town/server.py</pre><button class="copy" type="button">复制</button></div>
+        <p>想一直关掉，就在 <code>town/config.json</code> 里把 <code>remote.enabled</code> 改成 <code>false</code>。</p>
+      </section>
+
+      <!-- 2 -->
+      <section class="card glass" id="oldtown">
+        <h2><span class="num">2</span>老城：中台</h2>
+        <p class="lead">小镇中间那块就是自动化中台。每座建筑对应中台的一部分，点一下右边会出详情。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>建筑</th><th>代表什么</th><th>怎么看</th></tr></thead>
+          <tbody>
+            <tr><td>钟楼</td><td>中台的定时任务</td><td>每条定时任务一圈刻度，到点发一个事件包上传送带；面板里有倒计时（按本机时间）</td></tr>
+            <tr><td>Lean 登记处、协议登记处</td><td>盯着批准记录</td><td>你批准了 Lean 陈述或实验协议，屋顶雷达就脉冲一次</td></tr>
+            <tr><td>分拣中心</td><td>中台本身</td><td>活着时亮灯、转动，每 30 秒一次心跳光环；停了就熄灯、冒“停电”图标</td></tr>
+            <tr><td>审批闸口</td><td>等你批准的任务</td><td>箱子在闸前排队，红灯；你同意后变绿放行</td></tr>
+            <tr><td>规则工厂（东边一排）</td><td>一条规则一座</td><td>检验站、天文台、Lean 锻炉、实验室、技能工坊、通用工厂；冒烟是在跑，进度环是已用时间占上限的比例，红烟是失败</td></tr>
+            <tr><td>报告仓库、跳过滑道</td><td>结束的任务</td><td>完成、失败和结果不确定的箱子入库；跳过和被拒绝的从滑道滑走</td></tr>
+            <tr><td>邮局、飞书电台</td><td>通知</td><td>有新通知时邮车出发、电台发信号</td></tr>
+            <tr><td>电表</td><td>花费</td><td>指针是最近 24 小时的花费，满格是提醒线</td></tr>
+            <tr><td>规划局</td><td>研究简报</td><td>每份简报一盏灯：已批准亮绿，草稿亮黄</td></tr>
+            <tr><td>账本金库</td><td>实验账本</td><td>正式运行数 / 协议预期数</td></tr>
+            <tr><td>你的办公室（决策墙）</td><td>等你拍板的事</td><td>中台的卡片插在邮箱上；四个项目的待拍板事项是墙上的旗（见第 4 节）</td></tr>
+            <tr><td>GPU 岛</td><td>远程 GPU 服务器</td><td>光环亮度是 GPU 利用率，显存按进程归属分色；连不上时桥上的灯熄灭</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>传送带上的大箱子是真实的事件和任务</b>，颜色按状态：排队蓝、等批准琥珀、运行中白光、完成绿、失败红、跳过灰、结果不确定紫。结果不确定是中台重启时还在跑的任务：中台不会自动重跑它，箱子一明一暗，等你看过报告和日志再定。失败或结果不确定的任务，你用 <code>hub.py resolve</code> 补记过的，显示土黄色的“已收尾”。<b>小光点只表示“在运转”</b>（心跳、远程轮询），不是任务。</p>
+      </section>
+
+      <!-- 3 -->
+      <section class="card glass" id="districts">
+        <h2><span class="num">3</span>多项目街区（可选）</h2>
+        <p class="lead">配置 <code>portfolio/registry.json</code> 后，老城四周会浮现最多四块项目地台（西北 / 东北 / 西南 / 东南），每个项目按顺序或 <code>plate</code> 字段入驻一块。</p>
+        <div class="grid2">
+          <div class="tile"><b><span class="dot" style="background:#2aa198"></span>西北地台（nw）</b><p>阶梯式资料仓、积木塔倒计时与论文印刷机。</p></div>
+          <div class="tile"><b><span class="dot" style="background:#8e6bd9"></span>东北地台（ne）</b><p>经纬观测塔与多格档案馆，直观展示实验线状态。</p></div>
+          <div class="tile"><b><span class="dot" style="background:#f08a3c"></span>西南地台（sw）</b><p>环岛控制塔与信号钟楼，适合多阶段任务流水线。</p></div>
+          <div class="tile"><b><span class="dot" style="background:#d9468f"></span>东南地台（se）</b><p>竞赛竞技场与提交亭地标，可挂载比赛或工程看板。</p></div>
+        </div>
+        <p>项目色只用在电线、旗和招牌上；状态只用灯和方块的颜色表示，两套颜色不混用。</p>
+
+        <h3>光柱：一眼看出哪个项目最急</h3>
+        <p>每个街区一根光柱，只显示最急的一种状态。左侧“项目”面板里每行开头的圆点和光柱是同一个颜色，里面还画了形状，不只靠颜色区分。从急到缓：</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>光柱</th><th>意思</th></tr></thead>
+          <tbody>
+            <tr><td><span class="beam" style="background:var(--h-red)"><svg class="ico"><use href="#i-cross"/></svg></span> 红</td><td>关卡或任务失败、卡住了</td></tr>
+            <tr><td><span class="beam" style="background:var(--h-amber);color:#2b1d04"><svg class="ico"><use href="#i-hand"/></svg></span> 琥珀闪</td><td>等你拍板</td></tr>
+            <tr><td><span class="beam" style="background:#3b3f48;color:#cfd3da"><svg class="ico"><use href="#i-plug"/></svg></span> 熄灭带插头</td><td>等卡</td></tr>
+            <tr><td><span class="beam" style="background:var(--h-dust);color:#2a2116"><svg class="ico"><use href="#i-dust"/></svg></span> 落灰</td><td>停摆：48 小时以上没有动静</td></tr>
+            <tr><td><span class="beam" style="background:var(--h-blue)"><svg class="ico"><use href="#i-pause"/></svg></span> 蓝</td><td>你暂停的（不算失败）</td></tr>
+            <tr><td><span class="beam" style="background:var(--h-white);color:#4b4438;box-shadow:inset 0 0 0 1px var(--line-strong)"><svg class="ico"><use href="#i-hourglass"/></svg></span> 白色呼吸</td><td>等结果</td></tr>
+            <tr><td><span class="beam" style="background:var(--h-green);color:#0d2a17"><svg class="ico"><use href="#i-play"/></svg></span> 绿</td><td>在跑</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>九列工位：所有主线共用一套</h3>
+        <p>每条主线是地台上的一排工位，同一列永远是同一个阶段。研究线、比赛线、理论线只换图标、不换列，所以四个街区的同一列是对齐的。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>列</th><th>研究线</th><th>比赛线</th><th>理论线</th><th>人工节点（闸）</th></tr></thead>
+          <tbody>
+            <tr><td>1 定题</td><td>简报</td><td>赛规与日历</td><td>简报</td><td>闸 1：确认研究简报</td></tr>
+            <tr><td>2 情报</td><td>文献 / 认知科学</td><td>回放与对手情报</td><td>文献</td><td>—</td></tr>
+            <tr><td>3 理论</td><td>反例、Lean</td><td>理论</td><td>反例</td><td>—</td></tr>
+            <tr><td>4 立约</td><td>预注册</td><td>评测口径和选型规则（公证）</td><td>Lean 陈述</td><td>闸 2：批准陈述；闸 3：批准协议</td></tr>
+            <tr><td>5 生产</td><td>实验</td><td>训练与克星</td><td>证明</td><td>—</td></tr>
+            <tr><td>6 验收</td><td>审计</td><td>对战场评测</td><td>lean_gate</td><td>—</td></tr>
+            <tr><td>7 成图</td><td>关键图</td><td>选型表</td><td>—</td><td>—</td></tr>
+            <tr><td>8 成品</td><td>论文</td><td>提交包</td><td>理论节</td><td>—</td></tr>
+            <tr><td>9 交付</td><td>投稿</td><td>上传与线上排名</td><td>随论文交付</td><td>闸 4：决定投稿；比赛每次上传由你本人做</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>十种工位状态</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>样子</th><th>状态</th><th>什么时候</th></tr></thead>
+          <tbody>
+            <tr><td><span class="st8" data-s="none"></span></td><td>不需要</td><td>这条线不需要这个工位（空铺地）</td></tr>
+            <tr><td><span class="st8" data-s="planned"></span></td><td>计划中</td><td>计划了，还没开工（蓝图线框）</td></tr>
+            <tr><td><span class="st8" data-s="external"></span></td><td>外部</td><td>在 Auto-Agent 流程外做的，比如各项目自己证的 Lean（粉笔白，挂“外部”小牌）</td></tr>
+            <tr><td><span class="st8" data-s="active"></span></td><td>在跑</td><td>有真实活动（全彩加动画）</td></tr>
+            <tr><td><span class="st8" data-s="blocked"></span></td><td>卡住</td><td>琥珀灯加图标：插头 = 等卡，举手 = 等你，沙漏 = 等结果，扳手 = 工程卡住</td></tr>
+            <tr><td><span class="st8" data-s="paused"></span></td><td>暂停</td><td>你叫停的，不算失败（蓝灰篷布）</td></tr>
+            <tr><td><span class="st8" data-s="done"></span></td><td>完成</td><td>做完了（全彩，静止）</td></tr>
+            <tr><td><span class="st8" data-s="verified"></span></td><td>过关</td><td>过了 lean_gate、audit_runs 或 check_paper（金边）</td></tr>
+            <tr><td><span class="st8" data-s="failed"></span></td><td>失败</td><td>红烟</td></tr>
+            <tr><td><span class="st8" data-s="closed"></span></td><td>已关闭</td><td>关闭的支线：石头废墟加碑，碑上写负结果</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>驾驶员和接管等级 L0–L3</h3>
+        <p>每排工位的起点站一个驾驶员：<b>人形</b>是项目会话在推进（点开显示会话名），<b>机器人</b>是中台规则在推进，<b>钟</b>是外部定时任务，<b>空底座</b>是没人管。一条线同一时刻只有一个驾驶员。旁边挂接管等级牌：</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>等级</th><th>中台能做什么</th><th>不能做什么</th></tr></thead>
+          <tbody>
+            <tr><td>L0 登记</td><td>在小镇里显示</td><td>任何探测</td></tr>
+            <tr><td>L1 看护</td><td>只读本机和服务器；零花费地检查、复算，推送异常和结果到达</td><td>调用模型改东西；在服务器上写文件</td></tr>
+            <tr><td>L2 起草</td><td>模型读镜像，写建议、草稿和报告</td><td>改项目目录；在服务器上写；起 GPU 作业；给会话发消息</td></tr>
+            <tr><td>L3 协议执行</td><td>你批准协议之后，按协议在写明的卡上起作业、收尾、审计</td><td>超出协议；用协议没写的卡；动别人的进程</td></tr>
+          </tbody>
+        </table></div>
+        <p>现在的等级和登记里的目标不一样时标黄。街区入口写着“中台接管 x/y 条”。没有 L4：四个人工节点永远不进自动化。</p>
+
+        <h3>证据四色</h3>
+        <p>证据等级只用材质表达，只看文件和时间戳判定，模型不能手动升级。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>级别</th><th>判定</th><th>论文里怎么用</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ev gold">E-A 审计</span></td><td>audit.md 通过，协议哈希和批准记录一致</td><td>可以支撑正文主结论（金边）</td></tr>
+            <tr><td><span class="ev silver">E-R 判据先行</span></td><td>判据先于结果写定，有凭据，但不在 Auto-Agent 账本里</td><td>正文可用，要注明（银边）</td></tr>
+            <tr><td><span class="ev chalk">E-X 既有</span></td><td>能追到结果文件，但没有先行的判据</td><td>只用于动机、探索和附录（粉笔白，盖“未预注册”章）</td></tr>
+            <tr><td><span class="ev dashed">E-U 未核</span></td><td>只有口述或手抄，追不到结果文件</td><td>不进论文（虚线框）</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn"><svg class="ico"><use href="#i-warn"/></svg><p>“暂判”“单种子”“外部证据”不会画成金边或绿勾；负结果照实画成石碑，放在碑林里。项目自己证的 Lean 定理是粉笔白砖，过了 lean_gate 才变金。</p></div>
+        <p>点开一条主线，详情里列着登记的数，每个数后面挂着它的级别，还有两种小牌：<span class="ev" style="border-color:var(--h-amber)">暂判</span> 是判据还没终判（比如主实验等剩余种子），<span class="ev dashed">未复算</span> 是还没有脚本从结果文件复算过、只是手写或转述的数。级别只照登记显示，小镇不会替它升级。</p>
+        <p>主线自己的状态比项目多几种：<b>闲着</b>（没在推进，也不卡）、<b>休眠</b>（只在某个条件满足时才启动，比如备选路线等主线结论）、<b>空地</b>（计划了还没开工）、<b>做完了</b>、<b>已关闭</b>。阻塞也分得更细：等卡、等你定、等结果、工程卡住、等上游、等转达、等协议、等你去做。预计时间已经过了的，会写“结果到没到待核实”。</p>
+      </section>
+
+      <!-- 4 -->
+      <section class="card glass" id="plants">
+        <h2><span class="num">4</span>电厂和电线、截止大道、决策墙</h2>
+        <h3>电厂和电线</h3>
+        <ul>
+          <li>一台服务器一块地台，一张卡一座反应堆；主远程 GPU 机沿用老城东海上的小岛。光环亮度是利用率。</li>
+          <li>反应堆外圈虚线是<b>名义归属</b>（登记里写的分卡），实心是<b>实际在用</b>的进程归属（实时轮询）；两者不一致时加一圈黄色。别人的进程画成灰线伸进云里，挂“别人的，不动”。</li>
+          <li>电线从电厂连到街区：颜色是项目，粗细是卡数，流光是利用率；虚线表示分了卡没在用；红火花表示争用。</li>
+          <li>灯塔是看门狗，哪个项目没配，那个方向就留一道暗缝。仓库水位是磁盘余量。</li>
+          <li>在 <code>portfolio/hosts.json</code> 和 <code>portfolio/probe.json</code> 中登记并开启只读轮询的机器会显示实时利用率（每 60 秒只读查询，不消耗模型额度）；标为 <code>offline_is_normal</code> 的机器离线时显示“可能休眠”。</li>
+          <li>顶栏的“GPU 在用”点开是所有机器的表：哪台在用几张卡、谁在用、多久前查过。点一行看这台机器的每张卡，镜头也会移过去。</li>
+        </ul>
+        <h3>截止大道</h3>
+        <ul>
+          <li>老城南边一条按日期等比例铺开的大道，从 11-01 到 03-31，每周一根路桩，每月一座牌坊；“今天电车”每晚前进一格。</li>
+          <li>官方日期是实心门楼，估计日期是虚线门楼加“?”。两份档案说法不一的，两个日期都画，中间连虚线写“两说”。</li>
+          <li>任意 14 天里有 3 个以上截止的路段变橙，写“截止拥堵段”。</li>
+          <li>屏幕顶部中间的截止条是同一份数据：芯片按日期排，虚线框加“?”是估计日期，7 天以内的描成琥珀色。投稿、比赛和冻结是两行的大芯片；内部节点、决策门和还没定的建议日期是一行的小芯片，日期在悬停里。一屏放不下时，在截止条上滚动鼠标滚轮或者左右滑动。</li>
+          <li>截止时间按原文的时区换算成本机时间（比如 ARR 写的是 AoE，详情里会同时写“原文按 AoE”）。</li>
+        </ul>
+        <h3>决策墙</h3>
+        <ul>
+          <li>你的办公室南墙正对大道。每件待拍板的事一面旗：颜色是所属项目，旗杆高度是已经等了几天。中台的卡片照旧插在邮箱上。</li>
+          <li>还有优先级台（你定了优先级才有项目站上去）、额度牌（最近一次撞到额度上限的时间，写明是中台还是对话亭撞到的）和本机磁盘表。</li>
+          <li>点决策墙，右边按项目列出全部待拍板的事，最后是“总体管理”的几件（HQ-1 这些），以及几件要你本人去做的事（比如审阅并应用补丁）。</li>
+          <li>小镇不替你做决定：每件事写着“在哪回答”，比如某个项目会话的名字，或者“你本人”；也可以在控制条的“待办”里直接回复（第 9 节）。主线阻塞里写着、但不在清单里的编号（比如 P1-X1），也能点开看。</li>
+        </ul>
+      </section>
+
+      <!-- 5 -->
+      <section class="card glass" id="hud">
+        <h2><span class="num">5</span>屏幕上的面板</h2>
+        <p class="lead">每块面板都是一座离边的悬浮岛。除了顶部的灵动岛和 dock，别的默认都收成一颗小胶囊，胶囊上留着一句活的数据；点一下展开，再点右上角的“—”（或者标题栏）收回去。开合记在这台电脑的浏览器里。</p>
+        <div class="grid2">
+          <div class="tile"><b>顶部中间 · 灵动岛</b><p>水晶灯（引擎灯）、两条轨道各几条进行中、几件事等你，轮播正在发生的事；移上去展开成轨道大盘。一直在。见上面“两条轨道”一节。</p></div>
+          <div class="tile"><b>左边 · 轨道岛</b><p>全自动、半自动、没接引擎；每个项目一行，点开是红线问题、关卡、留话、否决、授权书。默认收着，从灵动岛展开看。</p></div>
+          <div class="tile"><b>左上 · 时间和天气</b><p>胶囊上是时间、温度和天气。展开是小镇所在城市的时间、天气、日出日落；和本机不在同一时区时，还会写本机时间。</p></div>
+          <div class="tile"><b>灵动岛下面 · 北京时间和截止条</b><p>胶囊上是北京时间和最近的一个大截止。展开是整条截止条。本机在太平洋时间，比赛窗口和服务器都按北京时间；时间面板选了自选时刻或加速时，小钟跟着走，旁边挂“自选”。</p></div>
+          <div class="tile"><b>右上 · 中台和资源条</b><p>胶囊上是中台的灯和 24 小时花费。展开是心跳、花费表、远程 GPU 一行和资源条（在用 GPU 数 / 总数、等你定几件、停摆几个项目、本周花费），点一下都能跳过去。</p></div>
+          <div class="tile"><b>左边 · 项目</b><p>最上面是<b>流水线矩阵</b>，每格是这一列最“热”的工位状态。下面每个项目一行：光柱色点、一句话现状、在等什么、最近的截止、旗数，还有“进度”和“对话”按钮。点一行，镜头飞过去，右边出详情。</p></div>
+          <div class="tile"><b>左边 · 流水线</b><p>中台的任务：运行中、等你拍板、定时任务、最近结束。</p></div>
+          <div class="tile"><b>右下 · 小地图</b><p>北在上。点一块地台、电厂或老城就飞过去；橙色准星是镜头现在对着的地方。</p></div>
+          <div class="tile"><b>左下 · 日志</b><p>胶囊上是中台日志最新的一条；展开是 dock 上面的一长条滚动字幕。</p></div>
+          <div class="tile"><b>底部中间 · dock</b><p>前三个是三座浮岛的开关：<b>指挥室</b>（带灯）、<b>待办</b>（带角标）、<b>对话</b>。后面是图层、清单、天气、时间、位置、演示、画质、小牌、使用说明、隐藏面板、全屏；窗口窄的时候只剩图标，悬停看名字。</p></div>
+          <div class="tile"><b>大面板一次只开一块</b><p>指挥室、待办、自动化清单、对话亭、轨道大盘、今日摘要和授权书：开一块，别的就收起来。指挥室和对话亭里的终端收起来照跑，再开还在。右边的详情（检查器）不受影响。</p></div>
+          <div class="tile"><b>dock · 图层</b><p>选看哪里（全景、老城、四个街区、电厂）；只看一个项目（其他街区变淡）；图层开关：电力、管道、关系、证据等级、大道、外部钟、碑林；闲置巡游开关。</p></div>
+          <div class="tile"><b>dock · 待办</b><p>要你拍板的事：项目里的可以直接回复，批准节点在审批台里点。按钮上的数字是还要你动手的件数，见第 9 节。</p></div>
+          <div class="tile"><b>dock · 清单</b><p>自动化清单：所有会自己动的东西，按下次运行时间排，每条写在哪、谁管（中台、桌面版、服务器或会话）、上次运行、写哪些路径、碰哪些主机、是否活着、怎么停。点“在哪”能飞过去。中台自己的定时任务用中台的实时时间；其余的来自快照，快照旧了、预定时间已过的，会写“已过，待快照刷新”。</p></div>
+        </div>
+        <p><b>闲置巡游：</b>两分钟不动鼠标和键盘，镜头会依次飞到有事的地方（等你的、卡住的、停摆的项目，决策墙，最近的截止，电厂，老城），每处停 9 秒；动一下就停。在“图层”里可以关掉。</p>
+        <p><b>一次性特效：</b>项目有新动静、某张卡换了主人、等的结果到了、截止过了一天、多了或少了一件等你定的事，小镇会放一个小特效，顶部弹一条提示。第一次打开页面时不补放。</p>
+      </section>
+
+      <!-- 6 -->
+      <section class="card glass" id="weather">
+        <h2><span class="num">6</span>天气和时间</h2>
+        <ul>
+          <li>默认按浏览器时区猜一个城市（太平洋时间就是洛杉矶）。在控制条的“位置”里可以搜城市，或者用浏览器定位；坐标只留两位小数，存在这台电脑的浏览器里。</li>
+          <li>天气每 10 分钟从 Open-Meteo 取一次实时天气。取不到时保留上一次的天气，并标“天气暂时取不到”。</li>
+          <li>“天气”里可以手动切到晴、多云、雾、毛毛雨、雨、大雨、雪、大雪、雷暴，还能调强度；选“实时”回到真实天气。</li>
+          <li>“时间”有三种：实时、自选时刻（拖滑块看一天里任意时刻）、加速（60 倍、600 倍看昼夜）。<b>它们只影响天色、钟面和北京时间小钟</b>（小钟旁边会挂“自选”），倒计时、截止天数和任务进度始终按真实时间算。</li>
+        </ul>
+      </section>
+
+      <!-- 7 -->
+      <section class="card glass" id="demo">
+        <h2><span class="num">7</span>演示模式</h2>
+        <p>打开控制条的“演示”开关（或者在网址后面加 <code>?demo=1</code>），老城会叠加合成的任务和事件，让小镇热闹起来。屏幕顶端会一直挂着醒目的“演示数据”标记，演示的任务和卡片都带“演示”小标签，演示卡片不给命令。真实数据一条不改。项目街区、截止和电厂始终是真数据，演示不往里加东西。</p>
+        <p>演示模式下轨道岛会多出一份合成的看板（3 条全自动、2 条半自动：在跑、等你答、代批审查、排着、没签都有），每一行都带“演示”小标签。在演示的行上点回答、否决、留话、暂停、签字，只改这份合成数据，不会发给引擎。</p>
+      </section>
+
+      <!-- 8 -->
+      <section class="card glass" id="chat">
+        <h2><span class="num">8</span>对话亭</h2>
+        <p class="lead">在小镇里直接和 Claude 对话，每个项目一个房间，Claude 就在那个项目的目录里干活。</p>
+        <h3>怎么打开</h3>
+        <ul>
+          <li>点街区里的对话亭：四个项目各在自己的地台上，“总体管理”在决策墙旁，“Auto-Agent 小镇”在老城分拣中心旁。</li>
+          <li>或者点轨道岛、项目行里的“对话”按钮，或者底部 dock 的“对话”。对话亭是右边的一座浮岛，上面让开灵动岛。</li>
+          <li>也可以直接用网址：<code>?chat=&lt;房间key&gt;</code>（来自 <code>portfolio/registry.json</code> 的 <code>chat_rooms</code>）。</li>
+        </ul>
+        <div class="table-wrap"><table>
+          <thead><tr><th>房间示例</th><th>网址里写</th><th>在哪个目录工作</th><th>还能用的目录</th></tr></thead>
+          <tbody>
+            <tr><td>你的项目房间（例：<code>demo</code>）</td><td><code>demo</code></td><td><code>~/projects/demo</code>（可通过 <code>AUTOAGENT_PROJECTS_ROOT</code> 自定义根目录）</td><td>可选：<code>chat_rooms[].library</code> 指定的资料库</td></tr>
+            <tr><td>总体管理（可选）</td><td><code>hq</code></td><td><code>~/projects/manager</code></td><td>已登记项目房间的家目录（仅读，可改档限 <code>docs/*.md</code>）</td></tr>
+            <tr><td>Auto-Agent 小镇</td><td><code>auto_agent</code></td><td>Auto-Agent 项目根目录</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+        <h3 id="project-home">一个项目一个家：资料库和家目录</h3>
+        <p>每个项目的东西都归到它自己的地方，不管你在小镇、终端、桌面版，还是换别的 AI 问，同一个项目都读写同一份文档，开新对话也接得上。</p>
+        <ul>
+          <li><b>资料库</b>：若某个项目在项目根目录下另有资料库（计划、数学分析、Lean 工程），可在房间配置中通过 <code>library</code> 相对路径绑定。房间对资料库的权限和对房间目录一样：只读档能读，“可改项目文件”档能改；受保护文件（<code>CLAUDE.md</code>、<code>AGENTS.md</code>、<code>.agents/</code>、<code>.claude/</code>、<code>.git/</code>、Lean 的 lakefile、<code>.lake/</code>、<code>lean-toolchain</code>、<code>.venv/</code> 等）均不可修改。待办回复只能读资料库。</li>
+          <li><b>总体管理的家目录</b>：“总体管理（<code>hq</code>）”房间能读各已登记项目的目录；“可改项目文件”档在那里只能改 <code>docs/</code> 下的 Markdown 文档，<code>CLAUDE.md</code>、<code>AGENTS.md</code> 和代码改不了。</li>
+          <li><b>完整模式里，资料库</b>和房间目录一样当工作目录：受保护文件硬拦；你同意过的 <code>permissionMode</code> 是 <code>acceptEdits</code> 的 agent 和声明了 <code>allowed-tools</code> 的 skill 在这里改文件也不弹卡；<b>总体管理的家目录</b>只给读的规则、不当工作目录，改文件与命令均需确认，skill 不加载。</li>
+          <li>每次开一轮之前小镇都会再查一遍这些目录：要真实存在、是普通目录（不是链接，路径上也没有链接）、在项目根目录（默认 <code>~/projects/</code>）下面、不在 Auto-Agent 里；不合格的那一轮就不给，服务器日志里提示一次。</li>
+        </ul>
+        <h3>可以选什么</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>选项</th><th>可选值</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>模型</td><td>Gemini 4 Carbon (High) · Gemini 4 Neon (XHigh) · Gemini 4 Neon (High) · Gemini 4 Carbon (Medium) · Gemini 4 Hydrogen (High) · GPT-6.2-Astra · Codex 6.1 Sol · Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.1</td><td>默认 Gemini 4 Carbon (High)。下拉里的选项和默认值都由服务器给（来自 <code>autopilot/policy.json</code>），页面不写死</td></tr>
+            <tr><td>推理强度</td><td>low · medium · high · xhigh · max</td><td>默认 high；越高越慢、越贵</td></tr>
+            <tr><td>权限档</td><td>只读 · 可改项目文件</td><td><b>只读</b>：Read、Grep、Glob、WebSearch、WebFetch，只能读这个房间目录（和上表“还能用的目录”）里的文件、在里面搜索，查网页不限。<b>可改项目文件</b>：再加 Edit 和 Write，只限这个房间的目录和它的资料库（总体管理在四个项目的家目录里只能改 <code>docs/</code> 下的 Markdown），越界写入会被拒绝。两档都没有 Bash：不能运行命令、脚本、git、ssh 或训练。</td></tr>
+            <tr><td>ultracode</td><td>开 / 关</td><td>让模型在一轮里编排多个 agent 并行干活（工具里多一个 Workflow）。默认关；很耗额度</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn"><svg class="ico"><use href="#i-warn"/></svg><p>选“可改项目文件”时会再问你一次；它只在这次打开页面期间有效，刷新后回到只读。房间、ultracode 的开关和终端里开 Antigravity 还是 Codex 会记住上次的选择；模型和推理强度不记，每次打开页面都回到默认（Gemini 4 Carbon (High)、high），在页面上改了只管这一次。推理强度选 max 或打开 ultracode 时，输入框上方会提示“很耗额度”。</p></div>
+        <h3>两档权限都挡住的东西</h3>
+        <ul>
+          <li>不能运行任何命令（没有 Bash），没有列出的工具一律直接拒绝，不会弹窗问你；绝不使用跳过权限检查的模式。</li>
+          <li>不能读密钥和登录信息：<code>~/.ssh</code>、<code>~/.aws</code>、各种 <code>.env</code>、<code>secrets.local.json</code>，以及会话记录。</li>
+          <li>“可改项目文件”档也改不了房间里（和资料库里）的 <code>.claude/</code>、<code>.mcp.json</code>、<code>.git/</code> 和 <code>.envrc</code>（它们能让程序自己跑起来），以及给 agent 的说明：<code>CLAUDE.md</code>、<code>AGENTS.md</code>、Codex 的 <code>AGENTS.override.md</code>、<code>.agents/</code>、<code>.codex/</code>（之后带命令行的 Claude 或 Codex 会照着做）；在“Auto-Agent 小镇”房间里，冻结文件（<code>CLAUDE.md</code>、<code>tools/</code>、<code>hub/hub.py</code>、<code>hub/rules.json</code>、批准记录等）也改不了。</li>
+          <li>这一档拦下了几次操作，每轮回答下面会写“N 次操作被权限拦下”。</li>
+          <li>同一段对话中途换了权限档，服务器会在这一轮的消息前面告诉 Claude“从这一轮起权限档改了”。</li>
+        </ul>
+        <h3>花费和额度</h3>
+        <ul>
+          <li>每一轮回答下面写着这一轮的花费和用时，数字来自命令行版 Claude 自己报告的估算花费。</li>
+          <li>输入框下面的“今天对话”是服务器按本机日期算的、今天所有房间加起来的花费和轮数（停掉的那几轮也算一轮）。</li>
+          <li>对话亭用的是这台电脑上命令行版 Claude 登录的账号，和中台的任务、你平时的交互会话共用同一份额度。撞到额度上限时这一轮会报错，决策墙的额度牌也会写上时间。</li>
+          <li>想给每一轮设花费上限：在 <code>town/config.json</code> 的 <code>chat</code> 里写 <code>budget_usd_per_turn</code>（默认不设）。同一处还能改 <code>max_concurrent</code>（最多同时几段在回答）、<code>timeout_min</code>（单轮最长几分钟）和 <code>max_message_chars</code>；把 <code>enabled</code> 改成 <code>false</code> 就关掉对话亭。改完重启服务器。</li>
+        </ul>
+        <h3>续聊、停止和断线</h3>
+        <ul>
+          <li>左边“历史对话”列出这个房间的对话，点一段就能接着聊（服务器用 <code>--resume</code> 接上同一个会话）；“新对话”开一段新的。前面有绿点的是还在回答的。在手机上，历史在右上角的历史按钮里。</li>
+          <li>回答时输入框旁边的按钮变成“停止”，点它会停掉这一轮（连同它起的所有进程），回答下面写“已停止”；超过时限的写“超时停了”。</li>
+          <li>网络断了会自动续上，不会丢字；刷新页面、或者在另一个标签页打开同一段对话，还在回答的那一轮也会接着显示。关掉对话面板不会停掉回答，答完会弹一条提示。</li>
+          <li>最多同时 2 段对话在回答；单轮最长 30 分钟，超时自动停；一条消息最多 2 万字（都能在配置里改，见上）。</li>
+          <li>对话记录存在 <code>town/state/chats/&lt;房间&gt;/&lt;对话编号&gt;.jsonl</code>，这是小镇自己的状态目录。</li>
+        </ul>
+        <h3>和桌面版会话有什么不同</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>对话亭</th><th>桌面版里的项目会话</th></tr></thead>
+          <tbody>
+            <tr><td>怎么跑</td><td>你每发一条，小镇服务器就在房间目录里经模型宿主发起一次 CLI 调用，答完进程就退出；续聊用 <code>--resume</code> 接上同一个会话编号</td><td>你在桌面版或终端里一直开着的项目会话</td></tr>
+            <tr><td>能用的工具</td><td>只读档或可改档（见上），没有 Bash，不能运行命令</td><td>按那个会话自己的设置</td></tr>
+            <tr><td>没列出的工具</td><td>直接被拒（权限模式 dontAsk），不会弹窗问你</td><td>会问你</td></tr>
+            <tr><td>互相知道吗</td><td colspan="2">不知道：两边的对话是分开的。对话亭不会给任何会话发消息，也看不到那边聊过什么</td></tr>
+            <tr><td>规矩</td><td colspan="2">都遵守目录里的 CLAUDE.md；对话亭的系统说明还要求它不运行任何批准脚本、用中文简洁回答</td></tr>
+          </tbody>
+        </table></div>
+        <p>适合在对话亭里做的：问现状、查文件、对比结论、找某个数字的出处；可改档还能起草文字。要跑实验、改中台、批准东西，回到终端或桌面版——或者用下面的完整模式。</p>
+        <h3 id="full">完整模式（和终端一样）</h3>
+        <p>在小镇里像在终端、桌面版里一样指挥一个项目：Claude 加载那个目录的 CLAUDE.md、记忆和 skill，能运行命令、改文件、上网；要你确认的每一步都弹到输入框上方的确认卡上，由你点。</p>
+        <div class="note warn"><svg class="ico"><use href="#i-warn"/></svg><p>它放松了对话亭原来的底线，所以要你同意才开：11-04 你选了开，<code>town/chat.py</code> 里的 <code>FULL_MODE</code> 现在是 <code>True</code>。开着时，对话亭的每一档（只读、可改）和待办回复都要先配对这个浏览器；小镇每次重启要重新配对一次。想整个关掉，把它改回 <code>False</code> 再重启小镇。随时关掉：在 <code>town/state/</code> 下建一个空文件 <code>full-mode.off</code>（在跑的那一轮几秒内停下）。“Auto-Agent 小镇”房间默认不开；MCP 默认不开。</p></div>
+        <ul>
+          <li><b>配对这个浏览器</b>：完整模式开着时，对话亭只认配对过的浏览器。点“配对”，屏幕上弹出一个系统窗口显示 6 位数，输进页面就好（一个月内不用再配）。为什么：页面令牌本机任何程序都读得到，完整模式的房间里你允许运行的程序也读得到；不配对，它们就能冒充你点“允许”、发消息。不是你点的配对，就别输。</li>
+          <li><b>每个房间先同意一次</b>：第一次选完整模式时会看到一份说明——哪些小镇硬拦（你点了允许也跑不了），哪些要靠你看卡（和终端一样），以及这个房间里会替你放行或自动运行的东西（hook、放行规则、MCP、agent 的 permissionMode）。点“开完整模式”服务器才记下同意。这些以后变了，那一轮每一步都会问你（连 <code>ls</code> 也问），顶上写着“设置变了”。</li>
+          <li><b>终端</b>：顶上先选 Claude 或 Codex（记住上次的），“终端”就在对话亭里打开，和你平时用终端一样，看得到实时输出；“系统终端”用 Mac 的“终端”窗口打开。它们不归小镇管：走它们自己的权限设置（Claude 还有项目 hook）。<b>窗口和终端是同一段对话</b>：历史里每段对话都能点“终端（接着这段对话）”接着说，不管原来是只读、可改、待办还是完整模式；没选对话时点“终端”开一段新的，你说了第一句它就进历史，标题就是那一句；你在终端说的，回到窗口按时间显示在对话里，标着“在终端里”，窗口再发时 Claude 也记得。同一段对话不能两边同时写：终端开着时这里发不出去，在那边退出或点“结束”后再发；这一轮还在跑时开不了。在终端里用 <code>/clear</code>、<code>/resume</code> 换了会话的话，换过去的那段不会自动进历史。Codex 总是开新会话（里面 /resume 可以接旧的），不影响这里的对话；项目现状靠同一份 docs/ 接上。关掉页面它们照跑，再点“终端”接上；“结束”才停。</li>
+          <li><b>中台任务也有对话口</b>：中台派 Claude 做事时（比如起作业、每周扫 arXiv），每个任务在对应项目房间的历史里是一段对话，标“中台”，正在跑的有绿点，每 3 秒刷新，看得到它说了什么、用了哪些工具、哪一步被权限挡下。也可以从规则或任务详情上的“看 Claude 在做什么”进去。跑的时候只能看（它不接受输入）；跑完可以点“终端（接着这段对话）”接着问它。</li>
+          <li><b>四种模式</b>：自动（auto）/ 每步都问 / 自动接受改文件 / 只做计划。默认是“自动”：和终端的 auto 一样，命令和改文件由分类模型审、不弹卡，小镇硬拦的照样拦；解码后执行、挨着批准脚本的看不出的命令、launchctl、另起 claude 还会问你，分类模型拿不准或连续拦下时也可能弹卡。设置变了的那一轮不进自动。“自动接受改文件”只替你点房间里（和资料库里）普通文件的改动；命令、网页、房间外的、CLAUDE.md 导入的文档和 <code>docs/</code> 下的固定文档（NOW、DECISIONS、EVIDENCE、PROJECT、MAP）照样问你。每次打开页面都回到“自动”；在跑的那一轮，顶上显示的是服务器上这一轮真正在用的模式。</li>
+          <li><b>确认卡</b>：命令原文、改前改后、完整网址都原样显示，不截断（这是“页面不显示完整命令行”的唯一例外，只在还没答的卡上；答完收成一行）；看不见的字符标成红色记号，卡顶写明有哪几种；卡出来 0.6 秒内点不了，页面重新可见时重新计；回车不等于允许；Esc 关不掉卡。按钮：允许 / 这一轮里同样的不再问（只对简单的命令和网站）/ 拒绝（可以写一句原因，Claude 看得到）/ 拒绝并停下。</li>
+          <li><b>提问框</b>：点选项或自己写；问到四个人工节点（确认简报、批准陈述、批准协议、决定投稿）的不给选项，只能告诉 Claude“这个我自己在终端定”。<b>计划审批</b>：批准，自动做 / 批准，开始做（每步都问）/ 批准，并自动接受改文件 / 再改改（要写几句）/ 停下。</li>
+          <li><b>在跑的时候</b>：“发送”变“插话”，Claude 下一步就会看到；停止分两种：“停下这段回答”（后台运行的命令留着）和“全部停掉”（连后台命令一起）。只剩后台命令在跑时，这段对话不占“同时最多 2 段”的名额。</li>
+          <li><b>没人看着时</b>：确认最多等 15 分钟，到时替你拒绝（有后台命令时只拒绝这一步，不停）。面板关着时，“对话”按钮上有琥珀色角标，页面标题前面有（n），待办最上面多一组“对话亭在等你确认”，街区里那个对话亭亮琥珀色的灯。</li>
+          <li><b>长时间跑的东西</b>：让 Claude 用后台运行。<code>nohup</code>、<code>setsid</code>、行尾 <code>&amp;</code> 这类脱离的写法会弹卡警告：小镇停不掉它们（实测服务器没了时，后台运行的命令会被停掉，<code>nohup</code> 出去的不会）。</li>
+          <li><b>出处</b>：你打的每段话、点的每个选项旁边都有「小镇 对话编号/编号前 8 位」，点一下复制；房间把你的话记进 <code>docs/</code> 时就引用它，回答最后一行写“已记”时，回答下面标着 DECISIONS 里核没核到。对话顶上有“在终端接着聊”（这个浏览器开不了终端时才显示），复制一条 <code>claude --resume</code> 命令，在终端或桌面版里接着这段。</li>
+        </ul>
+        <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>小镇硬拦的只有按字面认得出的写法（直接用文件工具的、命令原文里写明的）；你允许运行的程序——Claude 写的脚本、<code>make</code>、<code>pytest</code>、npm 脚本、git 钩子——做什么，小镇管不了，和终端一样。四个人工节点请你本人在终端做，不要在小镇里点允许它们。</p></div>
+        <div class="note"><svg class="ico"><use href="#i-eye"/></svg><p>回答里出现的 IP、user@host、Claude 网页版（artifact）的链接、webhook 地址和常见令牌，在页面上会被隐去（只改显示）。模型输出里的 HTML 一律当文字显示，链接只认 http(s)。</p></div>
+      </section>
+
+      <!-- 9 -->
+      <section class="card glass" id="todo">
+        <h2><span class="num">9</span>待办：要你拍板的事</h2>
+        <p class="lead">底部 dock 的“待办”把必须由你定的事汇在一起，按钮上的数字是还要你动手的件数。项目里的事交给这个项目专门处理待办的 Claude 终端。它是 dock 上面居中的一座浮岛，开着时别的大面板会收起来。</p>
+        <h3>每个项目一段待办终端</h3>
+        <ol>
+          <li>点项目那一行的<b>让 Claude 整理</b>（用你的额度）。对话亭打开这个项目的待办终端，Claude 读项目文档，把每件事为什么要你定、影响和推荐选项写进 <code>docs/todo-brief.json</code>，待办面板随后显示出来。</li>
+          <li>回到待办看：每件写着<b>为什么要你定</b>和<b>影响</b>，选项一行一个，写明选了会怎样，推荐的排最前。推荐只是建议。</li>
+          <li><b>点一个选项</b>，“我选：…”就打在终端里。看一眼，<b>按回车才发</b>；想补充就接着打。Claude 按 <code>project-docs</code> 记进这个项目的文档。拿不准就点<b>和 Claude 商量</b>，或者直接在终端里问。</li>
+        </ol>
+        <p>一个项目永远是同一段对话，关了、重启小镇都接得上；对话亭顶上的<b>待办</b>按钮也能打开它。它只管看懂、给选项、记决定：实验、改代码、提交和连服务器都写进“下一步”交给项目主会话，批准脚本和 <code>hub.py decide</code> 被规则禁止。四个人工节点只帮你分析，正式的决定还是你本人在审批台做。没配对或完整模式关着时开不了终端，就用下面的回复框。</p>
+        <h3>几组</h3>
+        <ul>
+          <li><b>驾驶引擎在等你</b>：引擎里没答的红线问题、没签的授权书。只有你能定。点“去轨道岛回答”或“看授权书并签字”，跳到轨道岛对应的项目，在那里答、在那里签（见“两条轨道”一节）。</li>
+          <li><b>要你回复的</b>：四个项目和总体管理里等你拍板、待你确认的事。和决策墙是同一份清单，再并上项目目录里 <code>docs/NOW.md</code>「等你拍板」和 <code>docs/DECISIONS.md</code>「待你确认」写的问题、选项、建议和卡在哪。每条写着项目、编号、等了几天、来源（NOW、overview、登记、待你确认）和现在的状态。</li>
+          <li><b>接入流程</b>：一条协议交给中台要做的事，一步一步排好（打补丁、确认简报、选版本、复制 runner、打规则、交接、批准、干跑、回卡片）。内容都在这里看，按钮都在这里点，不用开文件和终端；前面没做完，后面点不了。</li>
+          <li><b>要你批的</b>：中台的决策卡片、还没批准（或批准后被改过）的实验协议和 Lean 陈述、写明等你确认的研究简报，还有项目文档里问到四个人工节点（决定投稿、确认简报、批准陈述、批准协议）的待拍板。点“看内容，在这里批”，配对过的浏览器才点得了，Claude 点不了；你看到的内容变过，服务器会拒绝，让你重看。也留着“复制命令”（Lean 陈述给审批包的路径，批准命令在包的最后一节）和“问 Claude”（在“Auto-Agent 小镇”房间开一段新对话、填好草稿，你改好了自己发）。小镇绝不替你回复这些：页面里的令牌，这台电脑上任何程序都读得到。</li>
+        </ul>
+        <h3>怎么回复</h3>
+        <ol>
+          <li>点“回复”。有选项的可以点一个（再点一次取消），也可以写几句：决定、条件或者问题都行，两样至少要有一样。</li>
+          <li>点“发送”（或者 <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd>）。小镇先把你点的选项和写的字<b>原样存档</b>，再交给那个项目房间里的 Claude，问题和选项由服务器按这一条重新取，不用页面上的。你写的服务器地址、邮箱、密钥和 claude.ai 链接在存档里会被换成“（已隐藏）”这类字样，Claude 拿到的也是这一份，记进文档时照抄，不会把它们写进项目文档。</li>
+          <li>对话亭自动打开这段对话，看着它回答。它把决定记进这个项目的 <code>docs/DECISIONS.md</code>（原话逐字照抄：写了字的标〔亲口·已核〕，只点了选项的标〔点选·已核〕，出处写“小镇 对话编号/作业编号”），从 <code>docs/NOW.md</code> 的“等你拍板”删掉这一条、改下一步，在 <code>docs/LOG.md</code> 记一笔，最后一行写“已记：…”。提问和“再想想”它只回答，不记成决定；和以前的决定冲突时它不裁决，把两边都写进“待你确认”。</li>
+        </ol>
+        <div class="note warn"><svg class="ico"><use href="#i-lock"/></svg><p>回复用的权限档叫“记录决定（只改 docs/）”：只能读这个项目的目录，只能改已经存在的 <code>docs/NOW.md</code>、<code>docs/DECISIONS.md</code>、<code>docs/LOG.md</code>（有 <code>docs/archive/decision_context.md</code> 的话也能改它），不新建文件、不动证据账 EVIDENCE，不能运行命令、不能上网。项目还没建档（没有 <code>docs/NOW.md</code> 和 <code>docs/DECISIONS.md</code>）时它什么都不改，你的回复存在小镇的记录里，等项目主会话记进去。跑实验、改代码、提交这类事它也不做，只写进 NOW 的下一步，交给项目主会话。</p></div>
+        <h3>状态</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>状态</th><th>意思</th><th>算进数字吗</th></tr></thead>
+          <tbody>
+            <tr><td>待回复</td><td>你还没回</td><td>算</td></tr>
+            <tr><td>回复中</td><td>Claude 正在记</td><td>不算</td></tr>
+            <tr><td>已回复（等入档）</td><td>Claude 答了，但没写“已记”，或者写进了“待你确认”，或者说已记、<code>docs/DECISIONS.md</code> 里却找不到（可能没写成功）：看一眼对话</td><td>算</td></tr>
+            <tr><td>已记</td><td><code>docs/DECISIONS.md</code> 里找得到这个编号（或者引用了这段小镇对话）：挪到最下面折起来的“最近已记”。只认文档，不认 Claude 自己说的“已记”</td><td>不算</td></tr>
+            <tr><td>没入档</td><td>Claude 说明了为什么没改文档（比如你在提问，或者项目还没建档）</td><td>不算</td></tr>
+            <tr><td>出错</td><td>出错、超时，或者小镇服务器中途重启没答完：点“重试”，回复框里带着上次点的和写的</td><td>算</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>同一件事以后再回复，接着同一段对话；在对话亭里也能接着聊（照常用只读或可改档）。</li>
+          <li>已经记进文档、但 overview.html 还列着的，会注明“overview.html 还没同步（由管理会话改）”：小镇不改 overview。</li>
+          <li>“可能已经不用你定”“到阶段再定”的也列着，排在后面，不算进按钮上的数字。</li>
+          <li>点决策墙的一面旗，详情里也有“在待办里回复”。</li>
+        </ul>
+      </section>
+
+      <!-- 10 -->
+      <section class="card glass" id="hub">
+        <h2><span class="num">10</span>中台的决策卡片和补丁</h2>
+        <h3>决策卡片</h3>
+        <p>中台需要你点头时会推卡片（飞书、macOS 通知、<code>inbox/</code>）。小镇在左侧“等你拍板”、你的办公室和“待办”里显示，并给出要在终端运行的命令，点“复制”后到终端里自己运行：</p>
+        <div class="cmd"><pre>python3 hub/hub.py decide &lt;卡片编号&gt; 同意</pre><button class="copy" type="button">复制</button></div>
+        <p>对话亭和 Claude 不会替你运行这条命令。配对过的浏览器里，你本人也可以在待办的审批台直接点（第 9 节“要你批的”）。四个项目里等你定的事可以在“待办”里回复，也可以到写明的会话里回答。</p>
+        <h3>补丁</h3>
+        <p>凡是要给中台加权限、加规则、改脚本，Claude 都只写成 <code>hub/patches/</code> 下的补丁文件，由你审完再应用。不想要就别应用，什么都不会变。</p>
+        <ol>
+          <li>先打开补丁看一遍改了什么。</li>
+          <li>在项目根目录试一下能不能干净地打上：
+            <div class="cmd"><pre>patch -p1 -N -V none --dry-run &lt; hub/patches/&lt;名字&gt;.patch</pre><button class="copy" type="button">复制</button></div>
+            <code>-N</code> 不能省：已经打过的补丁会报错停下，而不是被当成反向补丁、悄悄撤掉。</li>
+          <li>没问题就去掉 <code>--dry-run</code> 正式应用。</li>
+          <li>只改 <code>hub/rules.json</code> 的补丁，中台下一轮巡检（30 秒以内）就会读到；改了 <code>hub/hub.py</code> 的，要重启中台。重启会打断正在跑的任务，先用 <code>python3 hub/hub.py status</code> 确认没有任务在跑：
+            <div class="cmd"><pre>launchctl kickstart -k gui/$(id -u)/com.autoagent.hub</pre><button class="copy" type="button">复制</button></div></li>
+          <li>看中台是不是又转起来了：<code>python3 hub/hub.py status</code>，或者看小镇右上角的状态灯。</li>
+        </ol>
+        <p class="muted">补丁清单（H1–H11）和每一条的用意，见 <code>docs/town-projects-plan.md</code> 第 4.6 节。</p>
+      </section>
+
+      <!-- 11 -->
+      <section class="card glass" id="keys">
+        <h2><span class="num">11</span>快捷键和网址参数</h2>
+        <div class="kbd-grid">
+          <div><kbd>0</kbd>全景</div>
+          <div><kbd>1</kbd>–<kbd>4</kbd>已登记的 1–4 号项目街区</div>
+          <div><kbd>5</kbd>电厂</div>
+          <div><kbd>H</kbd>老城</div>
+          <div><kbd>Shift</kbd>+<kbd>H</kbd>隐藏或显示面板</div>
+          <div><kbd>Esc</kbd>关弹窗、清单、摘要和授权书、轨道大盘、待办、对话亭、指挥室、详情（完整模式的确认卡关不掉，只能答或停）</div>
+          <div><kbd>Enter</kbd>对话亭里发送</div>
+          <div><kbd>Shift</kbd>+<kbd>Enter</kbd>对话亭里换行</div>
+          <div><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd>待办里发送回复；轨道岛里提交红线问题的回答</div>
+          <div><kbd>Enter</kbd>轨道岛里留话、确认否决、签字（在各自的输入框里）</div>
+        </div>
+        <p class="muted">在输入框里打字时快捷键不起作用。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>参数</th><th>例子</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>view</td><td><code>?view=demo</code></td><td>打开时看哪里：overview、oldtown、任意已登记项目 key、plants</td></tr>
+            <tr><td>project</td><td><code>?project=demo</code></td><td>只看一个项目，其他街区变淡；<code>project=all</code> 恢复</td></tr>
+            <tr><td>layers</td><td><code>?layers=power,avenue</code></td><td>只开这些图层：power、pipes、relations、evidence、avenue、clocks、stones；也可以写 all 或 none</td></tr>
+            <tr><td>chat</td><td><code>?chat=demo</code></td><td>打开时直接打开这个房间的对话亭</td></tr>
+            <tr><td>todo</td><td><code>?todo=1</code> · <code>?todo=demo:D1</code></td><td>打开时直接打开待办；写成 <code>项目:编号</code> 时展开那一件的回复框</td></tr>
+            <tr><td>control</td><td><code>?control=1</code> · <code>?control=demo</code></td><td>打开时直接打开指挥室（总览，或者某个项目）</td></tr>
+            <tr><td>ap</td><td><code>?ap=board</code> · <code>?ap=demo</code> · <code>?ap=digest</code> · <code>?ap=charter:demo</code></td><td>打开轨道大盘；摊开某个项目那一行（<code>board:项目</code> 是在大盘里摊开）；今日摘要；某个项目的授权书</td></tr>
+            <tr><td>isl</td><td><code>?isl=all</code> · <code>?isl=tracks,projects</code></td><td>这一次打开时展开哪些岛：all、none，或者用逗号隔开的编号（card-time、tracks、projects、pipeline、card-hub、minimap、deadlines、ticker）；不改记住的开合</td></tr>
+            <tr><td>tour</td><td><code>?tour=0</code></td><td>关掉（0）或打开（1）闲置巡游</td></tr>
+            <tr><td>time · speed</td><td><code>?time=2026-11-03T13:00&amp;speed=60</code></td><td>自选时刻、加速播放（只影响天色和钟面）</td></tr>
+            <tr><td>weather · intensity</td><td><code>?weather=snow&amp;intensity=0.8</code></td><td>手动天气和强度</td></tr>
+            <tr><td>demo</td><td><code>?demo=1</code></td><td>演示模式（老城的合成任务，加一份合成的轨道看板）</td></tr>
+            <tr><td>lat · lon</td><td><code>?lat=44.65&amp;lon=-63.58</code></td><td>小镇所在位置</td></tr>
+            <tr><td>quality</td><td><code>?quality=low</code></td><td>低画质（去掉毛玻璃，省电）</td></tr>
+            <tr><td>hud</td><td><code>?hud=0</code></td><td>隐藏所有面板，只看小镇</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 12 -->
+      <section class="card glass" id="faq">
+        <h2><span class="num">12</span>常见问题</h2>
+        <details class="faq"><summary>启动时说“端口用不了”</summary><div>
+          <p>端口被别的程序占了（默认 8765）。看看是谁在用：</p>
+          <div class="cmd"><pre>lsof -nP -iTCP:8765 -sTCP:LISTEN</pre><button class="copy" type="button">复制</button></div>
+          <p>换个端口启动：<code>python3 town/server.py --port 18765</code>，或者在 <code>town/config.json</code> 里改 <code>port</code>。</p>
+        </div></details>
+        <details class="faq"><summary>页面上方写“和小镇服务器断开”</summary><div>
+          <p>服务器没开或者停了。重新运行 <code>python3 town/server.py</code>，页面会自己重连，不用刷新。场景会停在最后一次拿到数据时的样子。</p>
+        </div></details>
+        <details class="faq"><summary>远程 GPU 服务器连不上</summary><div>
+          <p>GPU 岛桥上的灯熄灭，右上角写“连不上”。小镇每 60 秒只读查询一次，失败不重试，下一轮再来。可以在终端里试一下免密登录：<code>ssh -o BatchMode=yes &lt;host&gt; true</code>。服务器重启、网络不通或者 ssh 配置变了都会这样。小镇从不在远程服务器上写东西。</p>
+        </div></details>
+        <details class="faq"><summary>天气一直“暂时取不到”</summary><div>
+          <p>浏览器连不上 Open-Meteo（离线或者被拦了）。小镇保留上一次的天气；你也可以在“天气”里手动选一个。不影响其他功能。</p>
+        </div></details>
+        <details class="faq"><summary>对话亭报 403 / “请求被拦下了”</summary><div>
+          <p>最常见的原因是小镇服务器重启过，令牌变了：<b>刷新页面</b>就好。还不行的话，确认地址栏是服务器打印的那个地址（<code>127.0.0.1</code> 或 <code>localhost</code> 加正确的端口），不要从别的网页、别的端口或者嵌入的页面里打开。</p>
+        </div></details>
+        <details class="faq"><summary>对话亭说“要通过小镇服务器打开”或“对话功能没开”</summary><div>
+          <p>前者是你直接打开了静态文件，页面里没有令牌：用 <code>python3 town/server.py</code> 打印的地址打开。后者是服务器那边用不了对话：通常是找不到 <code>claude</code> 命令，或者命令行版 Claude 还没登录（在终端运行 <code>claude</code>，输入 <code>/login</code> 登录一次）。</p>
+        </div></details>
+        <details class="faq"><summary>点“发送”说最多同时 2 个对话</summary><div>
+          <p>为了不把额度一下子用光，最多同时 2 段对话在回答（包括别的标签页里发的）。等一段回答完，或者点“停止”停掉一段再发。</p>
+        </div></details>
+        <details class="faq"><summary>回答停在一半，或者写着“这一轮的流找不到了”</summary><div>
+          <p>可能是超过了单轮时限（默认 30 分钟），或者小镇服务器中途重启过。服务器会把这一轮已经写出来的部分存进记录：到左边历史里点开这段对话就能看到；接着发一条就能续聊。</p>
+        </div></details>
+        <details class="faq"><summary>对话报“额度上限”之类的错</summary><div>
+          <p>命令行版 Claude 撞到了账号的额度上限，和中台、桌面版共用同一份额度。等额度恢复再发；决策墙的额度牌会写最近一次撞到上限的时间。平时尽量用 high 以下的推理强度，少开 ultracode。</p>
+        </div></details>
+        <details class="faq"><summary>截止条看不全</summary><div>
+          <p>截止条按日期排，一屏放不下时在截止条上滚动鼠标滚轮或者左右滑动。每个项目最近的截止也写在左侧项目行的右下角；点任何一个芯片，右边会出详情，镜头飞到大道上那座门楼。</p>
+        </div></details>
+        <details class="faq"><summary>北京时间小钟和真实的北京时间对不上</summary><div>
+          <p>你在“时间”面板里选了自选时刻或加速，小钟跟着小镇的时间走，旁边会挂“自选”。选回“实时”就好。</p>
+        </div></details>
+        <details class="faq"><summary>灵动岛写着“引擎没装”或“先做迁移”</summary><div>
+          <p>“引擎没装”：驾驶引擎还没装成后台服务，在终端运行 <code>python3 autopilot/engine.py install</code>。“先做迁移”：v2 迁移还没做，双击 <code>autopilot/migrate.command</code>；做完之前签不了授权书，引擎也不驾驶任何项目。有授权书的项目这时也列在轨道岛里，写着“没签”。</p>
+        </div></details>
+        <details class="faq"><summary>点了回答、否决、暂停，提示“引擎接口还没接上”</summary><div>
+          <p>小镇服务器还是旧的进程，没有引擎的接口：从程序坞退出 AI小镇 再点开，刷新这一页。提示“还没配对”的话，就地点“配对这个浏览器”。</p>
+        </div></details>
+        <details class="faq"><summary>面板太多、挡住小镇了</summary><div>
+          <p>每座岛右上角的“—”（或者标题栏）能把它收成小胶囊；<kbd>Shift</kbd>+<kbd>H</kbd> 把面板全藏起来，只看小镇。开合记在浏览器里，下次打开还是这样。</p>
+        </div></details>
+        <details class="faq"><summary>看不到四个项目街区</summary><div>
+          <p>服务器没有返回项目数据（<code>portfolio/</code> 还没建好或者读不了）。这时小镇只画老城，左侧也没有“项目”面板，其他功能照常。</p>
+        </div></details>
+        <details class="faq"><summary>截止日期后面为什么有“?”</summary><div>
+          <p>那是估计日期：官方还没公布（比如 ARR 一月周期、IROS 2027），或者两份档案说法不一（“两说”）。日期核实之前，小镇不会按它自动做任何事。</p>
+        </div></details>
+        <details class="faq"><summary>手机能打开小镇吗</summary><div>
+          <p>不能直接打开：服务器只监听这台电脑。这份说明在手机上也能读（发给自己看就行）；小镇页面在窄屏上会自动换成上下排的版式。</p>
+        </div></details>
+      </section>
+
+      <!-- 13 -->
+      <section class="card glass" id="privacy">
+        <h2><span class="num">13</span>安全和隐私</h2>
+        <div class="grid2">
+          <div class="tile"><b><svg class="ico"><use href="#i-lock"/></svg>只在本机</b><p>服务器只监听本机地址；Host 头只认 <code>127.0.0.1</code> 和 <code>localhost</code>（防 DNS 重绑定）；不加跨域头。</p></div>
+          <div class="tile"><b><svg class="ico"><use href="#i-lock"/></svg>对话要令牌</b><p>服务器每次启动随机生成令牌，只写进它发给你的页面。每个对话请求都要带上它，还要检查来源（Origin、Sec-Fetch-Site），不对就 403；请求体最大 64 KB。完整模式开着时，还要配对过的浏览器（系统弹窗里的 6 位数换来的 HttpOnly cookie，页面脚本和房间里的程序都拿不到）。</p></div>
+          <div class="tile"><b><svg class="ico"><use href="#i-eye"/></svg>只读</b><p>小镇服务器只读中台数据库和 Auto-Agent 里的文件，不改规则、不调用 hub.py。要你本人点的按钮只在审批台和轨道岛（回答红线问题、否决、暂停、签授权书），配对过的浏览器才点得了，Claude 点不了。项目目录里的数据由采集器搬进 <code>portfolio/state/</code> 再显示；待办另外只读每个房间的 <code>docs/NOW.md</code> 和 <code>docs/DECISIONS.md</code>（指到房间目录外面的不读）。改项目文件的只有你自己发消息时起的 Claude。</p></div>
+          <div class="tile"><b><svg class="ico"><use href="#i-chat"/></svg>对话亭的边界</b><p>只读档不改任何文件；可改档只限房间目录和它在 manager 里的资料库（总体管理在四个项目的家目录里只改 <code>docs/</code> 下的 Markdown）；待办的“记录决定”档只能改那个项目 <code>docs/</code> 里的几份文档；这三档都不能运行命令。完整模式能运行命令，但每一步弹给你看，小镇的 hook 另外拦下批准脚本、读密钥、改小镇和 Claude 配置；绝不使用跳过权限检查的模式；不在小镇里回复中台卡片和批准节点。</p></div>
+          <div class="tile"><b><svg class="ico"><use href="#i-eye"/></svg>不显示敏感信息</b><p>页面上不显示 IP、user@host、完整命令行、webhook 和 Claude 网页版（artifact）的链接；产出页面只给本地路径。对话亭的工具调用只写一句简短说明（比如“读 STATUS.md”），不带完整命令行和网址。</p></div>
+          <div class="tile"><b><svg class="ico"><use href="#i-lock"/></svg>不读的东西</b><p>不读中台的 secrets 文件、<code>~/.ssh</code>、会话记录和各种 <code>.env</code>。浏览器里只存偏好（城市、天气、画质、图层、哪些岛开着、对话亭上次进的房间等），键名以 <code>aa-town:</code> 开头。</p></div>
+        </div>
+      </section>
+
+      <footer class="end">Auto-Agent 天空之城 · 美术全部用基本几何体程序化生成</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 深浅色：跟系统走，也可以手动切；选择存在浏览器里（读写都不抛错）
+      var KEY = 'aa-town:guide-theme';
+      var root = document.documentElement;
+      function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function set(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* 隐私模式 */ } }
+      var saved = get();
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      document.getElementById('theme').addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = dark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        set(next);
+      });
+
+      // 复制命令
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('.copy');
+        if (!b) return;
+        var text = b.parentNode.querySelector('pre').textContent;
+        function done(ok) { b.textContent = ok ? '已复制' : '请手动选中'; setTimeout(function () { b.textContent = '复制'; }, 1600); }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        else {
+          var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          ta.remove(); done(ok);
+        }
+      });
+
+      // 目录高亮当前一节
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>

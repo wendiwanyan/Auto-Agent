@@ -1,0 +1,13 @@
+{
+  "protocols": [
+    {
+      "id": "demo-gd-rate",
+      "file": "experiments/demo-gd-rate/protocol.json",
+      "sha256": "9a244b83cc7e24b720a0a896de379fe33c2e71a4817bd9dd65ddd7b9c9edecaa",
+      "approved_by": "claude（示例自检，不是用户批准）",
+      "approved_at": "2026-11-02",
+      "note": "示例协议，只用来自检实验闭环",
+      "history": []
+    }
+  ]
+}
